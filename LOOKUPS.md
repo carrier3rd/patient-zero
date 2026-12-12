@@ -1,0 +1,61 @@
+# Patient Zero: origin lookup log (format and rules)
+
+Fixed 2026-12-12, before the first lookup. Covers every manual lookup for Q1a: X, Bluesky's web search, Reddit's
+web search, news sites. The population data (Reddit via Arctic Shift, the Bluesky recorder) isn't logged here: it
+has its own pipeline.
+
+## Where things live
+- Log: `patient-zero-private/lookups/log.jsonl`, one JSON object per line, append only. A wrong entry is never
+  edited or deleted: add a new entry with `"corrects": "<id>"`.
+- Screenshots: `patient-zero-private/lookups/shots/<id>[-n].png`.
+- Origins (the answer per narrative, PILOT.md 1): `patient-zero-private/lookups/origins.json`, built by the tool
+  from the log. Only the public-safe fields are copied into the results.
+- Tool: `tools/lookup_log.py` (`add`, `check`, `origins`). It stamps the time and the next id, and refuses an entry
+  that breaks the rules below.
+
+## Rules
+1. **Human scale, in the owner's Firefox.** Claude drives the browser extension, or the owner searches by hand.
+   No scripts against X, no scrolling harvests, no saving result pages wholesale. A lookup = one search or one
+   profile/post visit, logged.
+2. **Log every lookup, including empty ones.** "Nothing before Sep 30" is a result.
+3. **Ordinary accounts are never named in public outputs.** In the private log, `account` holds a handle only for
+   public figures (`account_kind` other than `ordinary`). For ordinary accounts it stays null and the entry gives
+   `followers_bucket` instead. The post URL and screenshot are private evidence. Their histories are not followed.
+4. **No verbatim quotes from ordinary accounts** in `summary`: paraphrase, 25 words at most.
+5. **Times:** `post_time_shown` exactly as the site shows it (hover the timestamp on X for the full time).
+   `post_time_utc` converted. The tool adds US Eastern (EDT until 2026-11-01 06:00 UTC, EST after).
+6. **Stance** is coded with PILOT.md 2's codes: `states`, `rebuts`, `mocks`, `mentions_only`. Only `states` can be
+   an origin. Placebos: `about` / `not` (constants v4).
+7. **Search limits get written down,** e.g. X's search drops some posts, deleted posts are gone, "Latest" tab with
+   `until:`. An origin is "earliest found", never "earliest".
+
+## Entry fields
+
+| field | required | meaning |
+|---|---|---|
+| `id` | auto | `L0001`, `L0002`, ... |
+| `logged_at` | auto | machine clock, local time with offset |
+| `who` | yes | `claude-firefox` or `owner` |
+| `platform` | yes | `x`, `bluesky`, `reddit`, `news`, `web` |
+| `target` | yes | narrative key (`N1_flydubai` ...) or placebo id |
+| `purpose` | yes | `origin`, `source_accounts`, `path_to_stream`, `hasan_post`, `example` |
+| `query` | yes | the exact search string or URL visited |
+| `filters` | no | e.g. `Latest; until:2026-09-30` |
+| `found` | yes | true / false |
+| `post_time_shown` | if found | as displayed |
+| `post_time_utc` | if found | `YYYY-MM-DDTHH:MM` |
+| `account_kind` | if found | `outlet`, `journalist`, `creator`, `official`, `politician`, `ordinary` |
+| `account` | if found and not ordinary | handle |
+| `followers_bucket` | if ordinary | `<1k`, `1k-10k`, `10k-100k`, `100k+` |
+| `post_url` | if found | private evidence |
+| `stance` | if found | see rule 6 |
+| `summary` | yes | what was found, paraphrased |
+| `screenshot` | if found | file name in `shots/` |
+| `limits` | no | what the search could have missed |
+| `corrects` | no | id of an entry this one corrects |
+
+## Origin record (per narrative, from the log)
+`target`, `origin_lookup` (entry id), `origin_time_utc`, `origin_time_et`, `platform`, `account_kind`, `account`
+(public figures only), `first_exposure_utc` (t0), `gap_hours` (t0 minus origin; negative = he was first),
+`verdict` (`follows` if gap >= `H1_MIN_GAP_HOURS`, else `leads_or_ties`), `searched` (entry ids that found nothing
+earlier). If nothing earlier than his stream is found, origin = him and `verdict` = `leads_or_ties`.

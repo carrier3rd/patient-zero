@@ -97,10 +97,18 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   Design calls made by Claude in v4, open to owner change *before* platform data is read: the 3-comment audience floor,
   the comparison subreddits, sample sizes of 5,000, 7-day post window, the 1.5 effect bar, every confidence figure.
 
+- 2026-12-12 ~1:05 AM EST: **lookup log format** fixed before any lookup (owner: "start the lookup log format now"):
+  `LOOKUPS.md` (rules: human scale in the owner's Firefox, log empty searches too, ordinary accounts never named,
+  paraphrase only, times as shown + UTC + Eastern, stance codes, search limits written down; field table; origin
+  record) and `tools/lookup_log.py` (`add` stamps id/time and refuses rule breaks, `check`, `origins` builds
+  origins.json with gap and H1 verdict; checks the constants pin). Tested in scratchpad only (refused a named
+  ordinary account; gap and verdict right); the real log is empty. Private repo: `lookups/` with `shots/`.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
-- Next (PREDICTIONS.md 4): origin lookups (X manual in Firefox, logged; lookup-log format to fix first), Bluesky check,
+- Before lookups: `lookups/t0.json` (first exposure per narrative in UTC = VOD start from the hub DB + offset).
+- Next (PREDICTIONS.md 4): origin lookups (X manual in Firefox, logged per LOOKUPS.md), Bluesky check,
   then samples and Reddit pulls. Freeze review (fresh clone) whenever the owner wants it.
 - DESIGN-DRAFT.md section 9 leftovers.
 - Pick up in its own Claude session (one session per project).
