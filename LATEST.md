@@ -46,8 +46,17 @@ and the Hasan/Destiny archives' transcripts as data; changes neither. Repos: pub
   lookup log and anything about audiences). This LATEST.md is the log for both. Commits as Claude, like the other
   projects.
 
+- 2026-12-11 ~11:50 PM EST: owner decisions: day 0 = first exposure on his stream; add an **origin** marker (first
+  appearance anywhere, when it isn't him), filled only after predictions are committed; #5 redefined as "Asmongold's
+  GTA VI complaints" from Nov 19. Missing transcript days checked: Sep 13, 19, 25, Oct 2, 18, Dec 6 were no-stream days
+  (YouTube VOD channel placeholders, Twitch inventory); **Oct 22 was a real stream** (Twitch VOD deleted, YouTube copy
+  `2bQMfsw_VJ4`). Its YouTube auto-captions (already on the PC) show no pilot mentions, so all dates stand. Read-only:
+  one yt-dlp title listing of the VOD channel, the hub's inventory copied to scratchpad. PILOT.md updated.
+
 ## Open
-- Owner decisions: day 0 = first exposure or creator event (PILOT.md 1); narrative #5 redefine or swap.
-  Then DESIGN-DRAFT.md section 9 leftovers.
-- Check the 7 transcript-less days; locate the Destiny archive's story list for placebos.
+- **Backfill Oct 22 2026** (owner: "backfill if it's there"): YouTube `2bQMfsw_VJ4` (~6.9 h, Twitch VOD deleted) needs
+  a full transcript in the Hasan archive. That is the Hasan-archive project's pipeline (PC older-VOD path), so it is
+  done from that project's session, not here. No session was running to hand it to on Dec 11.
+- Locate the Destiny archive's story list for placebos (`C:\Users\carri\destiny-archive` / thedestinyproject).
+- DESIGN-DRAFT.md section 9 leftovers.
 - Pick up in its own Claude session (one session per project).

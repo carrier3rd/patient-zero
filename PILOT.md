@@ -7,13 +7,19 @@ transcript segment, all speakers, hits reviewed by hand).
 
 ## 1. Creator events: check results
 
-Two dates per narrative, because the check showed they can differ:
+Three markers per narrative:
 - **First exposure:** the first time the story is mentioned on his stream at all (he reads a post, plays a clip, jokes).
-- **Creator event:** the first time he (or a clip he plays and endorses) states the narrative's core claim.
+  **Day 0 of the event study (owner decision, 2026-12-11).**
+- **Creator event:** the first time he (or a clip he plays and endorses) states the narrative's core claim. Kept as
+  a second marker, used for the wording measure (Q1c).
+- **Origin (when it isn't him):** the first appearance of the narrative anywhere: a news report, an X post, a
+  Bluesky post, a Reddit post or comment (owner, 2026-12-11: "if it's not him, what's the first event"). This is Q1a's
+  answer, so it is **filled in only after the predictions file is committed**: news timestamps and manual X lookups
+  (logged), Reddit and Bluesky from the population data. Recorded per narrative: date and time (EST), platform, kind
+  of source (outlet / journalist / creator / official / ordinary account, the last never named), and the gap in hours
+  to his first exposure. If the earliest appearance found is his stream, origin = him.
 
-**Recommendation (owner to decide):** the event study's day 0 is the **first exposure**, because that is when his
-audience first meets the story. Creator event is kept as a second marker for the wording measure (Q1c). Either
-way, both are fixed here before any platform data is read.
+Markers 1 and 2 are fixed here, from transcripts only, before any platform data is read.
 
 | # | Narrative | Draft date | First exposure (checked) | Creator event (checked) | Change? |
 |---|---|---|---|---|---|
@@ -21,7 +27,7 @@ way, both are fixed here before any platform data is read.
 | 2 | RAF Fairford plot overblown | Sep 28 | Sep 28, ~2 h 14 min in (`v2886521089`, news clip) | Sep 28, ~2 h 18 min ("diesel thieves", "Four Lions") | none |
 | 3 | France riots = immigrants (and his counter) | Oct 4 (main Oct 6) | Oct 4, ~17 min in (`v2891901655`: "something very funny is happening on the timeline" about the French protests) | Oct 6, ~3 h 16 min (`v2893589665`: "France fighting back... rioting"); the immigrant framing is a clip he plays at ~4 h 17 min, his rebuttal follows | none, but the immigrant claim itself first appears Oct 6 |
 | 4 | Iowa lead azide detonation | Nov 20 | **Nov 17**, ~4 h 46 min in (`v2931601927`: reads the Army's Nov 20 detonation notice; transcribed "lead as Zyde"; "Iowa mentioned") | Nov 20, ~2 h 17 min (`v2935213810`: "no situation in which exploding 10,000 pounds of lead is a good idea") | **yes: first exposure moves 3 days earlier** |
-| 5 | Asmongold vs the GTA VI voice actress | Nov 25 | **Nov 19**, ~44 min in (`v2934025082`: Asmongold says GTA 6 is "a simp simulator", "a game meant for women"; a long segment) | Nov 25, ~64 min (`v2940591649`: the voice-actress dispute itself) | **yes, and the narrative needs redefining (below)** |
+| 5 | Asmongold's GTA VI complaints (redefined; voice-actress dispute coded inside it) | Nov 25 | **Nov 19**, ~44 min in (`v2934025082`: Asmongold says GTA 6 is "a simp simulator", "a game meant for women"; a long segment) | Nov 25, ~64 min (`v2940591649`: the voice-actress dispute itself) | **yes: redefined as a family from Nov 19 (owner, 2026-12-11)** |
 | 6 (reserve) | IRGC letter urging Americans to vote | Sep 29 | Sep 29, ~6 h 46 min in (`v2887389052`: "the IRGC writes a 26-page letter to the Americans") | same | none |
 
 Notes:
@@ -29,7 +35,7 @@ Notes:
   the voice-actress dispute, and returned to Asmongold/GTA almost daily (Nov 21-28, Dec 1, Dec 5). The Nov 25 event
   sits inside his own ongoing coverage, so its pre-period is contaminated by him. **Recommendation:** redefine #5 as
   the family "Asmongold's GTA VI complaints" with first exposure Nov 19, and treat the voice-actress dispute as a
-  sub-narrative coded inside it. Alternative: swap #5 for the reserve (#6) and park drama for later.
+  sub-narrative coded inside it. **Owner agreed 2026-12-11.** Day 0 = Nov 19.
 - **Narrative 4:** the Nov 17 mention was ~1-2 minutes, reading the notice and joking. It is exactly the "passing
   mention" the check was for. Under the draft rule ("if an earlier mention exists, that becomes the event") day 0
   moves to Nov 17.
@@ -39,11 +45,18 @@ Notes:
   Sep 21 RAF refuelling story; 2025 Asmongold mentions unrelated to GTA).
 - Exact video ids and timestamps for every hit: `data/pz_hits.json` in `patient-zero-private` (holds transcript snippets).
 
-### Coverage gaps (open)
-The hub has **no transcript for Sep 13, Sep 19, Sep 25, Oct 2, Oct 18, Oct 22 and Dec 6**. Every other day from
-Sep 1 to Dec 10 has one. If he streamed on those days, an earlier mention could be missed. The ones that matter:
-Sep 25 (three days before narratives 2, 6, 1) and Oct 2 (two days before #3). **To check:** were those days off,
-or are there untranscribed VODs? (Owner or the Hasan-archive session.)
+### Coverage gaps (checked 2026-12-11)
+The hub had no transcript for Sep 13, 19, 25, Oct 2, 18, 22 and Dec 6. Checked against his YouTube VOD channel
+(@HasanAbiVODs3 listing: the PC's `vod-archive\older\videos.txt` from Nov 11, plus a fresh title listing for December)
+and the hub's Twitch archive inventory:
+- **Sep 13, 19, 25, Oct 2, Oct 18, Dec 6: no stream** (the channel posts a 9-minute "NO STREAM TODAY" placeholder for
+  each; Twitch shows no VOD on the three days still in its archive window).
+- **Oct 22: real stream, ~6.9 h**; the Twitch VOD was deleted ("(Deleted Vod)"), YouTube copy `2bQMfsw_VJ4`. Searched
+  now from YouTube's auto-captions (already on the PC; no speaker labels): **no mention of narratives 1-5**; one IRGC
+  callback (~86 min in), after Sep 29, so nothing changes. A proper transcript is still needed (placebo screening searches
+  every day): backfill handed to the Hasan-archive project (see LATEST.md Open).
+
+So every creator-event date above stands with full coverage of the window.
 
 Also: turbo transcription mangles rare words ("lead azide" became "lead as Zyde"), so the search used broad
 patterns (anchor word plus context word within 60 seconds) and every hit was read. Passing mentions shorter than a

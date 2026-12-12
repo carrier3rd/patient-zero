@@ -118,7 +118,7 @@ sometimes the event's date, not his: e.g. the Mamdani rally was Nov 5, he covere
 
 Window: **Sep 14 - Dec 9 2026** (14 days before the first event to 14 days after the last).
 
-Steps before freezing (**2026-12-11: creator-event check done, see `PILOT.md`: #4 moves to Nov 17, #5 needs redefining**):
+Steps before freezing (**2026-12-11: creator-event check done, see `PILOT.md`: day 0 = first exposure; #4 moves to Nov 17; #5 redefined from Nov 19; no coverage gaps**):
 - **Verify each creator event** by searching all his transcripts for the earliest mention, including passing mentions
   under a minute that the story list doesn't count. If an earlier mention exists, that becomes the event.
 - **Write each narrative's coding rule** (what counts as stating it, what counts as mocking/rebutting it) and its
