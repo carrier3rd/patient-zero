@@ -87,7 +87,7 @@ Exact times from the post id (snowflake: ms = (id >> 22) + 1288834974657). Epoch
 | N2 | 1790626560 | 1790583360 | `fairford (overblown OR hoax OR "not a plot" OR "no plot" OR diesel OR fuel OR released OR bail OR "no explosives")`; `fairford` |
 | N3 (3a) | 1791137460 | 1791094260 | `(france OR french OR paris) (riot OR riots) (immigrant OR immigrants OR migrant OR migrants OR muslim OR muslims)` |
 | N3 (3b) | same | same | `(france OR french) (riot OR riots) ("french tradition" OR austerity OR "national sport")` |
-| N4 | 1794958680 | 1794915480 | `iowa (army OR detonation OR detonate) lead`; `"lead azide"` (also check 12 h before 1795216500 isn't needed: t0 is first exposure) |
+| N4 | 1794958680 | 1794915480 | `iowa (army OR detonation OR detonate) lead`; `"lead azide"` |
 | N5 | 1795117980 | 1795074780 | `asmongold (gta OR "gta 6" OR "gta vi") (women OR simp OR "simp simulator")` |
 | N6 | 1790730780 | 1790687580 | `(iran OR irgc) letter (americans OR midterm OR midterms OR vote)` |
 
