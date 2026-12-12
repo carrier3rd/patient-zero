@@ -54,7 +54,7 @@ and the hub's Twitch archive inventory:
 - **Oct 22: real stream, ~6.9 h**; the Twitch VOD was deleted ("(Deleted Vod)"), YouTube copy `2bQMfsw_VJ4`. Searched
   now from YouTube's auto-captions (already on the PC; no speaker labels): **no mention of narratives 1-5**; one IRGC
   callback (~86 min in), after Sep 29, so nothing changes. A proper transcript is still needed (placebo screening searches
-  every day): backfill queued by the Hasan-archive session (PC GPU, no paid spend; expected on the hub ~1-2 AM Dec 12 as
+  every day): backfill queued by the Hasan-archive session (PC GPU, no paid spend; owner asked 10:05 PM Dec 11 to run it immediately; lands as
   `data\transcripts\2bQMfsw_VJ4.json`); rerun the search on it when it lands.
 
 So every creator-event date above stands with full coverage of the window.
@@ -93,7 +93,7 @@ by a fixed rule: phrases he used in the segment that do not appear in the news c
 
 Two placebos per narrative, chosen by this procedure and frozen before any platform data is read.
 
-**Finding (2026-12-12): the archives' story lists are partly built from Reddit.** Both archives' `features.py`
+**Finding (2026-12-11): the archives' story lists are partly built from Reddit.** Both archives' `features.py`
 build their story list from two kinds of item: stream topic labels and "top Reddit titles" (the highest-scoring
 posts per subreddit and week, `story_items` / `reddit_top_titles`). A story list is therefore not platform-blind:
 a story can exist in it *because* it was big on Reddit. Consequences:

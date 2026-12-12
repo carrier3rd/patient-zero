@@ -6,6 +6,8 @@ their markers come from (lineage), and how accounts drift between movements (tra
 and the Hasan/Destiny archives' transcripts as data; changes neither. Repos: public `carrier3rd/patient-zero` (this folder), private `carrier3rd/patient-zero-private` (sibling folder).
 
 ## Changes
+(Note 2026-12-11 10:07 PM: the first six entries were timed by the Hasan-archive session and run late; the folder
+files date from ~9:40 PM, so all six happened before then. Entries from here on use the machine clock.)
 - 2026-12-11 ~9:35 PM EST: folder created with `DESIGN-DRAFT.md` (draft design, pilot scope, rules, open decisions).
   Written from the Hasan-archive session after a discussion of Renée DiResta's work. No data read, nothing frozen.
 
@@ -30,7 +32,7 @@ and the Hasan/Destiny archives' transcripts as data; changes neither. Repos: pub
   `patient-zero`, terminal profile and project map updated. The name doesn't assume a single origin: finding that a
   narrative has none is a valid result.
 
-- 2026-12-11 ~11:15 PM EST (this project's own session, from a brief sent by the Hasan-archive session): pre-freeze
+- 2026-12-11 ~9:45 PM EST (this project's own session, from a brief sent by the Hasan-archive session): pre-freeze
   creator-event check done on all 244 hub transcripts (read-only; script `tools/pz_search.py`, run on the server from
   the user folder, output in the private repo: `patient-zero-private/data/pz_hits.json`). Results, draft coding rules and the
   placebo procedure in new `PILOT.md`. Findings: #1, #2, #3, #6 dates hold; **#4 Iowa first exposure is Nov 17**
@@ -38,23 +40,23 @@ and the Hasan/Destiny archives' transcripts as data; changes neither. Repos: pub
   daily, so the Nov 25 voice-actress event isn't clean (recommend redefining as a family from Nov 19, or swapping in
   the reserve). No transcripts for Sep 13, 19, 25, Oct 2, 18, 22, Dec 6 (off days or missing: to check). Machines
   touched: server (two files in the user folder: `pz_search.py`, `pz_hits.json`; hub untouched). No platform data read.
-- 2026-12-11 ~11:15 PM EST: owner created GitHub repos `carrier3rd/patient-zero` (public) and
+- 2026-12-11 ~9:45 PM EST: owner created GitHub repos `carrier3rd/patient-zero` (public) and
   `carrier3rd/patient-zero-private` (private).
-- 2026-12-11 ~11:30 PM EST: repos wired up (owner: "yes and permission to whatever repos"). This folder = public repo
+- 2026-12-11 ~9:50 PM EST: repos wired up (owner: "yes and permission to whatever repos"). This folder = public repo
   (design, PILOT.md, predictions, constants, code, results; `.gitignore` keeps any `data/` out). Sibling folder
   `C:\Users\carri\projects\patient-zero-private` = private repo (hit files with transcript snippets, later the X
   lookup log and anything about audiences). This LATEST.md is the log for both. Commits as Claude, like the other
   projects.
 
-- 2026-12-11 ~11:50 PM EST: owner decisions: day 0 = first exposure on his stream; add an **origin** marker (first
+- 2026-12-11 ~10:00 PM EST: owner decisions: day 0 = first exposure on his stream; add an **origin** marker (first
   appearance anywhere, when it isn't him), filled only after predictions are committed; #5 redefined as "Asmongold's
   GTA VI complaints" from Nov 19. Missing transcript days checked: Sep 13, 19, 25, Oct 2, 18, Dec 6 were no-stream days
   (YouTube VOD channel placeholders, Twitch inventory); **Oct 22 was a real stream** (Twitch VOD deleted, YouTube copy
   `2bQMfsw_VJ4`). Its YouTube auto-captions (already on the PC) show no pilot mentions, so all dates stand. Read-only:
   one yt-dlp title listing of the VOD channel, the hub's inventory copied to scratchpad. PILOT.md updated.
 
-- 2026-12-12 ~12:20 AM EST: Oct 22 backfill queued by the Hasan-archive session (one-off `OLDER_EXTRA`, PC GPU, no
-  paid spend; logged in its vod-archive CHANGELOG). Expected on the hub ~1-2 AM as `data\transcripts\2bQMfsw_VJ4.json`;
+- 2026-12-11 ~10:03 PM EST: Oct 22 backfill queued by the Hasan-archive session (one-off `OLDER_EXTRA`, PC GPU, no
+  paid spend; logged in its vod-archive CHANGELOG). Was due after the 12:00 AM run; owner asked at 10:05 PM to run it now instead, request sent to the Hasan session. Lands as `data\transcripts\2bQMfsw_VJ4.json`;
   check `vod-archive\older\handoff.json` status "in_hub". Placebo procedure revised (PILOT.md 3): both archives' story
   lists are partly built from top Reddit titles, so placebos come from Wikipedia Current Events + Destiny's own episode
   titles, never a story list; the pilot narratives' selection carries that caveat (disclosed). No Destiny story list exists.
