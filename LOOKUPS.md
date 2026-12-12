@@ -76,3 +76,20 @@ earlier). If nothing earlier than his stream is found, origin = him and `verdict
   Read them as "Claude, public API". Also: `ordinary` is used whenever an account isn't plainly a known outlet,
   journalist, creator, official or politician (L0009: a self-described policy group).
 
+
+## Query plan for the remaining narratives (written 2026-12-12 ~4:30 PM EST, before running them)
+Method as N1: first the decisive question (any `states` post before t0 - 12 h?), using `until_time:<t0-12h>` on the
+Latest tab; then, if needed, narrowing windows (`since_time`/`until_time`) to date the earliest `states` post.
+Exact times from the post id (snowflake: ms = (id >> 22) + 1288834974657). Epochs (UTC seconds):
+
+| # | t0 | t0 - 12 h | Decisive queries (until_time = t0 - 12 h) |
+|---|---|---|---|
+| N2 | 1790626560 | 1790583360 | `fairford (overblown OR hoax OR "not a plot" OR "no plot" OR diesel OR fuel OR released OR bail OR "no explosives")`; `fairford` |
+| N3 (3a) | 1791137460 | 1791094260 | `(france OR french OR paris) (riot OR riots) (immigrant OR immigrants OR migrant OR migrants OR muslim OR muslims)` |
+| N3 (3b) | same | same | `(france OR french) (riot OR riots) ("french tradition" OR austerity OR "national sport")` |
+| N4 | 1794958680 | 1794915480 | `iowa (army OR detonation OR detonate) lead`; `"lead azide"` (also check 12 h before 1795216500 isn't needed: t0 is first exposure) |
+| N5 | 1795117980 | 1795074780 | `asmongold (gta OR "gta 6" OR "gta vi") (women OR simp OR "simp simulator")` |
+| N6 | 1790730780 | 1790687580 | `(iran OR irgc) letter (americans OR midterm OR midterms OR vote)` |
+
+X search was blocked for the burner from ~3:05 PM EST Dec 12 (home feed loads; search returns "Something went
+wrong"), so N2-N6 are pending.
