@@ -53,12 +53,14 @@ and the Hasan/Destiny archives' transcripts as data; changes neither. Repos: pub
   `2bQMfsw_VJ4`). Its YouTube auto-captions (already on the PC) show no pilot mentions, so all dates stand. Read-only:
   one yt-dlp title listing of the VOD channel, the hub's inventory copied to scratchpad. PILOT.md updated.
 
+- 2026-12-12 ~12:20 AM EST: Oct 22 backfill queued by the Hasan-archive session (one-off `OLDER_EXTRA`, PC GPU, no
+  paid spend; logged in its vod-archive CHANGELOG). Expected on the hub ~1-2 AM as `data\transcripts\2bQMfsw_VJ4.json`;
+  check `vod-archive\older\handoff.json` status "in_hub". Placebo procedure revised (PILOT.md 3): both archives' story
+  lists are partly built from top Reddit titles, so placebos come from Wikipedia Current Events + Destiny's own episode
+  titles, never a story list; the pilot narratives' selection carries that caveat (disclosed). No Destiny story list exists.
+
 ## Open
-- **Backfill Oct 22 2026** (owner: "backfill if it's there"): YouTube `2bQMfsw_VJ4` (~6.9 h, Twitch VOD deleted) needs
-  a full transcript in the Hasan archive. That is the Hasan-archive project's pipeline (PC older-VOD path), so it is
-  done from that project's session, not here. Sent to the Hasan-archive session (`vod-archive-95`) ~12:00 AM EST Dec 12
-  at the owner's request; it replies with the file name when the transcript is on the hub. Then rerun
-  `tools/pz_search.py` on it.
-- Locate the Destiny archive's story list for placebos (`C:\Users\carri\destiny-archive` / thedestinyproject).
+- When the Oct 22 transcript (`2bQMfsw_VJ4`) is on the hub: rerun `tools/pz_search.py` on it, update PILOT.md 1.
+- Pick placebos per PILOT.md 3 (Wikipedia Current Events + Destiny episode titles; needs the seed in a constants module).
 - DESIGN-DRAFT.md section 9 leftovers.
 - Pick up in its own Claude session (one session per project).

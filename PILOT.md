@@ -54,7 +54,8 @@ and the hub's Twitch archive inventory:
 - **Oct 22: real stream, ~6.9 h**; the Twitch VOD was deleted ("(Deleted Vod)"), YouTube copy `2bQMfsw_VJ4`. Searched
   now from YouTube's auto-captions (already on the PC; no speaker labels): **no mention of narratives 1-5**; one IRGC
   callback (~86 min in), after Sep 29, so nothing changes. A proper transcript is still needed (placebo screening searches
-  every day): backfill handed to the Hasan-archive project (see LATEST.md Open).
+  every day): backfill queued by the Hasan-archive session (PC GPU, no paid spend; expected on the hub ~1-2 AM Dec 12 as
+  `data\transcripts\2bQMfsw_VJ4.json`); rerun the search on it when it lands.
 
 So every creator-event date above stands with full coverage of the window.
 
@@ -90,18 +91,31 @@ by a fixed rule: phrases he used in the segment that do not appear in the news c
 
 ## 3. Placebo procedure (draft, fixed before any selection)
 
-Two placebos per narrative, chosen by this procedure and frozen before any platform data is read:
-1. **Candidate pool for each narrative's week** (Mon-Sun containing its first exposure):
-   (a) stories in the Destiny archive's story list first covered by Destiny in that week; (b) entries in Wikipedia's
-   Current Events portal for the same seven days.
-2. **Drop** any candidate Hasan ever mentioned: search all his transcripts (same script, same broad patterns) from
-   the window start to Dec 10. Any hit, even passing, drops it.
-3. **Match on kind:** geopolitics (#1, #2, #6), domestic US (#4), Europe domestic (#3), streamer drama (#5). For
-   drama, Wikipedia rarely lists any, so (a) only.
-4. **Pick:** list the remaining candidates of the right kind, number them in the order they appear in the source,
-   and draw two with a fixed seed (in the constants module). No judging which "look comparable" after the fact.
-5. **Do not use volume:** matching by platform volume would mean reading platform data, so volume is reported
-   afterwards as a check, not used to pick.
-6. Placebo coding rules are written the same way as section 2, before any platform data is read.
+Two placebos per narrative, chosen by this procedure and frozen before any platform data is read.
 
-Open: the Destiny archive's story list location and format (the Hasan-archive session or owner to point at it).
+**Finding (2026-12-12): the archives' story lists are partly built from Reddit.** Both archives' `features.py`
+build their story list from two kinds of item: stream topic labels and "top Reddit titles" (the highest-scoring
+posts per subreddit and week, `story_items` / `reddit_top_titles`). A story list is therefore not platform-blind:
+a story can exist in it *because* it was big on Reddit. Consequences:
+- **Placebos are not drawn from any story list.** Volume-blind sources only (below).
+- **No Destiny story list exists anyway:** the Destiny archive (`destiny-archive`) has episodes and transcripts but no
+  `stories.json`/`themes.json` on the PC or the server.
+- **Disclosure for the pilot narratives:** they were picked from the Hasan hub's story list (Reddit *counts* not
+  read, but the list itself may carry Reddit-sourced items). Their creator events were then verified from transcripts
+  only, so day 0 is unaffected; the write-up says the *choice* of narratives may lean toward stories that were big on
+  Reddit. That bias works against H1-H3 being found by accident only if stated; it is stated here.
+
+Procedure:
+1. **Candidate pool for each narrative's week** (Mon-Sun containing its first exposure):
+   (a) entries in **Wikipedia's Current Events portal** for those seven days (news, not platform data);
+   (b) topics in **Destiny's own content** that week, from his episode titles and descriptions in the Destiny archive
+   (`episodes.json`; transcripts only to confirm the topic). Not from any story list.
+2. **Drop** any candidate Hasan ever mentioned: search all his transcripts (same script, broad patterns, Oct 22
+   included once backfilled) from Sep 1 to Dec 10. Any hit, even passing, drops it.
+3. **Match on kind:** geopolitics (#1, #2, #6), Europe domestic (#3), US domestic (#4), streamer/gaming drama (#5).
+   Wikipedia rarely lists drama, so #5's pool is (b) only; if (b) has fewer than two, widen to +-1 week, then report
+   #5 with one or zero placebos rather than reach for a Reddit-built list.
+4. **Pick:** number the remaining candidates of the right kind in source order and draw two with a fixed seed (in
+   the constants module). No judging which "look comparable" after the fact.
+5. **No volume matching:** volume is platform data; it is reported afterwards as a check, never used to pick.
+6. Placebo coding rules are written the same way as section 2, before any platform data is read.
