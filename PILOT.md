@@ -105,17 +105,45 @@ a story can exist in it *because* it was big on Reddit. Consequences:
   only, so day 0 is unaffected; the write-up says the *choice* of narratives may lean toward stories that were big on
   Reddit. That bias works against H1-H3 being found by accident only if stated; it is stated here.
 
-Procedure:
-1. **Candidate pool for each narrative's week** (Mon-Sun containing its first exposure):
-   (a) entries in **Wikipedia's Current Events portal** for those seven days (news, not platform data);
-   (b) topics in **Destiny's own content** that week, from his episode titles and descriptions in the Destiny archive
-   (`episodes.json`; transcripts only to confirm the topic). Not from any story list.
-2. **Drop** any candidate Hasan ever mentioned: search all his transcripts (same script, broad patterns, Oct 22
-   included once backfilled) from Sep 1 to Dec 10. Any hit, even passing, drops it.
-3. **Match on kind:** geopolitics (#1, #2, #6), Europe domestic (#3), US domestic (#4), streamer/gaming drama (#5).
-   Wikipedia rarely lists drama, so #5's pool is (b) only; if (b) has fewer than two, widen to +-1 week, then report
-   #5 with one or zero placebos rather than reach for a Reddit-built list.
-4. **Pick:** number the remaining candidates of the right kind in source order and draw two with a fixed seed (in
-   the constants module). No judging which "look comparable" after the fact.
-5. **No volume matching:** volume is platform data; it is reported afterwards as a check, never used to pick.
-6. Placebo coding rules are written the same way as section 2, before any platform data is read.
+Procedure (as run 2026-12-11; code `tools/pick_placebos.py`, `tools/screen.py`; constants v3):
+1. **Pool for each narrative's week** (Mon-Sun containing its first exposure: Sep 28-Oct 4 for #1, #2, #3, #6;
+   Nov 16-22 for #4, #5): top-level stories on **Wikipedia's Current Events portal** those days (snapshot of 70 day
+   pages fetched 2026-12-11 ~10:08 PM, hash in constants), in the narrative's match category and region:
+   #1 Law and crime, outside the US and Europe; #2 Law and crime, Europe; #3 Politics and elections, Europe;
+   #4 US stories outside war, diplomacy, sport and arts; #5 Arts and culture or Science and technology, any region;
+   #6 International relations, any region. Stories whose main link was already a top-level item in the 28 days
+   before the week are dropped as ongoing. Region = first link naming a US or European place.
+   (Destiny's episode feed was planned as a second source and dropped: its episodes that week are debates and a
+   creator handle, not datable stories. No story list is used, because the archives' lists are partly built from
+   Reddit.)
+2. **Seeded order:** each pool shuffled with seed 20261211 (per narrative).
+3. **Hasan screen:** keywords for every candidate written by hand *before* searching (`placebo/screen_keywords.json`),
+   searched in all 94 of his transcripts Sep 1-Dec 10 (plus Oct 22's YouTube captions), every hit read. A candidate
+   drops only if a hit is about that story. Pilot stories and their parent stories are excluded outright.
+4. Walk each order; the **first two that pass** are the placebos. A story already picked by an earlier narrative is
+   skipped (none collided).
+5. **No volume matching** (volume is platform data); volume is reported afterwards as a check.
+6. Placebo coding rules are written the same way as section 2, before any platform data is read (to do).
+
+### Placebos picked (2026-12-11 ~10:45 PM EST, constants v3)
+
+| Narrative | Placebo 1 | Placebo 2 | Dropped on the way |
+|---|---|---|---|
+| #1 FlyDubai | Mexico's Supreme Court strips Chihuahua's power to annul elections (Sep 29) | Torreón, Coahuila school knife attack (Oct 1) | Flydubai (pilot story) |
+| #2 Fairford | England and Wales early prisoner release (Oct 1) | Skopje raid on suspected Islamic State members (Sep 28) | none |
+| #3 France | Romania's parliament rejects PM-designate Mureșan (Sep 30) | Latvian parliamentary election (Oct 3) | none (Latvia hits were other stories) |
+| #4 Iowa | Parma, Ohio baby-shower shootout (Nov 21) | Grand Canyon North Rim plane crash (Nov 16) | Apple outage (he covered it live Nov 17) |
+| #5 Asmongold/GTA | 63rd Golden Horse Awards, Taipei (Nov 22) | Voyager 1 reaches one light-day (Nov 18) | Apple outage; PlayStation outage (parent story); Pattinson as Bond (covered Nov 16) |
+| #6 IRGC letter (reserve) | Nicaragua quits the Central American Parliament (Oct 4) | EU halts payments to Sierra Leone (Oct 1) | none |
+
+**Weaknesses, stated now:**
+- **Salience.** "Never mentioned by Hasan" plus a Wikipedia pool selects small stories (a Mexican court ruling, a
+  Norwegian-scale crime), while the narratives are big ones. If placebos barely appear on Reddit/Bluesky at all, "no
+  rise after day 0" for them is close to automatic and says little. **Proposal:** treat the placebos as a secondary
+  check, and make the primary control the same narrative among the non-audience comparison group (DESIGN-DRAFT 4,
+  step 3a), which is matched on salience by construction. Report placebo volume next to narrative volume.
+- **#5's placebos are not drama.** No volume-blind source of streamer drama was found. #5 leans on the comparison group.
+- **Contamination note:** locating the pilot stories in the portal showed their news dates (e.g. Fairford arrests
+  listed Sep 27, the day before his first mention). That is news timing, not platform data, but it touches Q1a; the
+  predictions file must say this was seen.
+- **Oct 22:** screened from captions only; re-screen when the full transcript lands.

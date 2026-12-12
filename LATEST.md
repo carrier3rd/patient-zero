@@ -66,8 +66,18 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   ~11:30 PM-midnight. Log: `vod-archive\logs\older-transcribe.log`. A watcher in this session runs the pilot search on
   it when it lands. If the session has closed by then, run it by hand.
 
+- 2026-12-11 10:50 PM EST: constants module and placebos (owner: "set up the constants module and pick the placebos").
+  `patient_zero/constants.py` (v3, development, not frozen) + `constants_lock.py` (sha256 pin, checked at run start, the
+  socialscope pattern). `tools/pick_placebos.py` (pools from a Wikipedia Current Events snapshot, seeded order),
+  `tools/screen.py` (Hasan screen, run on the server over 94 transcripts Sep 1-Dec 10 + Oct 22 captions),
+  `placebo/screen_keywords.json` (hand-written before the screen). 12 placebos picked, table in PILOT.md 3. Destiny's
+  feed dropped as a source (no datable stories). Private repo: wiki snapshot, pools, screen hits. Machines: server user
+  folder gained pz_screen.py, pz_screen_kw.json, pz_screen_hits.json (hub untouched). Raised: placebo salience problem
+  (proposal: comparison group as primary control), #5 placebos aren't drama, portal showed pilot stories' news dates.
+
 ## Open
-- When the Oct 22 transcript (`2bQMfsw_VJ4`) is on the hub: rerun `tools/pz_search.py` on it, update PILOT.md 1.
-- Pick placebos per PILOT.md 3 (Wikipedia Current Events + Destiny episode titles; needs the seed in a constants module).
+- When the Oct 22 transcript (`2bQMfsw_VJ4`) is on the hub: rerun `tools/pz_search.py` and `tools/screen.py` on it,
+  update PILOT.md 1 and 3 (a placebo hit there means the next in its seeded order replaces it: new constants version).
+- Owner: placebo salience proposal (PILOT.md 3 weaknesses). Then placebo coding rules, the predictions file.
 - DESIGN-DRAFT.md section 9 leftovers.
 - Pick up in its own Claude session (one session per project).
