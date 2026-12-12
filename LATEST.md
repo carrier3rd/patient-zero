@@ -103,11 +103,14 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   record) and `tools/lookup_log.py` (`add` stamps id/time and refuses rule breaks, `check`, `origins` builds
   origins.json with gap and H1 verdict; checks the constants pin). Tested in scratchpad only (refused a named
   ordinary account; gap and verdict right); the real log is empty. Private repo: `lookups/` with `shots/`.
+- 2026-12-12 ~1:20 AM EST: `patient-zero-private/lookups/t0.json` written: first exposure per narrative in UTC =
+  Twitch VOD start (`timestamp` in the hub's `data/audio/<vid>.info.json` on the PC; the `videos` table has dates only)
+  + the offset in constants. N1 Sep 30 19:17, N2 Sep 28 20:16, N3 Oct 4 18:11, N4 Nov 17 23:38, N5 Nov 19 19:53,
+  N6 Sep 30 01:13 (UTC). Assumes the VOD has no gaps before the offset.
 
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
-- Before lookups: `lookups/t0.json` (first exposure per narrative in UTC = VOD start from the hub DB + offset).
 - Next (PREDICTIONS.md 4): origin lookups (X manual in Firefox, logged per LOOKUPS.md), Bluesky check,
   then samples and Reddit pulls. Freeze review (fresh clone) whenever the owner wants it.
 - DESIGN-DRAFT.md section 9 leftovers.
