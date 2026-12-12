@@ -122,10 +122,17 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   (3.5 missing r/Hasan_Piker weeks, no r/politics/news/worldnews, sitewide index only for September); options A/B/C,
   C recommended; nothing pulled (downloads need the owner's yes).
 
+- 2026-12-12 ~4:25 PM and ~6:30 PM EST: X search retried, still restricted for the burner (first an error, at 6:30 an
+  empty result for a query that returned posts at 2:45 PM). X work stopped for the day so the account isn't flagged
+  further. N2 news side logged (L0016: arrests Sep 27, bail and no-explosives reports Sep 28, hour unknown). Query plan
+  for N2-N6 committed in LOOKUPS.md before running.
+
 ## Open
 - Owner: REDDIT-PLAN.md option (A/B/C) before any pull.
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
+- X lookups N2-N6: retry after the burner ages (try one search first; if it returns posts, follow LOOKUPS.md's
+  query plan). Or the owner runs them by hand and Claude logs them.
 - Next (PREDICTIONS.md 4): origin lookups (X manual in Firefox, logged per LOOKUPS.md), Bluesky check,
   then samples and Reddit pulls. Freeze review (fresh clone) whenever the owner wants it.
 - DESIGN-DRAFT.md section 9 leftovers.
