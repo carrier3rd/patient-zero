@@ -108,7 +108,22 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   + the offset in constants. N1 Sep 30 19:17, N2 Sep 28 20:16, N3 Oct 4 18:11, N4 Nov 17 23:38, N5 Nov 19 19:53,
   N6 Sep 30 01:13 (UTC). Assumes the VOD has no gaps before the offset.
 
+- 2026-12-12 afternoon (owner at work, "run through everything autonomously ... till about 12"): **X origin lookups
+  started** in the owner's Firefox (burner @ContactTracerrr; Claude drove it after the stale browser-server processes
+  25532 and 6560 were stopped with the owner's go, so `read_only: false` took effect). **N1 done:** earliest X post
+  stating the terror claim 08:32 UTC Sep 30 (ordinary account, 10k-100k followers), 10.8 h before t0 ->
+  `leads_or_ties` (a miss for the 85% "follows" prediction). Robust: the incident itself only broke ~06:30 UTC.
+  Coding clarifications C1-C3 in LOOKUPS.md (C1 decided by Claude under the delegation: bare first reports =
+  mentions_only). X then refused searches ("Something went wrong") from ~3:05 PM: rate limit on the new account.
+  **Bluesky check:** Hasan has no Bluesky account of his own (`hasandpiker.bsky.social` has 0 posts); an automated
+  mirror of his X exists (`hasanabirepeater`, ~51k followers). Per constants, Bluesky = Q1a timing only, no event
+  study. Mirror feed (200 posts, `patient-zero-private/data/bluesky/`) shows no pilot-story post before any t0
+  (L0010-L0015). **REDDIT-PLAN.md:** the v4 audience/comparison definitions need data we don't have locally
+  (3.5 missing r/Hasan_Piker weeks, no r/politics/news/worldnews, sitewide index only for September); options A/B/C,
+  C recommended; nothing pulled (downloads need the owner's yes).
+
 ## Open
+- Owner: REDDIT-PLAN.md option (A/B/C) before any pull.
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
 - Next (PREDICTIONS.md 4): origin lookups (X manual in Firefox, logged per LOOKUPS.md), Bluesky check,

@@ -71,3 +71,8 @@ earlier). If nothing earlier than his stream is found, origin = him and `verdict
   a story breaks under `H1_MIN_GAP_HOURS` before t0, H1 partly measures news speed.
 - **C2 (same time):** `found` = a post serving the lookup's purpose was found (for `origin`: a `states` post). Lookups
   that saw only off-target or `mentions_only` posts log `found: false` and describe them in `summary`.
+- **C3 (2026-12-12 ~3:20 PM EST):** L0010-L0015 were read through Bluesky's public API (the mirror's feed, filtered
+  locally), not in the browser; `who` says `claude-firefox` only because the tool allows no other value for Claude.
+  Read them as "Claude, public API". Also: `ordinary` is used whenever an account isn't plainly a known outlet,
+  journalist, creator, official or politician (L0009: a self-described policy group).
+
