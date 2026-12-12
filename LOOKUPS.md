@@ -59,3 +59,15 @@ has its own pipeline.
 (public figures only), `first_exposure_utc` (t0), `gap_hours` (t0 minus origin; negative = he was first),
 `verdict` (`follows` if gap >= `H1_MIN_GAP_HOURS`, else `leads_or_ties`), `searched` (entry ids that found nothing
 earlier). If nothing earlier than his stream is found, origin = him and `verdict` = `leads_or_ties`.
+
+## Clarifications made during lookups (each dated, with what had been seen)
+- **2026-12-12 ~2:40 PM EST, C1 (Claude; owner delegated: "run through everything autonomously ... without asking for
+  my input"):** a bare first report of the event ("the plane was hijacked", "possible hijacking", "emergency code") is
+  `mentions_only`, not `states`. `states` needs the narrative's framing (for N1: terrorism or an attack aimed at
+  Israel/Israelis, "Israeli 9/11"). Applies to every narrative. **Seen before deciding:** N1 posts 06:40-07:17 UTC Sep 30
+  (L0001-L0003 plus one screen of 07:13-07:17 posts), including one unhedged "got hijacked ... carrying 180 Israelis"
+  at 07:13 UTC, which this rule codes `mentions_only`. Under this rule N1 is likely `leads_or_ties`, against the
+  committed prediction; the rule was chosen anyway because it matches PILOT.md 2's core claim. Weakness to report: when
+  a story breaks under `H1_MIN_GAP_HOURS` before t0, H1 partly measures news speed.
+- **C2 (same time):** `found` = a post serving the lookup's purpose was found (for `origin`: a `states` post). Lookups
+  that saw only off-target or `mentions_only` posts log `found: false` and describe them in `summary`.
