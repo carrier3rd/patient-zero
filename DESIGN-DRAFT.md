@@ -65,8 +65,9 @@ on X, posts, replies and quotes separately.
 2. **Line everything up on one clock:** each narrative's first appearance on each platform, and his creator event.
    That answers Q1a directly.
 3. **Event study for Q1b:** daily mentions and adoptions among his audience, from 14 days before to 14 days after his
-   creator event, compared with (a) the same narrative among the comparison group, and (b) placebo narratives among
-   his audience. His effect is the jump that (a) and (b) don't show.
+   creator event, compared with (a) the same narrative among the comparison group (**primary control**, owner
+   2026-12-12), and (b) placebo narratives among his audience (secondary check; PILOT.md 3). His effect is the jump
+   that (a) and (b) don't show.
 4. **Pre-trend check:** if mentions were already rising before he spoke, the jump can't be credited to him. Reported
    whatever it shows.
 5. **Wording (Q1c):** extract his distinctive phrases from the transcript (phrases rare before his event), then measure

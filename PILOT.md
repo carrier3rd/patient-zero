@@ -56,6 +56,10 @@ and the hub's Twitch archive inventory:
   callback (~86 min in), after Sep 29, so nothing changes. A proper transcript is still needed (placebo screening searches
   every day): backfill queued by the Hasan-archive session (PC GPU, no paid spend; owner asked 10:05 PM Dec 11 to run it immediately; lands as
   `data\transcripts\2bQMfsw_VJ4.json`); rerun the search on it when it lands.
+  **Whisper transcript landed 2026-12-12 12:37 AM** (YouTube refused the 10:41 PM download, the midnight run got it at
+  12:05 AM; `vod-archive\older\transcripts\yt_2bQMfsw_VJ4.json`, 411 min). Both searches rerun on it 2026-12-12:
+  **narratives 1-5: no hits**; #6 IRGC: 6 hits, all after Sep 29, so day 0 stands. Hit files in the private repo
+  (`data/pz_hits_oct22.json`, `data/screen_oct22.json`).
 
 So every creator-event date above stands with full coverage of the window.
 
@@ -146,4 +150,10 @@ Procedure (as run 2026-12-11; code `tools/pick_placebos.py`, `tools/screen.py`; 
 - **Contamination note:** locating the pilot stories in the portal showed their news dates (e.g. Fairford arrests
   listed Sep 27, the day before his first mention). That is news timing, not platform data, but it touches Q1a; the
   predictions file must say this was seen.
-- **Oct 22:** screened from captions only; re-screen when the full transcript lands.
+- **Oct 22:** closed 2026-12-12. Re-screened on the Whisper transcript: **no placebo has a hit**, so all 12 picks
+  stand (one non-picked candidate, Egypt journalist censorship, had 2 keyword hits; it was never picked, so nothing
+  changes). Owner had already chosen (same morning) to accept the captions screen if no transcript came.
+
+**Owner decision 2026-12-12 (control):** the **primary control is the same narrative among the non-audience
+comparison group** (DESIGN-DRAFT 4, step 3a), matched on salience by construction. Placebos are a **secondary check**;
+placebo volume is reported next to narrative volume.

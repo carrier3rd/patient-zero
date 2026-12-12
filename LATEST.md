@@ -78,10 +78,15 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   retry ("Sign in to confirm you're not a bot"; `vod-archive\logs\older-dl.log`). The older queue finished without it
   (181 of 182). Stopped this session's watcher. Oct 22 is covered only by YouTube auto-captions (both searches ran on them).
 
+- 2026-12-12 morning: owner decisions: accept the Oct 22 captions screen; **comparison group = primary control,
+  placebos secondary** (PILOT.md 3, DESIGN-DRAFT 4 step 3). Then found the Oct 22 transcript had landed after all: the
+  midnight run downloaded it at 12:05 AM and handed it off at 12:37 AM (`vod-archive\older\transcripts\yt_2bQMfsw_VJ4.json`).
+  Both searches rerun on it locally (copy in scratchpad, run with `python -I`): narratives 1-5 no hits, IRGC 6 hits all
+  after day 0, **no placebo hit**; all dates and picks stand, no new constants version. Hit files:
+  `patient-zero-private/data/pz_hits_oct22.json`, `screen_oct22.json`. Side note: the owner signed into YouTube in
+  Firefox for a cookie retry; `yt-dlp --cookies-from-browser firefox` worked (metadata only), but no download was needed.
+
 ## Open
-- Oct 22: no Whisper transcript (YouTube bot block). Owner choice: accept the captions screen as final (recommended), or
-  retry later / with browser cookies. If a transcript ever lands: rerun `tools/pz_search.py` and `tools/screen.py` on it,
-  update PILOT.md 1 and 3 (a placebo hit there means the next in its seeded order replaces it: new constants version).
-- Owner: placebo salience proposal (PILOT.md 3 weaknesses). Then placebo coding rules, the predictions file.
+- Constants v4: drop the "re-screen Oct 22" note in the PLACEBOS comment (closed); add placebo prefilters/coding rules.
 - DESIGN-DRAFT.md section 9 leftovers.
 - Pick up in its own Claude session (one session per project).
