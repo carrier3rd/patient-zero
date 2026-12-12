@@ -74,9 +74,13 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   feed dropped as a source (no datable stories). Private repo: wiki snapshot, pools, screen hits. Machines: server user
   folder gained pz_screen.py, pz_screen_kw.json, pz_screen_hits.json (hub untouched). Raised: placebo salience problem
   (proposal: comparison group as primary control), #5 placebos aren't drama, portal showed pilot stories' news dates.
+- 2026-12-11 11:50 PM EST: Oct 22 backfill FAILED. YouTube refused the download of `2bQMfsw_VJ4` at 10:41 PM and on
+  retry ("Sign in to confirm you're not a bot"; `vod-archive\logs\older-dl.log`). The older queue finished without it
+  (181 of 182). Stopped this session's watcher. Oct 22 is covered only by YouTube auto-captions (both searches ran on them).
 
 ## Open
-- When the Oct 22 transcript (`2bQMfsw_VJ4`) is on the hub: rerun `tools/pz_search.py` and `tools/screen.py` on it,
+- Oct 22: no Whisper transcript (YouTube bot block). Owner choice: accept the captions screen as final (recommended), or
+  retry later / with browser cookies. If a transcript ever lands: rerun `tools/pz_search.py` and `tools/screen.py` on it,
   update PILOT.md 1 and 3 (a placebo hit there means the next in its seeded order replaces it: new constants version).
 - Owner: placebo salience proposal (PILOT.md 3 weaknesses). Then placebo coding rules, the predictions file.
 - DESIGN-DRAFT.md section 9 leftovers.
