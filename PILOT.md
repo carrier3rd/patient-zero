@@ -1,0 +1,94 @@
+# Patient Zero: pilot narratives, verified creator events, coding rules, placebo procedure
+
+DRAFT, 2026-12-11. Nothing frozen. **No Reddit, Bluesky or X data read.** Inputs used: Hasan transcripts only
+(server hub `data\transcripts`, 244 files, Oct 2024 - Dec 10 2026; the 45 on the PC are all also on the hub) and the
+hub's `public.db` `videos` table for dates. Search script: `tools/pz_search.py` (read-only, regex over every
+transcript segment, all speakers, hits reviewed by hand).
+
+## 1. Creator events: check results
+
+Two dates per narrative, because the check showed they can differ:
+- **First exposure:** the first time the story is mentioned on his stream at all (he reads a post, plays a clip, jokes).
+- **Creator event:** the first time he (or a clip he plays and endorses) states the narrative's core claim.
+
+**Recommendation (owner to decide):** the event study's day 0 is the **first exposure**, because that is when his
+audience first meets the story. Creator event is kept as a second marker for the wording measure (Q1c). Either
+way, both are fixed here before any platform data is read.
+
+| # | Narrative | Draft date | First exposure (checked) | Creator event (checked) | Change? |
+|---|---|---|---|---|---|
+| 1 | FlyDubai "Israeli 9/11" | Sep 30 | Sep 30, ~12 min in (`v2888285047`: "Israeli 9/11, question mark") | Sep 30, ~3.5 h in (main segment); continued Oct 1 | none |
+| 2 | RAF Fairford plot overblown | Sep 28 | Sep 28, ~2 h 14 min in (`v2886521089`, news clip) | Sep 28, ~2 h 18 min ("diesel thieves", "Four Lions") | none |
+| 3 | France riots = immigrants (and his counter) | Oct 4 (main Oct 6) | Oct 4, ~17 min in (`v2891901655`: "something very funny is happening on the timeline" about the French protests) | Oct 6, ~3 h 16 min (`v2893589665`: "France fighting back... rioting"); the immigrant framing is a clip he plays at ~4 h 17 min, his rebuttal follows | none, but the immigrant claim itself first appears Oct 6 |
+| 4 | Iowa lead azide detonation | Nov 20 | **Nov 17**, ~4 h 46 min in (`v2931601927`: reads the Army's Nov 20 detonation notice; transcribed "lead as Zyde"; "Iowa mentioned") | Nov 20, ~2 h 17 min (`v2935213810`: "no situation in which exploding 10,000 pounds of lead is a good idea") | **yes: first exposure moves 3 days earlier** |
+| 5 | Asmongold vs the GTA VI voice actress | Nov 25 | **Nov 19**, ~44 min in (`v2934025082`: Asmongold says GTA 6 is "a simp simulator", "a game meant for women"; a long segment) | Nov 25, ~64 min (`v2940591649`: the voice-actress dispute itself) | **yes, and the narrative needs redefining (below)** |
+| 6 (reserve) | IRGC letter urging Americans to vote | Sep 29 | Sep 29, ~6 h 46 min in (`v2887389052`: "the IRGC writes a 26-page letter to the Americans") | same | none |
+
+Notes:
+- **Narrative 5 is not clean.** He spent a long segment on Asmongold's GTA VI complaints on Nov 19, six days before
+  the voice-actress dispute, and returned to Asmongold/GTA almost daily (Nov 21-28, Dec 1, Dec 5). The Nov 25 event
+  sits inside his own ongoing coverage, so its pre-period is contaminated by him. **Recommendation:** redefine #5 as
+  the family "Asmongold's GTA VI complaints" with first exposure Nov 19, and treat the voice-actress dispute as a
+  sub-narrative coded inside it. Alternative: swap #5 for the reserve (#6) and park drama for later.
+- **Narrative 4:** the Nov 17 mention was ~1-2 minutes, reading the notice and joking. It is exactly the "passing
+  mention" the check was for. Under the draft rule ("if an earlier mention exists, that becomes the event") day 0
+  moves to Nov 17.
+- **Narrative 3:** Oct 4 is about the protests turning into riots, not yet the immigrant framing. Coding rule below
+  separates the two.
+- Earlier, unrelated hits were checked and ruled out (e.g. a Sep 12 Palestine Action interview mentioning RAF; a
+  Sep 21 RAF refuelling story; 2025 Asmongold mentions unrelated to GTA).
+- Exact video ids and timestamps for every hit: `data/pz_hits.json` in `patient-zero-private` (holds transcript snippets).
+
+### Coverage gaps (open)
+The hub has **no transcript for Sep 13, Sep 19, Sep 25, Oct 2, Oct 18, Oct 22 and Dec 6**. Every other day from
+Sep 1 to Dec 10 has one. If he streamed on those days, an earlier mention could be missed. The ones that matter:
+Sep 25 (three days before narratives 2, 6, 1) and Oct 2 (two days before #3). **To check:** were those days off,
+or are there untranscribed VODs? (Owner or the Hasan-archive session.)
+
+Also: turbo transcription mangles rare words ("lead azide" became "lead as Zyde"), so the search used broad
+patterns (anchor word plus context word within 60 seconds) and every hit was read. Passing mentions shorter than a
+sentence with a mangled keyword could still be missed; the gap is stated, not hidden.
+
+## 2. Coding rules (draft, per narrative)
+
+Common to all:
+- Unit: one post or one comment (counted separately, per platform).
+- **States** = asserts or approvingly repeats the core claim. **Rebuts** = denies or argues against it.
+  **Mocks** = ridicules it or its believers. **Mentions only** = refers to the story without taking the claim.
+  Stance is coded blind to date and to whether the account is in his audience.
+- "Adoption" = an audience account's first *states* for that narrative.
+- Keyword prefilter is only a filter: everything it passes is coded; recall is checked on a random sample of
+  non-matching posts from the same communities and days (size fixed in the constants module).
+
+| # | States (core claim) | Rebuts / counter-narrative | Prefilter (case-insensitive) |
+|---|---|---|---|
+| 1 | The FlyDubai cockpit attack was terrorism against Israel / an "Israeli 9/11" | doubts the terror framing (pilot dispute, "red flags", "people profess certainty") | flydubai, fly dubai, "israeli 9/11", "israel's 9/11", (dubai AND (pilot OR cockpit OR plane)) |
+| 2 | The Fairford arrests were overblown / not a real plot (fuel theft, released men) | it was a real Iran-linked or terror plot | fairford, (raf AND (plot OR arrest OR bomber)) |
+| 3a | France's riots are caused by immigrants / migrants | riots are about austerity, schools, police, or "a French tradition" | (riot* AND (france OR french OR paris OR banlieue)) |
+| 3b | His counter: riots are a French protest tradition / about austerity and school funding | the immigrant framing | same prefilter; 3a and 3b coded on the same posts |
+| 4 | The Army's Iowa detonation poisons people ("showering lead"); fear our own government | the detonation is safe / overblown | "lead azide", azide, (iowa AND (army OR detonat* OR ammunition OR lead)) |
+| 5 | (if redefined) Asmongold's complaints about GTA VI (women, "simp simulator", the voice actress) are pathetic/wrong | sides with Asmongold | asmongold, asmon, (gta AND (actress OR lucia OR "voice act*")) |
+| 6 | Iran/IRGC is meddling in the US midterms via its letter | the letter is propaganda nobody heeds / a joke | irgc, "revolutionary guard", (iran AND letter AND (vote OR midterm)) |
+
+Open: the wording markers for Q1c (his distinctive phrases) are picked from the transcript *before* platform data,
+by a fixed rule: phrases he used in the segment that do not appear in the news clips he played (candidates so far:
+"Israeli 9/11 question mark", "diesel thieves", "Four Lions", "French tradition", "exploding 10,000 pounds of lead",
+"simp simulator"). Their prior rarity is measured on platform data only after the predictions are committed.
+
+## 3. Placebo procedure (draft, fixed before any selection)
+
+Two placebos per narrative, chosen by this procedure and frozen before any platform data is read:
+1. **Candidate pool for each narrative's week** (Mon-Sun containing its first exposure):
+   (a) stories in the Destiny archive's story list first covered by Destiny in that week; (b) entries in Wikipedia's
+   Current Events portal for the same seven days.
+2. **Drop** any candidate Hasan ever mentioned: search all his transcripts (same script, same broad patterns) from
+   the window start to Dec 10. Any hit, even passing, drops it.
+3. **Match on kind:** geopolitics (#1, #2, #6), domestic US (#4), Europe domestic (#3), streamer drama (#5). For
+   drama, Wikipedia rarely lists any, so (a) only.
+4. **Pick:** list the remaining candidates of the right kind, number them in the order they appear in the source,
+   and draw two with a fixed seed (in the constants module). No judging which "look comparable" after the fact.
+5. **Do not use volume:** matching by platform volume would mean reading platform data, so volume is reported
+   afterwards as a check, not used to pick.
+6. Placebo coding rules are written the same way as section 2, before any platform data is read.
+
+Open: the Destiny archive's story list location and format (the Hasan-archive session or owner to point at it).

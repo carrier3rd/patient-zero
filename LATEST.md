@@ -1,0 +1,53 @@
+# Patient Zero: latest
+
+**Shape.** New standalone study (2026-12-11), separate from socialscope (owner: "this cant be part of the socialscope
+project, thats like its own study altogether"). How political narratives spread person to person (contagion), where
+their markers come from (lineage), and how accounts drift between movements (trajectories). Reuses socialscope's code
+and the Hasan/Destiny archives' transcripts as data; changes neither. Repos: public `carrier3rd/patient-zero` (this folder), private `carrier3rd/patient-zero-private` (sibling folder).
+
+## Changes
+- 2026-12-11 ~9:35 PM EST: folder created with `DESIGN-DRAFT.md` (draft design, pilot scope, rules, open decisions).
+  Written from the Hasan-archive session after a discussion of Renée DiResta's work. No data read, nothing frozen.
+
+- 2026-12-11 ~10:00 PM EST: owner: v1 had no question. Draft rewritten (v2) around one question: does Hasan lead or
+  follow the narratives he takes up on stream (timing, effect, wording, platforms)? Cross-platform: stream, Reddit,
+  Bluesky, X (X access open, lawful routes only). Kept to humans (Bot Bouncer arm parked). Misinformation-vs-truth as
+  the follow-up; gateway-to-campism on the back burner.
+
+- 2026-12-11 ~10:10 PM EST: owner decision: X is small in scope, manual logged lookups for timing only, in the
+  owner's browser with Claude's browser extension (owner plans Firefox). No bulk collection.
+
+- 2026-12-11 ~10:30 PM EST: owner: "pick the pilot narratives from hasan's recent streams". Proposed 5 + 1 reserve
+  (FlyDubai "Israeli 9/11", RAF Fairford plot, French riots/immigration, Iowa lead azide, GTA VI actress vs
+  Asmongold; reserve IRGC letter), window Sep 14 - Dec 9 2026, from the hub's stories/timelines only (Reddit counts
+  in stories.json deliberately not read). Placebo procedure and pre-freeze checks in DESIGN-DRAFT.md section 6.
+  Copies of the two hub files used: scratchpad only (re-pull from hub `features\` when needed).
+
+- 2026-12-11 ~10:40 PM EST: Windows Terminal profile "Claude · patient-zero" (starts `claude` in this folder;
+  settings backup `...\LocalState\settings.json.bak-2026-12-11`); `CLAUDE.md` added (start-here + rules).
+
+- 2026-12-11 ~10:50 PM EST: named **Patient Zero** (owner); folder renamed from `narrative-contagion` to
+  `patient-zero`, terminal profile and project map updated. The name doesn't assume a single origin: finding that a
+  narrative has none is a valid result.
+
+- 2026-12-11 ~11:15 PM EST (this project's own session, from a brief sent by the Hasan-archive session): pre-freeze
+  creator-event check done on all 244 hub transcripts (read-only; script `tools/pz_search.py`, run on the server from
+  the user folder, output in the private repo: `patient-zero-private/data/pz_hits.json`). Results, draft coding rules and the
+  placebo procedure in new `PILOT.md`. Findings: #1, #2, #3, #6 dates hold; **#4 Iowa first exposure is Nov 17**
+  (passing mention), not Nov 20; **#5 is contaminated**: his Asmongold/GTA VI coverage starts Nov 19 and runs almost
+  daily, so the Nov 25 voice-actress event isn't clean (recommend redefining as a family from Nov 19, or swapping in
+  the reserve). No transcripts for Sep 13, 19, 25, Oct 2, 18, 22, Dec 6 (off days or missing: to check). Machines
+  touched: server (two files in the user folder: `pz_search.py`, `pz_hits.json`; hub untouched). No platform data read.
+- 2026-12-11 ~11:15 PM EST: owner created GitHub repos `carrier3rd/patient-zero` (public) and
+  `carrier3rd/patient-zero-private` (private).
+- 2026-12-11 ~11:30 PM EST: repos wired up (owner: "yes and permission to whatever repos"). This folder = public repo
+  (design, PILOT.md, predictions, constants, code, results; `.gitignore` keeps any `data/` out). Sibling folder
+  `C:\Users\carri\projects\patient-zero-private` = private repo (hit files with transcript snippets, later the X
+  lookup log and anything about audiences). This LATEST.md is the log for both. Commits as Claude, like the other
+  projects.
+
+## Open
+- Owner decisions: day 0 = first exposure or creator event (PILOT.md 1); narrative #5 redefine or swap.
+  Then DESIGN-DRAFT.md section 9 leftovers.
+- Check the 7 transcript-less days; locate the Destiny archive's story list for placebos.
+- Pick up in its own Claude session (one session per project).
