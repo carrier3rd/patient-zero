@@ -1,0 +1,112 @@
+# Patient Zero pilot: predictions
+
+**Version 1, written 2026-12-12, before any Reddit, Bluesky or X data on these narratives or placebos was read.**
+Constants: `patient_zero/constants.py` **v4**, sha256 `1f56cd4ab7929290ec9cbcd5e3f191c2147d6f8bf87d5cddd49e006e5435e8fb`
+(pinned in `constants_lock.py`). Every threshold below is a named constant there. This file's git commit is the
+timestamp. A change after that gets a new version here, a dated note in LATEST.md, and a reason. Earlier versions stay
+in git and are cited in the write-up. Misses get published with the hits.
+
+Not frozen: the freeze needs the owner's go and an independent fresh-clone review (owner rule). These predictions
+still bind from this commit: no platform data is read before it.
+
+## 0. What was seen before writing this (disclosure)
+
+- **Hasan's transcripts in full**, Sep 1-Dec 10 2026: his first exposures, his claims, his phrases. That includes
+  remarks that hint at the timing answer, e.g. Oct 4 "something very funny is happening on the timeline" (#3), the
+  Nov 17 reading of the Army's notice (#4), and the Asmongold clips he reacted to (#5).
+- **The Hasan hub's story list** (`stories.json`, `timelines.json`), used to choose the narratives. The list is partly
+  built from top Reddit titles, so the choice may lean toward stories that were big on Reddit. Its Reddit counts
+  were not read.
+- **Wikipedia's Current Events portal**, Aug 31-Nov 22: the placebos' pool, which also showed the pilot stories'
+  news dates (e.g. Fairford arrests listed Sep 27, a day before his first exposure).
+- **Not seen:** any Reddit, Bluesky or X post or count about these narratives or placebos, and any origin lookup.
+  Caveat: other projects of the owner's (socialscope, the Hasan archive) have read r/Hasan_Piker data for their own
+  studies. This session read none of it for these stories. Other sessions can't be audited from here, so the risk
+  is stated rather than ruled out.
+
+## 1. What is counted
+
+- **Primary: Reddit comments.** Reddit posts are reported separately, never added in. Bluesky posts and replies are
+  reported separately, and only if Bluesky qualifies (constants: Bluesky rule). X is never used for rates (manual
+  lookups, Q1a timing only).
+- **Items** = comments or posts that pass the prefilter (`NARRATIVE_PREFILTER`, `PLACEBO_PREFILTER`) and are coded on
+  topic, any stance. Adoption (an account's first STATES) is reported alongside but not predicted.
+- **Groups:** a seeded sample of 5,000 audience accounts (3+ comments in r/Hasan_Piker in the 8 weeks before the
+  window) and 5,000 comparison accounts (active in r/politics, r/news, r/worldnews or r/LivestreamFail, no
+  r/Hasan_Piker comments in those weeks, matched by activity decile). All of each sampled account's Reddit activity
+  in the window counts.
+- **t0** = his first exposure (PILOT.md 1). **E** = audience rate ratio (7 days after vs 14 days before) divided by
+  the comparison group's. 90% interval from an account-level bootstrap.
+- **Pilot narratives scored:** N1-N5. N6 (IRGC letter, reserve) is measured and reported but not counted in any
+  "x of 5" below.
+
+## 2. Predictions
+
+### H1 (Q1a timing): he mostly follows
+For each narrative, the **origin** is the first platform post (X, Bluesky, Reddit) stating the narrative's core claim
+(PILOT.md 2), found and logged after this commit. **"He follows"** = origin at least `H1_MIN_GAP_HOURS` (12 h) before
+his first exposure. **"He leads or ties"** = no earlier post, or a gap under 12 h.
+
+| # | Prediction | Confidence | Why |
+|---|---|---|---|
+| N1 FlyDubai "Israeli 9/11" | follows | high (85%) | Netanyahu-camp framing; he quoted it with "question mark", i.e. already circulating |
+| N2 Fairford overblown | follows | moderate (65%) | arrests on the news Sep 27; "released, overblown" takes may have come only with his framing |
+| N3 France = immigrants (3a) | follows | high (85%) | he played a clip making the claim; the "timeline" remark |
+| N3 his counter (3b) | follows | low (55%) | "austerity / French tradition" is a common left take, but may not have circulated before Oct 4 |
+| N4 Iowa "showering lead" | **leads or ties** | low (55%) | he read the official notice on Nov 17; the poisoning framing may be his |
+| N5 Asmongold GTA VI complaints | follows | high (90%) | Asmongold's own stream is the source; clips likely on r/LivestreamFail first |
+
+**Supported** if `H1_SUPPORT_MIN` (4) or more of N1-N5 follow (N3 scored on 3a). **Against** if `H1_AGAINST_MAX` (2)
+or fewer follow. In between is mixed, reported as such.
+
+### H2 (Q1b effect): he amplifies anyway
+**Supported for a narrative** if E >= `H2_EFFECT_MIN` (1.5), its 90% interval sits above 1, the audience has at least
+`MIN_POST_ITEMS` (10) post-window items, and the pre-trend doesn't flag (`PRETREND_MAX`). Fewer than 10 items =
+"too few to call", which counts as not supported.
+
+| # | Expect E >= 1.5 | Note |
+|---|---|---|
+| N1 | yes | |
+| N2 | yes | UK story; his audience has little other reason to talk about it |
+| N3 | yes | |
+| N4 | yes, the largest | |
+| N5 | **no** | r/LivestreamFail is in the comparison pool, so drama reaches both groups |
+
+**Overall supported** if `H2_SUPPORT_MIN` (3) or more of N1-N5 are supported. **Against** if `H2_AGAINST_MAX` (1) or
+fewer are. In between is mixed.
+
+### H3 (novelty): the rise is biggest where his audience hadn't seen it
+**Prediction:** N4 has the largest E of N1-N5, and among N1-N5 the audience's pre-window rate is negatively ranked
+against E (Spearman below 0). With five narratives this is descriptive, not a test. **Against** if N4's E ranks 4th or 5th.
+
+### H4 (Q1c wording): his phrasing carries
+Phrases: `H4_PHRASES` (N2: "diesel thieves", "Four Lions"; N3: "French tradition", "have you seen France").
+**Supported for a narrative** if the share of audience items in [t0, t0+14 d) carrying a phrase is >=
+`H4_PHRASE_SHARE_MIN` (5%), and the pre-window share is <= `H4_PHRASE_BASE_MAX` (1%) (otherwise the phrase was not
+his to spread).
+**Prediction:** supported for N2, not for N3 (a "French tradition" line is generic enough that others say it too).
+**Against overall** if neither N2 nor N3 is supported.
+
+### Placebos (secondary check)
+- **Null:** at least `PLACEBO_NULL_MIN` (10) of the 12 placebos have an audience/comparison ratio inside `PLACEBO_NULL_BAND` (0.67-1.5) or
+  are too few to call. If `PLACEBO_ABOVE_FAIL` (3) or more sit above the band, the effect in H2 is not credited to him: something else
+  moves his audience at those times.
+- **Salience (expected weakness):** at least `PLACEBO_SALIENCE_MIN` (9) of 12 placebos have fewer audience items than their paired narrative.
+  This is why placebos are secondary (PILOT.md 3).
+
+### Q1d (platforms)
+If Bluesky qualifies: same direction as Reddit for the H2 narratives, with smaller E (smaller audience, less
+thread-style discussion). Confidence low (50%). If it doesn't qualify, Q1d is answered from timing (H1) only.
+
+## 3. What would end the pilot early
+
+- Reddit coverage gaps in the window (Arctic Shift) above `COVERAGE_GAP_MAX_HOURS` (24 h) in any t0 week: the narrative is dropped and
+  reported, not replaced.
+- Prefilter recall below `RECALL_MIN` (80%) on the recall sample for a narrative: its rates are reported as lower bounds and it
+  isn't counted in the H2 "x of 5".
+
+## 4. Order of work after this commit
+1. Origin lookups (X manual and logged, news, Bluesky, Reddit) → H1.
+2. Bluesky check (does he post there in the window).
+3. Samples drawn (seeded), Reddit pulls, prefilter, blind coding, recall check → H2-H4, placebos.
+4. Results in a separate `RESULTS.md`, scored against this file line by line.

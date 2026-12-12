@@ -78,6 +78,8 @@ Common to all:
 - Keyword prefilter is only a filter: everything it passes is coded; recall is checked on a random sample of
   non-matching posts from the same communities and days (size fixed in the constants module).
 
+As code (binding version): `NARRATIVE_PREFILTER` in constants v4 (2026-12-12). The table is the readable summary.
+
 | # | States (core claim) | Rebuts / counter-narrative | Prefilter (case-insensitive) |
 |---|---|---|---|
 | 1 | The FlyDubai cockpit attack was terrorism against Israel / an "Israeli 9/11" | doubts the terror framing (pilot dispute, "red flags", "people profess certainty") | flydubai, fly dubai, "israeli 9/11", "israel's 9/11", (dubai AND (pilot OR cockpit OR plane)) |
@@ -88,7 +90,8 @@ Common to all:
 | 5 | (if redefined) Asmongold's complaints about GTA VI (women, "simp simulator", the voice actress) are pathetic/wrong | sides with Asmongold | asmongold, asmon, (gta AND (actress OR lucia OR "voice act*")) |
 | 6 | Iran/IRGC is meddling in the US midterms via its letter | the letter is propaganda nobody heeds / a joke | irgc, "revolutionary guard", (iran AND letter AND (vote OR midterm)) |
 
-Open: the wording markers for Q1c (his distinctive phrases) are picked from the transcript *before* platform data,
+Fixed 2026-12-12 (constants v4 `H4_PHRASES`, PREDICTIONS.md H4): N2 "diesel thieves", "Four Lions"; N3 "French
+tradition", "have you seen France". Original note: the wording markers for Q1c (his distinctive phrases) are picked from the transcript *before* platform data,
 by a fixed rule: phrases he used in the segment that do not appear in the news clips he played (candidates so far:
 "Israeli 9/11 question mark", "diesel thieves", "Four Lions", "French tradition", "exploding 10,000 pounds of lead",
 "simp simulator"). Their prior rarity is measured on platform data only after the predictions are committed.
@@ -127,7 +130,9 @@ Procedure (as run 2026-12-11; code `tools/pick_placebos.py`, `tools/screen.py`; 
 4. Walk each order; the **first two that pass** are the placebos. A story already picked by an earlier narrative is
    skipped (none collided).
 5. **No volume matching** (volume is platform data); volume is reported afterwards as a check.
-6. Placebo coding rules are written the same way as section 2, before any platform data is read (to do).
+6. Placebo coding rules (written 2026-12-12, constants v4): one code, ABOUT (refers to that specific event) vs NOT
+   (the country or topic in general); no stance. Platform prefilters `PLACEBO_PREFILTER` in the constants, tighter
+   than the transcript-screen keywords.
 
 ### Placebos picked (2026-12-11 ~10:45 PM EST, constants v3)
 

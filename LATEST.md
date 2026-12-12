@@ -86,7 +86,21 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   `patient-zero-private/data/pz_hits_oct22.json`, `screen_oct22.json`. Side note: the owner signed into YouTube in
   Firefox for a cookie retry; `yt-dlp --cookies-from-browser firefox` worked (metadata only), but no download was needed.
 
+- 2026-12-12 (owner: "go ahead constants v4 and then the predictions file"): **constants v4** (sha256 `1f56cd4a...`,
+  pinned): control roles; narrative and placebo prefilters as code (AND-groups of regexes); placebo coding = one code
+  ABOUT/NOT; Reddit audience (3+ comments in r/Hasan_Piker Jul 20-Sep 13, seeded 5,000) and comparison group
+  (r/politics, r/news, r/worldnews, r/LivestreamFail, no r/Hasan_Piker, activity-decile matched, 5,000); event study
+  (t0 = first exposure, 14 d before / 7 d after, add-one rates, E = audience ratio / comparison ratio, bootstrap 90%);
+  H4 phrases; all prediction thresholds and scoring cutoffs. **`PREDICTIONS.md` v1** written: H1 follows 4+ of 5
+  (N4 predicted leads/ties), H2 E >= 1.5 for 3+ of 5 (N5 predicted no), H3 N4 largest, H4 N2 yes / N3 no, placebos
+  null 10+ of 12; disclosure of what was seen; early-stop rules; order of work. CLAUDE.md start-here updated.
+  Design calls made by Claude in v4, open to owner change *before* platform data is read: the 3-comment audience floor,
+  the comparison subreddits, sample sizes of 5,000, 7-day post window, the 1.5 effect bar, every confidence figure.
+
 ## Open
-- Constants v4: drop the "re-screen Oct 22" note in the PLACEBOS comment (closed); add placebo prefilters/coding rules.
+- Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
+  a logged deviation.
+- Next (PREDICTIONS.md 4): origin lookups (X manual in Firefox, logged; lookup-log format to fix first), Bluesky check,
+  then samples and Reddit pulls. Freeze review (fresh clone) whenever the owner wants it.
 - DESIGN-DRAFT.md section 9 leftovers.
 - Pick up in its own Claude session (one session per project).

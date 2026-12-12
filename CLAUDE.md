@@ -5,7 +5,8 @@ socialscope; it reuses socialscope's code and the Hasan/Destiny archives' transc
 
 ## Start here
 1. Read `LATEST.md` (shape, recent changes, open items), then `DESIGN-DRAFT.md` (the question, method, pilot, rules).
-2. Nothing is frozen and no platform data has been read. Keep it that way until the predictions file is committed.
+2. `PREDICTIONS.md` v1 committed 2026-12-12 (constants v4). Platform data may now be read, in the order its section 4
+   gives. Nothing is frozen (freeze = owner go + fresh-clone review). Any change to a prediction: new version, logged.
 
 ## Rules
 - Research rules from the owner's global instructions apply: predictions committed before the data they predict is

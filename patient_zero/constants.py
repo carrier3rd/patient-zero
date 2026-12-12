@@ -1,11 +1,13 @@
-"""Patient Zero study constants, version 3 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
+"""Patient Zero study constants, version 4 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
 rule also matches country names and nationality words inside a link, e.g. "French police", "England and Wales";
-v3 2026-12-11 ~10:45 PM: PLACEBOS added, the result of the seeded draw and Hasan screen, PILOT.md 3).
+v3 2026-12-11 ~10:45 PM: PLACEBOS added, the result of the seeded draw and Hasan screen, PILOT.md 3;
+v4 2026-12-12: Oct 22 re-screen closed (no change); control roles (owner); prefilters as code; audience, comparison
+group and event-study constants; prediction thresholds for PREDICTIONS.md).
 Design: DESIGN-DRAFT.md and PILOT.md. Hash pinned in constants_lock.py and checked at the start of every run
 (owner rule). Change only with a dated note in LATEST.md and a new VERSION; never edit a constant in place.
 FROZEN stays False until the owner freezes the pilot (after the predictions file and a fresh-clone review)."""
-VERSION = 3
-DECIDED_ON = "2026-12-11"
+VERSION = 4
+DECIDED_ON = "2026-12-12"
 FROZEN = False
 
 # ---- window (US Eastern calendar days, inclusive) ----
@@ -100,7 +102,7 @@ GENERIC_LINKS = {"airstrike", "protest", "riot", "police", "arrest", "terrorism"
 # Placebos (v3): seeded order from tools/pick_placebos.py, walked in order through the Hasan screen
 # (placebo/screen_keywords.json, hits read by hand). Dropped on the way: Apple outage (N4, N5: he covered it live Nov 17),
 # Pattinson as Bond (N5: covered Nov 16); excluded as pilot/parent stories: Flydubai, French unrest, GTA VI release,
-# PlayStation pre-release outage. To re-screen once the full Oct 22 transcript is on the hub (captions screened so far).
+# PlayStation pre-release outage. Oct 22 re-screened on its Whisper transcript 2026-12-12: no placebo hit (v4 note).
 PLACEBOS = {
     "N1_flydubai": ["wiki:2026-09-29:Crime in Mexico",                 # Mexico's Supreme Court strips Chihuahua's power to annul elections
                     "wiki:2026-10-01:Education in Mexico"],            # Torreon, Coahuila school knife attack
@@ -118,3 +120,91 @@ PLACEBOS = {
 
 # ---- coding (PILOT.md 2) ----
 RECALL_SAMPLE_PER_PLATFORM = 400   # random non-prefilter posts/comments per platform checked for missed mentions
+
+# ======== v4 (2026-12-12) ========
+
+# ---- controls (owner, 2026-12-12; PILOT.md 3) ----
+CONTROL_PRIMARY = "comparison_group"   # same narrative among non-audience accounts: salience matched by construction
+CONTROL_SECONDARY = "placebos"         # placebo volume always reported next to narrative volume
+
+# ---- prefilters (PILOT.md 2 and 3, as code). Text = post title + body, or comment body; case-insensitive.
+# A prefilter is a list of AND-groups: the text passes if every regex of ANY one group matches.
+# Prefilters only filter: everything that passes is coded; recall checked with RECALL_SAMPLE_PER_PLATFORM.
+NARRATIVE_PREFILTER = {
+    "N1_flydubai": [[r"fly ?dubai"], [r"israel(i|'s)? ?(9[/ ]?11|nine.?eleven)"],
+                    [r"\bdubai", r"pilot|cockpit|plane|flight"]],
+    "N2_fairford": [[r"fair ?ford"], [r"\braf\b", r"plot|arrest|bomber"]],
+    "N3_france":   [[r"\briot", r"france|french|paris|banlieue"], [r"banlieue"]],      # 3a and 3b coded on the same items
+    "N4_iowa":     [[r"lead azide"], [r"\bazides?\b"], [r"\biowa", r"army|detonat|ammunition|munition|\blead\b"]],
+    "N5_asmongold_gta": [[r"asmon"], [r"\bgta\b|grand theft auto", r"actress|lucia|voice act"]],
+    "N6_irgc_letter": [[r"\birgc\b"], [r"revolutionary guard"], [r"\biran", r"\bletter", r"vote|voting|midterm"]],
+}
+# Placebos (written 2026-12-12 before any platform data; tighter than the transcript-screen keywords, which were
+# built to catch any mention by Hasan, not to filter platform text).
+PLACEBO_PREFILTER = {
+    "wiki:2026-09-29:Crime in Mexico":       [[r"chihuahua", r"court|scjn|annul|election"]],
+    "wiki:2026-10-01:Education in Mexico":   [[r"torre[oó]n"], [r"coahuila", r"school|stab|knife"]],
+    "wiki:2026-10-01:Sentencing Act 2026":   [[r"early release"], [r"sentencing act"], [r"prisoners?", r"released early|freed early"]],
+    "wiki:2026-09-28:Islamic State":         [[r"skopje"], [r"macedonia", r"raid|islamic state|\bisis\b|arrest"]],
+    "wiki:2026-09-30:2026 Romanian political crisis": [[r"mure[sș]an"], [r"romania", r"prime minister|\bpm\b|parliament|government"]],
+    "wiki:2026-10-03:2026 Latvian parliamentary election": [[r"saeima"], [r"latvia", r"election|vote|parliament"]],
+    "wiki:2026-11-21:shootout":              [[r"\bparma\b", r"shoot|ohio"], [r"baby shower", r"shoot|gun"]],
+    "wiki:2026-11-16:Piper PA-24 Comanche":  [[r"grand canyon", r"crash|plane|aircraft"], [r"piper comanche"], [r"north rim", r"crash|plane"]],
+    "wiki:2026-11-22:63rd Golden Horse Awards": [[r"golden horse"]],
+    "wiki:2026-11-18:NASA":                  [[r"voyager"], [r"light.?day"]],
+    "wiki:2026-10-04:Nicaragua":             [[r"parlacen"], [r"nicaragua", r"central american parliament"]],
+    "wiki:2026-10-01:European Commission":   [[r"sierra leone", r"\beu\b|european|payment|extradit"], [r"leijdekkers"]],
+}
+# Placebo coding: one code only, ABOUT (refers to that specific event) vs NOT (the country or topic in general).
+# No stance: a placebo has no core claim. Placebo measures use all ABOUT items.
+
+# ---- audience and comparison group (DESIGN-DRAFT 3). Reddit is the primary platform. ----
+AUDIENCE_LOOKBACK = ("2026-07-20", "2026-09-13")   # the 8 weeks before WINDOW
+AUDIENCE_SUBREDDITS = {"Hasan_Piker"}
+AUDIENCE_MIN_COMMENTS = 3          # in AUDIENCE_LOOKBACK; drops one-off visitors from r/all
+EXCLUDED_AUTHORS = {"[deleted]", "AutoModerator"}  # plus any account flagged by socialscope's bot list (reported)
+AUDIENCE_SAMPLE = 5000             # accounts, seeded draw from all qualifying accounts
+COMPARISON_POOL_SUBREDDITS = {"politics", "news", "worldnews", "LivestreamFail"}   # >= AUDIENCE_MIN_COMMENTS there in the lookback
+COMPARISON_EXCLUDE = "any comment in AUDIENCE_SUBREDDITS during AUDIENCE_LOOKBACK"  # later visits during WINDOW are counted and reported, not dropped
+COMPARISON_MATCH = "deciles of total Reddit comments in AUDIENCE_LOOKBACK, 1:1 within decile"
+SAMPLE_SEED = 20261212
+# Outcome = every post and comment by sampled accounts anywhere on Reddit in WINDOW (Arctic Shift by author).
+# Bluesky: audience = accounts that replied to, quoted or reposted Hasan's account in AUDIENCE_LOOKBACK, only if he
+# posted there in WINDOW (checked after predictions are committed); otherwise Bluesky is used for Q1a timing only.
+
+# ---- event study (Q1b) ----
+# t0 = first exposure as a UTC timestamp: VOD start (hub DB) + offset in NARRATIVES. Windows are exact hours from t0.
+PRE_DAYS = 14                      # [t0 - 14 d, t0)
+POST_DAYS = 7                      # [t0, t0 + 7 d) primary; days 0-14 reported
+SMOOTH = 1                         # add-one on both counts before taking rates
+MIN_POST_ITEMS = 10                # audience items in the post window; below this a narrative is "too few to call"
+# rate ratio R = (post items / POST_DAYS + SMOOTH) / (pre items / PRE_DAYS + SMOOTH), per group;
+# effect E = R_audience / R_comparison. Placebo check: R_audience(placebo) / R_comparison(placebo).
+# Counted: Reddit comments (primary) and posts, reported separately; items = all coded on-topic (any stance);
+# adoption (first STATES per account) reported alongside.
+PRETREND_MAX = 1.5                 # audience rate in [t0-7d, t0) over [t0-14d, t0-7d): above this the pre-trend flags
+BOOTSTRAP_DRAWS = 2000             # account-level bootstrap for E's 90% interval
+BOOTSTRAP_SEED = 20261212
+
+# ---- prediction thresholds (PREDICTIONS.md) ----
+H1_MIN_GAP_HOURS = 12              # "he follows": the claim circulated on a platform >= 12 h before his first exposure
+H2_EFFECT_MIN = 1.5                # "he amplifies": E >= 1.5 with the 90% interval above 1
+H4_PHRASE_SHARE_MIN = 0.05         # share of audience items in [t0, t0+14 d) carrying one of his phrases
+H4_PHRASE_BASE_MAX = 0.01          # the same phrases' share among audience items in the pre window
+PLACEBO_NULL_BAND = (0.67, 1.5)    # a placebo's audience/comparison ratio inside this band = "no effect"
+# H4 wording markers (Q1c), fixed 2026-12-12 from his transcripts only by the PILOT.md 2 rule (his phrases in the
+# segment that are not in the clips he played). Tested on two narratives only: N2 and N3 (his counter, 3b).
+H4_PHRASES = {
+    "N2_fairford": [r"diesel thie(f|ves)", r"four lions"],
+    "N3_france":   [r"french tradition", r"have you seen france"],
+}
+# Scoring cutoffs (PREDICTIONS.md 2-3). Counts are over N1-N5; N6 is reported, never counted.
+H1_SUPPORT_MIN = 4                 # narratives that "follow" for H1 supported
+H1_AGAINST_MAX = 2                 # at or below: against; in between: mixed
+H2_SUPPORT_MIN = 3                 # narratives with H2 supported for H2 overall supported
+H2_AGAINST_MAX = 1
+PLACEBO_NULL_MIN = 10              # of 12 placebos inside PLACEBO_NULL_BAND (or too few to call)
+PLACEBO_ABOVE_FAIL = 3             # placebos above the band that withdraw credit for H2
+PLACEBO_SALIENCE_MIN = 9           # of 12 placebos with fewer audience items than their narrative (expected)
+RECALL_MIN = 0.80                  # prefilter recall below this: rates are lower bounds, narrative not counted in H2
+COVERAGE_GAP_MAX_HOURS = 24        # Reddit (Arctic Shift) gap in a t0 week above this: narrative dropped
