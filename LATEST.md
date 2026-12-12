@@ -56,7 +56,9 @@ and the Hasan/Destiny archives' transcripts as data; changes neither. Repos: pub
 ## Open
 - **Backfill Oct 22 2026** (owner: "backfill if it's there"): YouTube `2bQMfsw_VJ4` (~6.9 h, Twitch VOD deleted) needs
   a full transcript in the Hasan archive. That is the Hasan-archive project's pipeline (PC older-VOD path), so it is
-  done from that project's session, not here. No session was running to hand it to on Dec 11.
+  done from that project's session, not here. Sent to the Hasan-archive session (`vod-archive-95`) ~12:00 AM EST Dec 12
+  at the owner's request; it replies with the file name when the transcript is on the hub. Then rerun
+  `tools/pz_search.py` on it.
 - Locate the Destiny archive's story list for placebos (`C:\Users\carri\destiny-archive` / thedestinyproject).
 - DESIGN-DRAFT.md section 9 leftovers.
 - Pick up in its own Claude session (one session per project).
