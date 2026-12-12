@@ -61,6 +61,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   lists are partly built from top Reddit titles, so placebos come from Wikipedia Current Events + Destiny's own episode
   titles, never a story list; the pilot narratives' selection carries that caveat (disclosed). No Destiny story list exists.
 
+- 2026-12-11 10:10 PM EST: Oct 22 backfill started by the Hasan-archive session at 10:06 PM (`runner.py run --only older`,
+  checked running). It queues behind tonight's after-stream job, which holds the GPU lock (~40 min). Expected "in_hub"
+  ~11:30 PM-midnight. Log: `vod-archive\logs\older-transcribe.log`. A watcher in this session runs the pilot search on
+  it when it lands. If the session has closed by then, run it by hand.
+
 ## Open
 - When the Oct 22 transcript (`2bQMfsw_VJ4`) is on the hub: rerun `tools/pz_search.py` on it, update PILOT.md 1.
 - Pick placebos per PILOT.md 3 (Wikipedia Current Events + Destiny episode titles; needs the seed in a constants module).
