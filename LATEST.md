@@ -233,6 +233,18 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   pipeline test passes. Still open from the tests: overall H1, salience, recall and coverage verdicts are applied by
   hand (no tool yet); pull date edges checked: socialscope's puller uses US Eastern days, as draw_samples does. Test worktree removed.
 
+- 2026-12-13 ~4:30-5:15 PM EST: **tools/results.py** (the rules no tool applied, test finding G1): `gates` (coverage
+  gap and prefilter recall per narrative -> gates.json + exclude.json, run BEFORE score.py, whose `--exclude` takes
+  exclude.json) and `verdicts` (overall H1 from origins.json with a "provisional" flag while narratives are
+  undetermined, H2 with placebo withdrawal applied, salience; refuses scores from another constants version or with
+  exclusions that disagree with gates). **Constants v9** (what coverage/recall/H1/salience are computed on, no
+  threshold changes) + **addendum A6**. tests/test_results.py; **283/283 pass**, pipeline test passes. LOOKUPS.md query
+  epochs updated to v7 t0 (N2, N5, N6) and the `"blocked": true` logging rule. X test search ("weather", Latest, 5:10
+  PM) still empty: burner search still blocked; not a study lookup, not logged. Pipeline: chain pid 22616 restarted
+  pulls itself after Arctic Shift stalls (pull pid 28344, job 3/6 r/LivestreamFail at 2:41 PM).
+  **Scoring order once the chain stops:** check agreement pass -> `results.py gates` -> `score.py --exclude` ->
+  `lookup_log.py origins` -> `results.py verdicts`.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.

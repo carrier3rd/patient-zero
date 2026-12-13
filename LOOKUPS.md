@@ -84,12 +84,14 @@ Exact times from the post id (snowflake: ms = (id >> 22) + 1288834974657). Epoch
 
 | # | t0 | t0 - 12 h | Decisive queries (until_time = t0 - 12 h) |
 |---|---|---|---|
-| N2 | 1790626560 | 1790583360 | `fairford (overblown OR hoax OR "not a plot" OR "no plot" OR diesel OR fuel OR released OR bail OR "no explosives")`; `fairford` |
+| N2 | 1790619780 | 1790576580 | `fairford (overblown OR hoax OR "not a plot" OR "no plot" OR diesel OR fuel OR released OR bail OR "no explosives")`; `fairford` |
 | N3 (3a) | 1791137460 | 1791094260 | `(france OR french OR paris) (riot OR riots) (immigrant OR immigrants OR migrant OR migrants OR muslim OR muslims)` |
 | N3 (3b) | same | same | `(france OR french) (riot OR riots) ("french tradition" OR austerity OR "national sport")` |
 | N4 | 1794958680 | 1794915480 | `iowa (army OR detonation OR detonate) lead`; `"lead azide"` |
-| N5 | 1795117980 | 1795074780 | `asmongold (gta OR "gta 6" OR "gta vi") (women OR simp OR "simp simulator")` |
-| N6 | 1790730780 | 1790687580 | `(iran OR irgc) letter (americans OR midterm OR midterms OR vote)` |
+| N5 | 1795117080 | 1795073880 | `asmongold (gta OR "gta 6" OR "gta vi") (women OR simp OR "simp simulator")` |
+| N6 | 1790710860 | 1790667660 | `(iran OR irgc) letter (americans OR midterm OR midterms OR vote)` |
 
+Epochs updated 2026-12-13 to constants v7's corrected t0 (N2, N5, N6 earlier); queries unchanged.
+A search that X blocks is logged with `"blocked": true` (not as an empty result): it does not count as searched.
 X search was blocked for the burner from ~3:05 PM EST Dec 12 (home feed loads; search returns "Something went
 wrong"), so N2-N6 are pending.

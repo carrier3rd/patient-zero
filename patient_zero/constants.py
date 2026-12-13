@@ -1,4 +1,4 @@
-"""Patient Zero study constants, version 8 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
+"""Patient Zero study constants, version 9 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
 rule also matches country names and nationality words inside a link, e.g. "French police", "England and Wales";
 v3 2026-12-11 ~10:45 PM: PLACEBOS added, the result of the seeded draw and Hasan screen, PILOT.md 3;
 v4 2026-12-12: Oct 22 re-screen closed (no change); control roles (owner); prefilters as code; audience, comparison
@@ -8,11 +8,12 @@ sitewide September index, samples 3,000 + 3,000; v5 values are appended below an
 v6 2026-12-13: review fixes A-G (REVIEW-FINDINGS.md, owner "go for it"), appended below, override earlier lines;
 v7 2026-12-13: transcript corrections (first exposures N2, N5, N6; N5 creator event; N3 H4 phrase), T0_UTC, review-2
 rule fixes, coding agreement thresholds; appended below, override earlier lines;
-v8 2026-12-13: prefilter regexes widened where too narrow and bounded where they leaked (unit tests R1/R2)).
+v8 2026-12-13: prefilter regexes widened where too narrow and bounded where they leaked (unit tests R1/R2);
+v9 2026-12-13: how the coverage, recall, overall-H1 and salience rules are computed (tools/results.py)).
 Design: DESIGN-DRAFT.md and PILOT.md. Hash pinned in constants_lock.py and checked at the start of every run
 (owner rule). Change only with a dated note in LATEST.md and a new VERSION; never edit a constant in place.
 FROZEN stays False until the owner freezes the pilot (after the predictions file and a fresh-clone review)."""
-VERSION = 8
+VERSION = 9
 DECIDED_ON = "2026-12-13"
 FROZEN = False
 
@@ -342,3 +343,22 @@ PLACEBO_PREFILTER = {
     "wiki:2026-10-04:Nicaragua":             [[r"\bparlacen\b"], [r"\bnicaragua", r"central american parliament"]],
     "wiki:2026-10-01:European Commission":   [[r"sierra leone", r"\b(eu|europe\w*|payments?|funds?|funding|extradit\w*)\b"], [r"leijdekkers"]],
 }
+
+# ======== v9 (2026-12-13): how the remaining pre-registered rules are computed (tools/results.py). ========
+# Before any outcome data was read. No threshold changes; these settle what "coverage gap", "recall", the overall H1
+# verdict and "salience" are computed on, which PREDICTIONS.md left open.
+# Coverage (PREDICTIONS 3): the largest gap, in hours, between consecutive items (posts + comments, both groups pooled,
+# sampled accounts only) inside each narrative's scoring window [t0 - PRE_DAYS, t0 + EVENT_DAYS); the window's own
+# edges count as items, so a silent start or end is a gap too. Above COVERAGE_GAP_MAX_HOURS: the narrative is dropped.
+COVERAGE_WINDOW = "scoring"        # [t0 - PRE_DAYS, t0 + EVENT_DAYS)
+# Recall (PREDICTIONS 3, v6 F): recall = P / (P + M), P = passing comments coded on-topic for the narrative (both groups,
+# whole pull window), M = (share of the coded per-target recall sample that is on-topic) x (number of non-passing
+# comments in that narrative's hit threads, counts.json). Uncoded sample items are left out of the share. Below
+# RECALL_MIN: rates are lower bounds and the narrative is excluded from the H2 count (counted as not supported, v6 G3).
+# Narratives with no recall sample (no hit threads) get recall None and are not excluded on recall.
+RECALL_METHOD = "hit_threads"
+# H1 overall (PREDICTIONS H1, v6 E): the verdict uses the cutoffs as written with "undetermined" counted as neither;
+# the output also gives the verdict if every undetermined narrative had gone each way, and is marked "provisional"
+# when those two differ. Only the as-written verdict is scored.
+# Salience: "expected weakness confirmed" when fewer_items_than_narrative >= PLACEBO_SALIENCE_MIN (item counts in
+# score.py's aud_items_all: on-topic audience comments, sampled accounts, whole pull window).
