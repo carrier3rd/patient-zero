@@ -37,3 +37,31 @@ prefilter -> code `items.jsonl` -> code `recall_by_target.jsonl` -> a second Opu
 (seed 20261213) for agreement. Scoring is left to a Claude session that checks the coding first.
 Note: an agreement threshold (the proposal's kappa 0.7) is not yet a study constant; it must be added (constants v7 +
 addendum) before the agreement pass is read.
+
+## Validation on invented items (2026-12-13 ~2:00-2:30 PM EST; files in `tests/coder_validation/`)
+A background agent wrote 276 invented items with intended codes (6 narratives x 30, 12 placebos x 8; 110 marked hard)
+and ran the isolated coder (prompt `2026-12-13b`): Opus twice (different batches), Sonnet once. Caveat: the gold was
+written by a Claude model too, so these are ceilings, not validity.
+
+| prompt 2026-12-13b | Opus | Opus run 2 | Sonnet |
+|---|---|---|---|
+| five codes, narratives (180) | 178 | 177 | 173 |
+| on-topic vs not (180) | 180 | 178 | 178 |
+| placebos, batched (96) | 96 | 96 | 91 |
+| "Crime in Mexico" placebo, one item per call (8) | 3 | | |
+
+**Defect found and fixed:** the placebo rule gave the coder only the Wikipedia link title ("Crime in Mexico"), so it
+guessed the event from the other items in the batch. Now each placebo has a one-line event description
+(`PLACEBO_DESC`). **Rule clarifications added** (prompt `2026-12-13c`, before any real item): each narrative's
+rebuttal from PILOT.md 2 is in its rule; tie-breaks (a) argument + ridicule = rebuts, (b) ridicule that agrees with
+the claim = states, (c) a different event = not, (d) a short item using the story's own term = mentions_only,
+(e) reported quotes = mentions_only. Item text has `<` escaped.
+
+**Re-run with `2026-12-13c` (Opus):** on-topic vs not 180/180; placebos 96/96 batched and **24/24 one per call**
+(was 19/24); five codes 169/180: all 11 differences are gold `mocks` items that also give a reason, which tie-break
+(a) now codes `rebuts` (the gold predates the tie-break). Mocks vs rebuts feeds no prediction; on-topic/not (the
+primary measure) and states vs rest are unaffected.
+
+Agreement thresholds proposed by the validation (to go into constants v7): per narrative on-topic/not kappa >= 0.80
+and raw agreement >= 95% (hard gate); five codes kappa >= 0.70; agreement sample stratified, >= 40 items per
+narrative. Opus stays the coder (Sonnet: fine on on-topic/not, weaker on stance).
