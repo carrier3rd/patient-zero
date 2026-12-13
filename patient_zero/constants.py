@@ -1,15 +1,17 @@
-"""Patient Zero study constants, version 6 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
+"""Patient Zero study constants, version 7 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
 rule also matches country names and nationality words inside a link, e.g. "French police", "England and Wales";
 v3 2026-12-11 ~10:45 PM: PLACEBOS added, the result of the seeded draw and Hasan screen, PILOT.md 3;
 v4 2026-12-12: Oct 22 re-screen closed (no change); control roles (owner); prefilters as code; audience, comparison
 group and event-study constants; prediction thresholds for PREDICTIONS.md;
 v5 2026-12-13: Reddit option C (REDDIT-PLAN.md, owner "option c"): comparison lookback Sep 1-13, deciles from the
 sitewide September index, samples 3,000 + 3,000; v5 values are appended below and override v4's;
-v6 2026-12-13: review fixes A-G (REVIEW-FINDINGS.md, owner "go for it"), appended below, override earlier lines).
+v6 2026-12-13: review fixes A-G (REVIEW-FINDINGS.md, owner "go for it"), appended below, override earlier lines;
+v7 2026-12-13: transcript corrections (first exposures N2, N5, N6; N5 creator event; N3 H4 phrase), T0_UTC, review-2
+rule fixes, coding agreement thresholds; appended below, override earlier lines).
 Design: DESIGN-DRAFT.md and PILOT.md. Hash pinned in constants_lock.py and checked at the start of every run
 (owner rule). Change only with a dated note in LATEST.md and a new VERSION; never edit a constant in place.
 FROZEN stays False until the owner freezes the pilot (after the predictions file and a fresh-clone review)."""
-VERSION = 6
+VERSION = 7
 DECIDED_ON = "2026-12-13"
 FROZEN = False
 
@@ -261,3 +263,50 @@ RECALL_PER_TARGET = 100
 #    < MIN_PRE_ITEMS_PRETREND items; "supported" also needs the comparison group's post-window phrase share <=
 #    H4_PHRASE_BASE_MAX.
 PLACEBO_UNTESTABLE_IF_TOO_FEW = 7
+
+# ======== v7 (2026-12-13): transcript corrections + review-2 rule fixes + coding agreement. Override earlier lines. ====
+# Decided before any outcome data was read (samples not drawn, histories not pulled, nothing coded or scored).
+# 1. First exposures corrected from a full read of the transcripts (docs/path-to-stream-summary.md; each checked by
+#    hand): the Dec 11 keyword search missed mentions that did not use the story's proper names.
+#    N2: 1301 s (title rundown "UK terror plot foiled"), was 8093. N5: 1770 s, was 2696. N6: 4438 s, was 24380.
+#    N5's voice-actress dispute is first on stream Nov 23 (v2938617081, 922 s), not Nov 25.
+NARRATIVES = {**NARRATIVES,
+    "N2_fairford": {**NARRATIVES["N2_fairford"], "first_exposure": ("2026-09-28", "v2886521089", 1301)},
+    "N5_asmongold_gta": {**NARRATIVES["N5_asmongold_gta"], "first_exposure": ("2026-11-19", "v2934025082", 1770),
+                         "creator_event": ("2026-11-23", "v2938617081", 922)},
+    "N6_irgc_letter": {**NARRATIVES["N6_irgc_letter"], "first_exposure": ("2026-09-29", "v2887389052", 4438),
+                       "creator_event": ("2026-09-29", "v2887389052", 4438)},
+}
+# t0 per narrative, UTC minute = Twitch VOD start (info.json "timestamp") + first-exposure offset. Scripts read t0 from
+# here (review 2 finding 12: t0 used to live outside the pinned module).
+VOD_START_UTC = {"v2888285047": "2026-09-30T19:04:39", "v2886521089": "2026-09-28T18:01:59", "v2891901655": "2026-10-04T17:53:57",
+                 "v2931601927": "2026-11-17T18:52:29", "v2934025082": "2026-11-19T19:08:42", "v2887389052": "2026-09-29T18:27:09"}
+T0_UTC = {"N1_flydubai": "2026-09-30T19:17", "N2_fairford": "2026-09-28T18:23", "N3_france": "2026-10-04T18:11",
+          "N4_iowa": "2026-11-17T23:38", "N5_asmongold_gta": "2026-11-19T19:38", "N6_irgc_letter": "2026-09-29T19:41"}
+N3_SENSITIVITY_T0_UTC = "2026-10-06T21:15"     # Oct 6 creator event (v2893589665 + 11778 s), reported only (v6 G1)
+# 2. H4 phrases: "French tradition" is never said by him in any transcript Sep 1-Dec 10 (0 uses), so it was not a valid
+#    marker under PILOT.md 2's rule. N3's marker is "have you seen France" alone (his words, once, Oct 4).
+#    "most French thing" (9 uses) echoes a post he was reading: reported as exploratory, not scored.
+H4_PHRASES = {"N2_fairford": [r"diesel thie(f|ves)", r"four lions"], "N3_france": [r"have you seen france"]}
+H4_EXPLORATORY = {"N3_france": [r"most french thing"], "N5_asmongold_gta": [r"chud fatigue"]}
+H4_MIN_POST_ITEMS = 10             # audience post-window items below this: H4 "untestable" for that narrative
+# 3. Review-2 rule fixes (docs/reviews/2026-12-13-code-review-2.md findings 8-10, 15):
+#    H3: ranks only narratives that are callable (not excluded, not too few to call). Ties get the worse rank for N4.
+#        N4 not callable, or fewer than H3_MIN_CALLABLE callable narratives: "untestable". Against = N4 in the bottom two
+#        of the callable set (the last one when only 3 are callable).
+H3_MIN_CALLABLE = 3
+#    H4 overall: "untestable" when no H4 narrative is testable; "against" only if at least one is testable and none is
+#        supported. A missing comparison share (no comparison items) does not pass: that narrative is untestable.
+#    H1: a platform origin found >= H1_MIN_GAP_HOURS before t0 is "follows" whatever else was or wasn't searched.
+#        "undetermined" applies only when no qualifying origin was found AND X was not searched for that narrative; a
+#        logged X search that was blocked (entry field "blocked": true) does not count as searched.
+#    H2: a narrative whose comparison group has 0 post-window items is "too few to call" (E would be driven by the
+#        smoothing constant alone).
+# 4. Coding agreement (CODING.md; thresholds from the invented-item validation, tests/coder_validation):
+AGREE_PER_NARRATIVE = 40           # second-pass items per narrative (all of them when fewer); placebos: AGREE_PER_PLACEBO
+AGREE_PER_PLACEBO = 10
+AGREE_SEED = 20261213
+AGREE_ONTOPIC_KAPPA_MIN = 0.80     # per narrative, on-topic vs not: hard gate (below: dated rule clarification, recode)
+AGREE_ONTOPIC_RAW_MIN = 0.95       # raw agreement floor on the same split (kappa is unstable when one class is rare)
+AGREE_FIVEWAY_KAPPA_MIN = 0.70     # per narrative, five codes: reported; below it, stance-based measures get a warning
+CODER_MODEL = "opus"               # resolved model id is recorded on every coded line

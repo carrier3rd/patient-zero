@@ -183,7 +183,6 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   back" for X (N2-N6 lookups wait until the burner's search works; first step next session: one test search).
   Chain extended (prefilter -> code items -> code recall samples -> 200-item agreement pass, then stop for a Claude
   session to verify and score) and restarted: chain pid 13596; pull pid 22328 still on job 1.
-  To do before the agreement pass is read: put the agreement threshold into constants (v7) + addendum.
 
 - 2026-12-13 ~1:35 PM EST (owner: "only at 83 right now, go wild"): six background agents launched, real work only;
   every finding to be verified before it changes anything: (1) second fresh-clone review of the v6 rewrite ->
@@ -215,9 +214,18 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   read) and `lookups/t0.json`; N1's H1 gap is unaffected (N1's t0 holds).
   Still running: news onset, unit tests (worktree), coder validation (told to rerun on the new coder).
 
+- 2026-12-13 ~2:00-2:50 PM EST: **coder validation** (276 invented items, `tests/coder_validation/`): found the placebo
+  rule gave only the Wikipedia link title (single-item accuracy 3/8 on one placebo); fixed with one-line event
+  descriptions + six rule clarifications (prompt `2026-12-13c`); re-run: on-topic/not 180/180, placebos 96/96 and
+  24/24 single. **News timeline** (`docs/NEWS_ONSET.md`, private `lookups/news_onset.json`, logged L0017-L0022 as
+  context; news is not an H1 origin). **Constants v7** (sha256 `60c7aeee...`) + **addendum A4**: corrected t0 for
+  N2/N5/N6 (verified), N3 H4 phrase, review-2 rule fixes, agreement thresholds; `T0_UTC` now lives in constants
+  (score.py and lookup_log.py read it; `lookups/t0.json` rewritten). Code: score.py (H3 callable ranking, H4 rules,
+  comparison post 0), lookup_log.py (H1 precedence, `blocked` field), chain (done = `code_items.py --check`, stratified
+  agreement sample, prefilter completion mark), prefilter (missing zip fails, all zip members). Chain restarted, pid
+  22616; pull pid 22328 at job 1, ~68%. Unit-test agent still running (worktree branch `tests-2026-12-13`).
+
 ## Open
-- **Constants v7 + addendum A4 (before sampling results or any outcome data are read):** t0 fixes N2/N5/N6, N5 creator
-  event, N3 H4 phrases, review-2 rule fixes, agreement threshold.
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
 - X lookups N2-N6: retry after the burner ages (try one search first; if it returns posts, follow LOOKUPS.md's
