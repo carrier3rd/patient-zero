@@ -55,8 +55,12 @@ def text_of(d, kind):
     return d.get("body") or ""
 
 
-def main(hist, out):
+def main(hist, out, allow_partial=False):
     check_constants()
+    st = os.path.join(hist, "STATUS.txt")
+    if not allow_partial and "DONE all groups" not in (open(st, encoding="utf-8").read() if os.path.exists(st) else ""):
+        sys.exit("history pull not finished (STATUS.txt lacks 'DONE all groups'); refusing to prefilter a partial pull "
+                 "(review finding 6). Use --allow-partial only for tests.")
     F = compile_filters()
     os.makedirs(out, exist_ok=True)
     counts = defaultdict(Counter)
@@ -116,5 +120,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--hist", default="C:/Users/carri/pz_data/histories")
     ap.add_argument("--out", default="C:/Users/carri/pz_data/coding")
+    ap.add_argument("--allow-partial", action="store_true")
     a = ap.parse_args()
-    main(a.hist, a.out)
+    main(a.hist, a.out, a.allow_partial)

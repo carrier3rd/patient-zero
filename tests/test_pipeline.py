@@ -60,7 +60,7 @@ def main():
             with zipfile.ZipFile(p, "w") as z:
                 z.writestr(f"{g}_{kind}.jsonl", "".join(json.dumps(r) + "\n" for r in rr))
     py = sys.executable
-    r = subprocess.run([py, "-I", os.path.join(ROOT, "tools", "prefilter.py"), "--hist", hist, "--out", coding],
+    r = subprocess.run([py, "-I", os.path.join(ROOT, "tools", "prefilter.py"), "--hist", hist, "--out", coding, "--allow-partial"],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     print(r.stdout.strip())
