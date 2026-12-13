@@ -245,6 +245,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   **Scoring order once the chain stops:** check agreement pass -> `results.py gates` -> `score.py --exclude` ->
   `lookup_log.py origins` -> `results.py verdicts`.
 
+- 2026-12-13 4:35 PM EST (status check, machine clock; the entry above is stamped later than it ran): the chain was
+  restarted at 4:14 PM as pid 16592 (pull pid 15256), replacing 22616. Jobs 1-3 are done (r/Hasan_Piker x2,
+  r/LivestreamFail zip 4:15 PM). **Job 4/6 r/news** has been running since 4:15 PM and its file is growing. Still to
+  come: r/worldnews and r/politics (the big one), then sampling, histories and coding. No code or data changes.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
