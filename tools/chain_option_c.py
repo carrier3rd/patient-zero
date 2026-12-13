@@ -49,13 +49,13 @@ def pull_alive():
 def run_with_retries(name, cmd, done_test, wait_alive=None):
     wait = 600
     for attempt in range(1, 13):
+        # waiting on a live process never uses up a retry (review finding 1, 2026-12-13)
+        while wait_alive and wait_alive() and not done_test():
+            say(f"{name}: running in another process; checking again in 5 min")
+            time.sleep(300)
         if done_test():
             say(f"{name}: DONE")
             return True
-        if wait_alive and wait_alive():
-            say(f"{name}: running in another process; checking again in 5 min")
-            time.sleep(300)
-            continue
         say(f"{name}: attempt {attempt} starting")
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         with open(f"{DATA}/chain.log", "a", encoding="utf-8") as f:
@@ -93,6 +93,11 @@ def main():
             say(f"samples: FAILED (exit {r.returncode}); see chain.log")
             return 1
     say("samples: ready")
+    hold = f"{DATA}/HOLD_HISTORIES.txt"
+    if os.path.exists(hold):
+        say("histories: ON HOLD (" + open(hold, encoding="utf-8").read().strip()[:200] + "). Delete that file and rerun "
+            "chain_option_c.py to continue.")
+        return 0
     ok = run_with_retries("histories", [PY, "-I", "tools/pull_histories.py"],
                           lambda: "DONE all groups" in status_of(f"{DATA}/histories/STATUS.txt"))
     say("chain finished" if ok else "chain stopped at histories")

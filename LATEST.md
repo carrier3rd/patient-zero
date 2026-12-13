@@ -161,7 +161,18 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   (score.py already does per narrative); report lead/follow per narrative; origins = "earliest observed". No published
   lead/follow study of a single political streamer was found.
 
+- 2026-12-13 ~12:45-1:00 PM EST: **two independent reviews** (background Opus agents, fresh clones, no data):
+  `docs/reviews/2026-12-13-code-review.md`, `docs/reviews/2026-12-13-methods-review.md`; verified and sorted in
+  **`REVIEW-FINDINGS.md`**. Fixed (code only): chain retries (chain restarted, pid 12020; pull pid 22328 untouched),
+  matched pairs only, prefilter refuses partial pulls, H1 origin = platform posts only. **History pull ON HOLD**
+  (`pz_data\HOLD_HISTORIES.txt`): socialscope's locked windows (Oct 6-19 sealed, Nov 3-9, Nov 17 on) overlap every
+  narrative's window. The chain will still finish the pulls and draw the samples, then stop. Waiting for the owner:
+  scoring fixes A-G (smoothing bias verified: a 0.95 true ratio scores E = 1.69), and the socialscope lock decision.
+  Addendum A2's printed weekly totals touched those locked weeks: socialscope's own log should record it.
+
 ## Open
+- Owner: REVIEW-FINDINGS.md: (1) socialscope locks vs the outcome window; (2) scoring fixes A-G -> constants v6 +
+  addendum A3 before any outcome data.
 - Owner: CODING.md (coder model; plan usage; optional 50-item hand check).
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.

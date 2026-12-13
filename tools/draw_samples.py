@@ -151,20 +151,25 @@ def main(dry):
         bins.setdefault(s[n], []).append(n)
     for b in bins.values():
         rnd.shuffle(b)
-    comp, short = [], Counter()
+    comp, short, matched = [], Counter(), []
     for n in aud_s:
         b = bins.get(s[n], [])
         if b:
             comp.append(b.pop())
+            matched.append(n)
         else:
             short[s[n]] += 1
+    # 1:1 within stratum means matched pairs only: an audience account without a match is dropped and counted
+    # (review finding 4, 2026-12-13), so the two groups have the same activity mix by construction.
+    unmatched_audience = len(aud_s) - len(matched)
+    aud_s = matched
     os.makedirs(OUT, exist_ok=True)
     for name, lst in (("audience", aud_s), ("comparison", comp)):
         tmp = f"{OUT}/{name}.txt.tmp"
         open(tmp, "w", encoding="utf-8").write("\n".join(lst) + "\n")
         os.replace(tmp, f"{OUT}/{name}.txt")
     summary.update(decile_cuts=cuts, audience_sampled=len(aud_s), comparison_sampled=len(comp),
-                   shortfall_by_stratum=dict(short),
+                   shortfall_by_stratum=dict(short), unmatched_audience_dropped=unmatched_audience,
                    audience_strata=dict(Counter(s[n] for n in aud_s)), comparison_strata=dict(Counter(s[n] for n in comp)),
                    drawn_at=datetime.now().isoformat(timespec="seconds"))
     tmp = SUMMARY + ".tmp"

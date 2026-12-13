@@ -123,7 +123,9 @@ def origins():
     out = {}
     for n in C.NARRATIVES:
         mine = [r for r in live if r["target"] == n and r["purpose"] == "origin"]
-        hits = sorted((r for r in mine if r.get("found") and r.get("stance") == "states"), key=lambda r: r["post_time_utc"])
+        # PREDICTIONS.md H1: origin = first PLATFORM post (X, Bluesky, Reddit); news/web entries are context only
+        hits = sorted((r for r in mine if r.get("found") and r.get("stance") == "states"
+                       and r.get("platform") in ("x", "bluesky", "reddit")), key=lambda r: r["post_time_utc"])
         o = hits[0] if hits else None
         rec = {"target": n, "origin_lookup": o and o["id"], "origin_time_utc": o and o["post_time_utc"],
                "origin_time_et": o and o["post_time_et"], "platform": o and o["platform"],
