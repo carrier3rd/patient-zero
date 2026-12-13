@@ -100,7 +100,36 @@ def main():
         return 0
     ok = run_with_retries("histories", [PY, "-I", "tools/pull_histories.py"],
                           lambda: "DONE all groups" in status_of(f"{DATA}/histories/STATUS.txt"))
-    say("chain finished" if ok else "chain stopped at histories")
+    if not ok:
+        say("chain stopped at histories")
+        return 1
+    # coding (owner "yes" to CODING.md, 2026-12-13): prefilter -> code items -> code recall samples -> agreement pass
+    cod = f"{DATA}/coding"
+    if not os.path.exists(f"{cod}/items.jsonl"):
+        say("prefilter: running")
+        r = subprocess.run([PY, "-I", "tools/prefilter.py"], cwd=ROOT, capture_output=True, text=True)
+        with open(f"{DATA}/chain.log", "a", encoding="utf-8") as f:
+            f.write(r.stdout[-2000:] + (r.stderr or "")[-2000:] + "\n")
+        if r.returncode:
+            say(f"prefilter: FAILED (exit {r.returncode}); see chain.log")
+            return 1
+    done_of = lambda st: "DONE" in status_of(st)
+    for name, src, dst in (("coding", "items.jsonl", "coded.jsonl"), ("recall coding", "recall_by_target.jsonl",
+                                                                       "recall_coded.jsonl")):
+        ok = run_with_retries(name, [PY, "-I", "tools/code_items.py", "--items", f"{cod}/{src}", "--out", f"{cod}/{dst}",
+                                     "--model", "opus"], lambda d=dst: done_of(f"{cod}/{d}.STATUS.txt"))
+        if not ok:
+            return 1
+    if not os.path.exists(f"{cod}/agree_items.jsonl"):
+        import json as _j, random as _r
+        lines = open(f"{cod}/items.jsonl", encoding="utf-8").read().splitlines()
+        pick = _r.Random(20261213).sample(lines, min(200, len(lines)))
+        open(f"{cod}/agree_items.jsonl", "w", encoding="utf-8").write("\n".join(pick) + "\n")
+    ok = run_with_retries("agreement pass", [PY, "-I", "tools/code_items.py", "--items", f"{cod}/agree_items.jsonl",
+                                             "--out", f"{cod}/agree_coded.jsonl", "--model", "opus"],
+                          lambda: done_of(f"{cod}/agree_coded.jsonl.STATUS.txt"))
+    say("chain finished: coded; scoring waits for a Claude session (verify, then tools/score.py)" if ok
+        else "chain stopped at the agreement pass")
     return 0 if ok else 1
 
 
