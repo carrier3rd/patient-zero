@@ -154,6 +154,13 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   repo started (background agent; report to the session scratchpad, findings to be verified before any fix).
   X search for the burner still returns nothing (checked once, ~12:15 PM).
 
+- 2026-12-13 ~12:45 PM EST: `docs/LITERATURE.md` (background agent, Opus; 19 sources, mostly read at abstract level:
+  check numbers before quoting). Closest prior work: Barbera et al. 2019 APSR "Who Leads? Who Follows?"; Reddit DiD
+  template: Russo et al. 2023 ICWSM; influence vs homophily: Aral et al. 2009, Shalizi & Thomas 2011; phrase tracking:
+  Leskovec et al. 2009. Design notes from it: staggered t0s -> score each narrative as its own stacked event study
+  (score.py already does per narrative); report lead/follow per narrative; origins = "earliest observed". No published
+  lead/follow study of a single political streamer was found.
+
 ## Open
 - Owner: CODING.md (coder model; plan usage; optional 50-item hand check).
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
