@@ -274,12 +274,12 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   H1_AGAINST_MAX = 2 (the prediction that he mostly follows misses). Broad (C4/C5 sensitivity): N2 and N5 flip to
   follows -> 4 of 5 -> "supported". So the H1 answer hinges on the coding rule: both are reported. New rule
   **C5** (Claude, owner to confirm): an earlier episode of the same story = broad only. One log slip fixed by
-  correction entries (L0041 -> L0044 -> L0045). Pending: owner confirms C5; `results.py verdicts` once scores exist.
+  correction entries (L0041 -> L0044 -> L0045). C5 confirmed by the owner (~5:05 PM, "keep C5 as written"). Pending: `results.py verdicts` once scores exist.
 
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
-- X lookups: all six done 2026-12-13. Owner to confirm rule C5 (LOOKUPS.md).
+- X lookups: all six done 2026-12-13; C4 and C5 confirmed.
 - Next (PREDICTIONS.md 4): origin lookups (X manual in Firefox, logged per LOOKUPS.md), Bluesky check,
   then samples and Reddit pulls. Freeze review (fresh clone) whenever the owner wants it.
 - DESIGN-DRAFT.md section 9 leftovers.
