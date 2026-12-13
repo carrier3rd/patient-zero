@@ -27,16 +27,17 @@ class Pin(unittest.TestCase):
             raw = f.read().replace(b"\r\n", b"\n")
         self.assertEqual(hashlib.sha256(raw).hexdigest(), L.CONSTANTS_SHA256)
 
-    def test_pin_is_the_v6_hash_named_in_predictions_addendum_a3(self):
+    def test_pin_is_the_hash_named_in_the_latest_predictions_addendum(self):
         text = slurp(os.path.join(ROOT, "PREDICTIONS.md"))
-        m = re.search(r"Addendum A3.*?constants v6 sha256 `([0-9a-f]+)\.\.\.`", text)
-        self.assertIsNotNone(m)
-        self.assertTrue(L.CONSTANTS_SHA256.startswith(m.group(1)))
+        hashes = re.findall(r"constants v(\d+) sha256 `([0-9a-f]+)\.\.\.`", text)
+        self.assertTrue(hashes)
+        v, h = hashes[-1]
+        self.assertEqual(int(v), C.VERSION)
+        self.assertTrue(L.CONSTANTS_SHA256.startswith(h))
 
     def test_version_and_not_frozen(self):
-        self.assertEqual(C.VERSION, 6)
         self.assertIs(C.FROZEN, False)
-        self.assertIn("version 6", C.__doc__)
+        self.assertIn(f"version {C.VERSION}", C.__doc__)
 
 
 class Overrides(unittest.TestCase):
@@ -83,7 +84,8 @@ class Overrides(unittest.TestCase):
             if isinstance(node, ast.Assign):
                 for t in node.targets:
                     (twice if t.id in seen else seen).add(t.id)
-        self.assertEqual(twice, {"AUDIENCE_SAMPLE", "COMPARISON_EXCLUDE", "COMPARISON_MATCH", "SAMPLE_SEED", "SMOOTH"})
+        self.assertEqual(twice, {"AUDIENCE_SAMPLE", "COMPARISON_EXCLUDE", "COMPARISON_MATCH", "SAMPLE_SEED", "SMOOTH",
+                                 "NARRATIVES", "H4_PHRASES", "NARRATIVE_PREFILTER", "PLACEBO_PREFILTER"})   # v5-v8
 
 
 class Structure(unittest.TestCase):

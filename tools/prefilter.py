@@ -91,7 +91,9 @@ def main(hist, out, allow_partial=False):
                 if passes(t, g):
                     hit = True
                     counts[k][f"{group}_{kind}"] += 1
-                    threads[k].add(thread_of(d, kind))
+                    th_ = thread_of(d, kind)
+                    if th_:                                   # B5: no link_id -> no thread
+                        threads[k].add(th_)
                     fo.write(json.dumps({"id": d.get("id"), "group": group, "author": d.get("author"), "kind": kind,
                                          "created_utc": d.get("created_utc"), "subreddit": d.get("subreddit"),
                                          "target": k, "text": t}, ensure_ascii=False) + "\n")
@@ -121,7 +123,7 @@ def main(hist, out, allow_partial=False):
         if kind != "comments":
             continue
         th = d.get("link_id")
-        ks = [k for k in F if th in threads[k]]
+        ks = [k for k in F if th and th in threads[k]]
         if not ks or any(passes(t, g) for g in F.values()):
             continue
         for k in ks:

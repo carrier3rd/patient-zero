@@ -167,7 +167,7 @@ class Measure(unittest.TestCase):
     def test_too_few_comparison_items(self):
         self.assertTrue(self.m(40, 80, 2, 2)["too_few_to_call"])         # 4 < MIN_COMPARISON_ITEMS
         self.assertFalse(self.m(40, 80, 2, 3)["too_few_to_call"])        # 5
-        self.assertFalse(self.m(40, 80, 5, 0)["too_few_to_call"])        # pre + post together
+        self.assertTrue(self.m(40, 80, 5, 0)["too_few_to_call"])         # v7: comparison post 0 = too few
         self.assertFalse(self.m(40, 80, 0, 5)["too_few_to_call"])
         self.assertTrue(self.m(40, 80, 0, 0)["too_few_to_call"])
 
@@ -385,7 +385,7 @@ FLAT = (40, 20, 40, 20)    # E = 1.0
 class MainBasics(MainCase):
     def test_output_shape_and_planted_effect(self):
         res = self.run_main(spec_items({"N1_flydubai": UP, "N2_fairford": FLAT}))
-        self.assertEqual(res["constants_version"], 6)
+        self.assertEqual(res["constants_version"], C.VERSION)
         self.assertEqual(set(res["targets"]), set(C.NARRATIVES) | set(PLACEBOS))
         n1 = res["targets"]["N1_flydubai"]
         self.assertAlmostEqual(n1["comments"]["E"], hand_E(*UP), places=9)
@@ -441,11 +441,11 @@ class MainBasics(MainCase):
         n1 = self.run_main(items)["targets"]["N1_flydubai"]
         self.assertEqual(n1["aud_items_all"], 60)
 
-    def test_duplicate_coded_lines_are_counted_twice(self):
-        # SURPRISING (FINDINGS S3): no de-duplication by (id, target); a line repeated in coded.jsonl counts twice.
+    def test_duplicate_coded_lines_count_once(self):
+        # FINDINGS S3, fixed 2026-12-13: a repeated (id, target) line counts once.
         one = spec_items({"N1_flydubai": FLAT})
         n1 = self.run_main(one + one)["targets"]["N1_flydubai"]
-        self.assertEqual(n1["comments"]["aud_post"], 40)
+        self.assertEqual(n1["comments"]["aud_post"], 20)
 
     def test_secondary_onset_measure(self):
         t0 = score.ts(T0S["N1_flydubai"])
@@ -565,11 +565,11 @@ class MainSpread(MainCase):
         n1 = self.run_main(spec_items({"N1_flydubai": UP}))["targets"]["N1_flydubai"]
         self.assertEqual(n1["comments"], n1["comments_spread"])
 
-    def test_spread_exclusion_is_case_sensitive(self):
-        # SURPRISING (FINDINGS S4): a lower-cased subreddit name is not excluded (Reddit's API returns "Hasan_Piker").
+    def test_spread_exclusion_is_case_insensitive(self):
+        # FINDINGS S4, fixed 2026-12-13.
         items = coded("N1_flydubai", "audience", 0, 60, subreddit="hasan_piker")
         s = self.run_main(items)["targets"]["N1_flydubai"]["comments_spread"]
-        self.assertEqual(s["aud_post"], 60)
+        self.assertEqual(s["aud_post"], 0)
 
 
 class MainH3(MainCase):
@@ -625,13 +625,13 @@ class MainH3(MainCase):
         h = self.run_main([])["H3"]
         self.assertNotEqual(h["verdict"], "against")
 
-    def test_N4_tied_for_first_is_ranked_first(self):
-        # EXPOSES BUG: same tie rule; N4 tied with N1 for the largest E is reported as rank 2 (FINDINGS B1).
+    def test_N4_tied_for_first_gets_the_worse_rank(self):
+        # constants v7 3 (decided 2026-12-13): ties give N4 the worse rank (conservative for H3), independent of order.
         aud = {"N1_flydubai": (10, 60), "N4_iowa": (10, 60), "N2_fairford": (30, 60), "N3_france": (40, 60),
                "N5_asmongold_gta": (50, 60)}
-        self.assertEqual(self.h3(aud)["rank_of_N4"], 1)
+        self.assertEqual(self.h3(aud)["rank_of_N4"], 2)
 
-    def test_too_few_and_excluded_narratives_are_still_ranked(self):
+    def test_too_few_and_excluded_narratives_are_not_ranked(self):
         # SURPRISING (FINDINGS S5): H3 ranks E for all five, including narratives that are "too few to call" or
         # excluded. Here N1 has 3 audience items in all, E = 7, and pushes N4 to rank 2.
         aud = self.by_rank(1)
@@ -639,8 +639,8 @@ class MainH3(MainCase):
         items = spec_items({n: (*aud[n], *self.CMP) for n in aud})
         res = self.run_main(items, exclude=["N1_flydubai"])
         self.assertTrue(res["targets"]["N1_flydubai"]["comments"]["too_few_to_call"])
-        self.assertEqual(res["H3"]["rank_of_N4"], 2)
-        self.assertEqual(res["H3"]["verdict"], "mixed")
+        self.assertNotIn("N1_flydubai", res["H3"]["callable"])        # v7: not ranked
+        self.assertEqual(res["H3"]["rank_of_N4"], 1)
 
 
 class MainPlacebos(MainCase):
@@ -766,7 +766,7 @@ class MainH4(MainCase):
         self.assertEqual(h["comparison_post_share"], 0)
         self.assertFalse(h["untestable"])
         self.assertTrue(h["supported"])
-        self.assertFalse(self.res["H4_overall_against"])
+        self.assertEqual(self.res["H4_overall"], "supported_somewhere")
         self.assertEqual(self.res["H4"]["N3_france"]["supported"], False)
 
     def test_share_bar_is_inclusive_at_five_percent(self):
@@ -777,7 +777,7 @@ class MainH4(MainCase):
         h = self.h4(pre_plain=9)
         self.assertTrue(h["untestable"])
         self.assertFalse(h["supported"])
-        self.assertTrue(self.res["H4_overall_against"])
+        self.assertEqual(self.res["H4_overall"], "untestable")        # v7: no testable narrative
 
     def test_phrase_already_used_before_is_not_supported(self):
         h = self.h4(pre_phrase=1, pre_plain=9)                                     # 10% of the pre window
@@ -795,10 +795,11 @@ class MainH4(MainCase):
         self.assertFalse(h["supported"])
         self.assertTrue(self.h4(cmp_phrase=1, cmp_plain=99)["supported"])          # exactly 1%
 
-    def test_no_comparison_items_does_not_block(self):
-        h = self.h4(cmp_plain=0)
+    def test_no_comparison_items_is_untestable(self):
+        h = self.h4(cmp_plain=0)                                     # v7 3: a missing comparison share does not pass
         self.assertIsNone(h["comparison_post_share"])
-        self.assertTrue(h["supported"])
+        self.assertTrue(h["untestable"])
+        self.assertFalse(h["supported"])
 
     def test_no_post_items_is_not_supported(self):
         h = self.h4(post_phrase=0, post_plain=0)
@@ -820,7 +821,8 @@ class MainH4(MainCase):
 
     def test_n3_uses_its_own_phrases(self):
         self.N = "N3_france"
-        self.assertTrue(self.h4(phrase="rioting is a French tradition")["supported"])
+        self.assertTrue(self.h4(phrase="have you seen France lately")["supported"])       # v7 marker
+        self.assertFalse(self.h4(phrase="rioting is a French tradition")["supported"])  # dropped in v7
         self.assertFalse(self.h4(phrase="those diesel thieves again")["supported"])
         self.N = "N2_fairford"
 
@@ -828,11 +830,11 @@ class MainH4(MainCase):
         self.h4()
         self.assertEqual(set(self.res["H4"]), {"N2_fairford", "N3_france"})
 
-    def test_both_untestable_is_reported_as_against(self):
-        # SURPRISING (FINDINGS S7): with no items at all both narratives are "untestable", yet H4_overall_against is True.
+    def test_both_untestable_is_reported_as_untestable(self):
+        # FINDINGS S7, fixed in constants v7 3.
         res = self.run_main([])
         self.assertTrue(all(v["untestable"] for v in res["H4"].values()))
-        self.assertTrue(res["H4_overall_against"])
+        self.assertEqual(res["H4_overall"], "untestable")
 
     def test_accounts_outside_the_sample_are_ignored(self):
         # EXPOSES BUG: H4 (score.py:191-193) filters by time window only, never by sample membership, unlike

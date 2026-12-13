@@ -225,6 +225,14 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   agreement sample, prefilter completion mark), prefilter (missing zip fails, all zip members). Chain restarted, pid
   22616; pull pid 22328 at job 1, ~68%. Unit-test agent still running (worktree branch `tests-2026-12-13`).
 
+- 2026-12-13 ~3:00-3:40 PM EST: **unit tests** (background agent, worktree branch `tests-2026-12-13`, merged into
+  main): 265 tests; found 8 code bugs + too-narrow/too-broad prefilters (`tests/FINDINGS.md`). All fixed: score.py
+  (sampled accounts only everywhere, duplicates once, case-insensitive spread), prefilter (no None thread), lookup_log
+  (unrounded 12 h test, ordinary never named, null time). **Constants v8** (prefilters rewritten: hyphen variants,
+  word boundaries, a few on-topic terms) + **addendum A5**. Tests updated to the v7/v8 decisions; **265/265 pass**,
+  pipeline test passes. Still open from the tests: overall H1, salience, recall and coverage verdicts are applied by
+  hand (no tool yet); pull date edges (UTC vs Eastern) to check in socialscope's puller.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.

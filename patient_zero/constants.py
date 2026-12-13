@@ -1,4 +1,4 @@
-"""Patient Zero study constants, version 7 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
+"""Patient Zero study constants, version 8 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
 rule also matches country names and nationality words inside a link, e.g. "French police", "England and Wales";
 v3 2026-12-11 ~10:45 PM: PLACEBOS added, the result of the seeded draw and Hasan screen, PILOT.md 3;
 v4 2026-12-12: Oct 22 re-screen closed (no change); control roles (owner); prefilters as code; audience, comparison
@@ -7,11 +7,12 @@ v5 2026-12-13: Reddit option C (REDDIT-PLAN.md, owner "option c"): comparison lo
 sitewide September index, samples 3,000 + 3,000; v5 values are appended below and override v4's;
 v6 2026-12-13: review fixes A-G (REVIEW-FINDINGS.md, owner "go for it"), appended below, override earlier lines;
 v7 2026-12-13: transcript corrections (first exposures N2, N5, N6; N5 creator event; N3 H4 phrase), T0_UTC, review-2
-rule fixes, coding agreement thresholds; appended below, override earlier lines).
+rule fixes, coding agreement thresholds; appended below, override earlier lines;
+v8 2026-12-13: prefilter regexes widened where too narrow and bounded where they leaked (unit tests R1/R2)).
 Design: DESIGN-DRAFT.md and PILOT.md. Hash pinned in constants_lock.py and checked at the start of every run
 (owner rule). Change only with a dated note in LATEST.md and a new VERSION; never edit a constant in place.
 FROZEN stays False until the owner freezes the pilot (after the predictions file and a fresh-clone review)."""
-VERSION = 7
+VERSION = 8
 DECIDED_ON = "2026-12-13"
 FROZEN = False
 
@@ -310,3 +311,34 @@ AGREE_ONTOPIC_KAPPA_MIN = 0.80     # per narrative, on-topic vs not: hard gate (
 AGREE_ONTOPIC_RAW_MIN = 0.95       # raw agreement floor on the same split (kappa is unstable when one class is rare)
 AGREE_FIVEWAY_KAPPA_MIN = 0.70     # per narrative, five codes: reported; below it, stance-based measures get a warning
 CODER_MODEL = "opus"               # resolved model id is recorded on every coded line
+
+# ======== v8 (2026-12-13): prefilters, from the unit tests (tests/FINDINGS.md R1, R2). Override earlier lines. ========
+# Before anything was prefiltered. Too narrow (R2): hyphen/space variants and the placebo's own name. Too broad (R1):
+# substring leaks fixed with word boundaries. Broad-but-on-topic terms (asmon, voyager, azide) stay broad on purpose:
+# the coder sorts them (on-topic vs not was 180/180 on the invented set) and recall matters more than coding volume.
+NARRATIVE_PREFILTER = {
+    "N1_flydubai": [[r"fly ?dubai"], [r"israel(i|'s)? ?(9[-/ ]?11|nine.?eleven)"], [r"\bfz ?1073\b"],
+                    [r"\bdubai", r"\b(pilot|co-?pilot|cockpit|planes?|flight)\b"]],
+    "N2_fairford": [[r"\bfair ?ford\b(?! (dealer|motor|truck))"], [r"\b(raf|r\.a\.f\.)\b", r"\b(plot|arrest\w*|bomber|base)\b"]],
+    "N3_france":   [[r"\briot", r"\b(france|french|paris|banlieue)"], [r"\bbanlieue"]],
+    "N4_iowa":     [[r"lead[- ]azide"], [r"\bazides?\b"], [r"\biowa", r"\b(army|detonat\w*|ammunition|munitions?)\b"],
+                    [r"\biowa", r"(shower\w*|rain\w*) (of )?lead\b|\blead (poison\w*|contamina\w*|dust|plume|exposure|fallout)"]],
+    "N5_asmongold_gta": [[r"\basmon"], [r"\bgta ?(6|vi|six)?\b|grand theft auto", r"\b(actress|lucia|mandy|voice act\w*)\b"]],
+    "N6_irgc_letter": [[r"\birgc\b"], [r"revolutionary guard"], [r"\b(iran\w*|tehran)\b", r"\bletter", r"\b(vot(e|es|ed|ers?|ing)|midterms?)\b"]],
+}
+PLACEBO_PREFILTER = {
+    "wiki:2026-09-29:Crime in Mexico":       [[r"\bchihuahua\b", r"\b(courts?|scjn|annul\w*|elections?|ruling)\b"]],
+    "wiki:2026-10-01:Education in Mexico":   [[r"torre[oó]n"], [r"\bcoahuila\b", r"\b(school|stab\w*|knife)\b"]],
+    "wiki:2026-10-01:Sentencing Act 2026":   [[r"early.?release", r"\b(prison\w*|sentenc\w*|england|wales|inmates?|scheme)\b"], [r"sentencing act"],
+                                              [r"\bprisoners?\b", r"released early|freed early"]],
+    "wiki:2026-09-28:Islamic State":         [[r"\bskopje\b"], [r"\bmacedonia\w*", r"\b(raids?|islamic state|isis|arrest\w*)\b"]],
+    "wiki:2026-09-30:2026 Romanian political crisis": [[r"mure[sș]an"], [r"\bromania\w*", r"\b(prime minister|pm-designate|parliament|government)\b"]],
+    "wiki:2026-10-03:2026 Latvian parliamentary election": [[r"\bsaeima\b"], [r"\blatvia\w*", r"\b(elections?|vot(e|es|ed|ing)|parliament\w*)\b"]],
+    "wiki:2026-11-21:shootout":              [[r"\bparma\b", r"\b(shooting|shootout|ohio)\b"], [r"baby.?shower", r"\b(shooting|shootout|shots? fired|guns?|gunfire|gunman)\b"]],
+    "wiki:2026-11-16:Piper PA-24 Comanche":  [[r"grand canyon", r"\b(crash\w*|planes?|aircraft)\b"], [r"piper (pa-?24 )?comanche"],
+                                              [r"north rim", r"\b(crash\w*|planes?)\b"]],
+    "wiki:2026-11-22:63rd Golden Horse Awards": [[r"golden horse\b(?!shoe)"]],
+    "wiki:2026-11-18:NASA":                  [[r"(?<!trek )(?<!trek: )\bvoyager\b"], [r"\blight[- ]day\b"]],
+    "wiki:2026-10-04:Nicaragua":             [[r"\bparlacen\b"], [r"\bnicaragua", r"central american parliament"]],
+    "wiki:2026-10-01:European Commission":   [[r"sierra leone", r"\b(eu|europe\w*|payments?|funds?|funding|extradit\w*)\b"], [r"leijdekkers"]],
+}
