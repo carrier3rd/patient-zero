@@ -255,7 +255,7 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   search is probably blocked because the account is new. Once it's in, run one test search, then the N2-N6 lookups
   per LOOKUPS.md (record which account was used).
 
-- 2026-12-13 ~4:40-5:30 PM EST: **X lookups resumed on the owner's main account** (burner search still blocked:
+- 2026-12-13 ~4:35-4:52 PM EST: **X lookups resumed on the owner's main account** (burner search still blocked:
   "weather" on Latest returned nothing). Browser link: the extension now lives in the owner's main Firefox profile
   (installed from the signed xpi at `~\.claudecodebrowser\claudecodebrowser.xpi`); the separate claude-automation
   profile is closed (only one profile with the extension may run at a time). **Coding rule C4** (owner: "record
@@ -266,7 +266,7 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   fuel-theft theories from 07:41 UTC. Broad: false-flag claims from Sep 27 11:59 UTC (30.4 h) -> `follows`.
   Next: N3-N6 per the query plan.
 
-- 2026-12-13 ~5:30-6:00 PM EST: **X origin lookups N3-N6 done** (L0031-L0047, owner's main account). Strict
+- 2026-12-13 ~4:52-5:00 PM EST (machine clock; earlier drafts said later): **X origin lookups N3-N6 done** (L0031-L0047, owner's main account). Strict
   (primary) H1 per narrative: N1 leads_or_ties (10.8 h), N2 leads_or_ties (3.6 h), **N3 follows** (141 h: "migrant
   riots" posts from Sep 28 21:13 UTC), **N4 follows** (32.6 h: "Army spraying lead haze" post Nov 16 15:01 UTC; was
   predicted leads/ties), N5 leads_or_ties (no criticism of his release-week complaints before t0), N6 (reserve)
