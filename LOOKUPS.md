@@ -75,7 +75,7 @@ earlier). If nothing earlier than his stream is found, origin = him and `verdict
   locally), not in the browser; `who` says `claude-firefox` only because the tool allows no other value for Claude.
   Read them as "Claude, public API". Also: `ordinary` is used whenever an account isn't plainly a known outlet,
   journalist, creator, official or politician (L0009: a self-described policy group).
-- **C4 (2026-12-13 ~4:55 PM EST, owner: "record both"):** a post that denies the event was what it was reported to be
+- **C4 (2026-12-13 ~4:48 PM EST, owner: "record both"):** a post that denies the event was what it was reported to be
   by a *different* story from the narrative's (N2: "false flag", "staged", "psyop", "hoax" by the government or
   CIA/Mossad, versus the narrative's "overblown, petty crime, men released") is coded `mentions_only` in `stance`
   (primary, as C1) and `states` in the new optional field `stance_broad` (sensitivity). Such posts are logged with
@@ -85,7 +85,7 @@ earlier). If nothing earlier than his stream is found, origin = him and `verdict
   ordinary accounts calling it a false flag on Sep 28 before 06:23 UTC; no "overblown / diesel thieves" post yet.
   Also from that search session: X now searched from the owner's main account (burner search still blocked);
   the log's `limits` field says so on each entry from L0023.
-- **C5 (2026-12-13 ~5:45 PM EST, Claude, under C4's "record both"; owner to confirm):** a post making the
+- **C5 (2026-12-13 ~4:58 PM EST, Claude, under C4's "record both"; owner to confirm):** a post making the
   narrative's claim about an *earlier episode* of the same story (N5: criticism of Asmongold's GTA VI trailer-era
   complaints about the female protagonist, Oct 7, versus the release-week "simp simulator" complaints from Nov 18) is
   coded `mentions_only` in `stance` and `states` in `stance_broad`, like C4. **Seen before deciding:** N5 lookups
