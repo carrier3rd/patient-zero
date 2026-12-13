@@ -145,7 +145,17 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   the big one), samples minutes, histories ~1-2 days at socialscope's past rate. Not yet built: coding of outcome
   items (model/effort is an owner decision, DESIGN-DRAFT 9), the event-study scorer.
 
+- 2026-12-13 ~12:20-12:40 PM EST: built and tested the rest of the pipeline on synthetic data only:
+  `prefilter.py` (items to code + 400-item recall sample, two-pass reservoir), `score.py` (event study E with
+  add-one rates, account-level bootstrap 90%, pre-trend flag, H2/H3/H4 and placebo verdicts straight from the
+  constants), `tests/test_pipeline.py` (planted 4x jump recovered as E = 3.25, flat narratives 1.0, planted placebo
+  above band: passes), `code_items.py` (blind `claude -p` coder; 6/6 invented items right with Sonnet). `CODING.md`
+  = coding proposal (owner decision: model, plan usage, optional hand-check). Independent fresh-clone review of the
+  repo started (background agent; report to the session scratchpad, findings to be verified before any fix).
+  X search for the burner still returns nothing (checked once, ~12:15 PM).
+
 ## Open
+- Owner: CODING.md (coder model; plan usage; optional 50-item hand check).
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
 - X lookups N2-N6: retry after the burner ages (try one search first; if it returns posts, follow LOOKUPS.md's
