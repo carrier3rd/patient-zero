@@ -63,6 +63,8 @@ def problems(e, ids):
         p.append("ordinary account must not be named (account must be null)")
     if "blocked" in e and not isinstance(e["blocked"], bool): p.append("blocked must be true/false")
     if e.get("blocked") and e.get("found"): p.append("a blocked search cannot have found anything")
+    # C4 (2026-12-13): optional broad-reading stance, a sensitivity check; the primary result uses `stance` only
+    if "stance_broad" in e and e["stance_broad"] not in STANCES: p.append("stance_broad")
     if e.get("found"):
         for k in ("post_time_shown", "post_time_utc", "account_kind", "post_url", "stance", "screenshot"):
             if not e.get(k): p.append(f"found: missing {k}")
@@ -129,6 +131,9 @@ def origins():
         hits = sorted((r for r in mine if r.get("found") and r.get("stance") == "states"
                        and r.get("platform") in ("x", "bluesky", "reddit")), key=lambda r: r["post_time_utc"])
         o = hits[0] if hits else None
+        broad = sorted((r for r in mine if r.get("found") and "states" in (r.get("stance"), r.get("stance_broad"))
+                        and r.get("platform") in ("x", "bluesky", "reddit")), key=lambda r: r["post_time_utc"])
+        b = broad[0] if broad else None
         rec = {"target": n, "origin_lookup": o and o["id"], "origin_time_utc": o and o["post_time_utc"],
                "origin_time_et": o and o["post_time_et"], "platform": o and o["platform"],
                "account_kind": o and o["account_kind"],
@@ -147,10 +152,16 @@ def origins():
             rec["verdict"] = "undetermined"
         else:
             rec["verdict"] = "leads_or_ties"
+        # C4 sensitivity: same rule with the broad reading; reported beside the primary, never instead of it
+        bgap = (utc(t0[n]) - utc(b["post_time_utc"])).total_seconds() / 3600 if b else None
+        rec["broad"] = {"origin_lookup": b and b["id"], "origin_time_utc": b and b["post_time_utc"],
+                        "gap_hours": None if bgap is None else round(bgap, 1),
+                        "verdict": "follows" if b and bgap >= C.H1_MIN_GAP_HOURS else rec["verdict"]}  # broad set includes strict
         out[n] = rec
     json.dump(out, open(os.path.join(LDIR, "origins.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for n, r in out.items():
-        print(n, r["origin_time_et"], r["platform"], r["account_kind"], r["gap_hours"], r["verdict"], f"({r['lookups']} lookups)")
+        print(n, r["origin_time_et"], r["platform"], r["account_kind"], r["gap_hours"], r["verdict"],
+              "| broad:", r["broad"]["gap_hours"], r["broad"]["verdict"], f"({r['lookups']} lookups)")
 
 
 if __name__ == "__main__":

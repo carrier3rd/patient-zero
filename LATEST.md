@@ -255,11 +255,21 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   search is probably blocked because the account is new. Once it's in, run one test search, then the N2-N6 lookups
   per LOOKUPS.md (record which account was used).
 
+- 2026-12-13 ~4:40-5:30 PM EST: **X lookups resumed on the owner's main account** (burner search still blocked:
+  "weather" on Latest returned nothing). Browser link: the extension now lives in the owner's main Firefox profile
+  (installed from the signed xpi at `~\.claudecodebrowser\claudecodebrowser.xpi`); the separate claude-automation
+  profile is closed (only one profile with the extension may run at a time). **Coding rule C4** (owner: "record
+  both"): a post denying the event via a different story (false flag/staged/psyop) is `mentions_only` in `stance`
+  and `states` in the new optional `stance_broad`; `lookup_log.py origins` reports a `broad` verdict beside the
+  primary one. Tests 286/286 (3 new). **N2 done** (L0023-L0030): strict origin Sep 28 14:44 UTC, ordinary account
+  (10k-100k), right after the bail news, 3.6 h before t0 -> `leads_or_ties` (a miss for "follows"); hedged
+  fuel-theft theories from 07:41 UTC. Broad: false-flag claims from Sep 27 11:59 UTC (30.4 h) -> `follows`.
+  Next: N3-N6 per the query plan.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
-- X lookups N2-N6: retry after the burner ages (try one search first; if it returns posts, follow LOOKUPS.md's
-  query plan). Or the owner runs them by hand and Claude logs them.
+- X lookups N3-N6 (N2 done 2026-12-13): owner's main account in main Firefox, LOOKUPS.md query plan, C4 applies.
 - Next (PREDICTIONS.md 4): origin lookups (X manual in Firefox, logged per LOOKUPS.md), Bluesky check,
   then samples and Reddit pulls. Freeze review (fresh clone) whenever the owner wants it.
 - DESIGN-DRAFT.md section 9 leftovers.
