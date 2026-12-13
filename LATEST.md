@@ -195,7 +195,29 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   `coder_validation/REPORT.md` (rule ambiguities, kappa threshold proposal for constants v7). Scratchpad files are
   temporary: copy what is kept into the repos.
 
+- 2026-12-13 ~1:45-2:00 PM EST: three of the six agents back; each finding checked before acting.
+  **Review 2** (`docs/reviews/2026-12-13-code-review-2.md`): the coder ran as a full Claude Code agent (tools, owner's
+  CLAUDE.md, ~46k tokens per call) on untrusted text. **Fixed:** `code_items.py` rewritten: empty cwd, `--tools ""`,
+  `--strict-mcp-config`, own system prompt, `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` (probe: no tools, no owner
+  instructions, ~800 tokens overhead); seeded shuffle before batching; indexed codes; 6,000-char items; batch split
+  on failure, "uncoded" as a last resort; constants pin check; `--check` mode; resolved model id recorded. 6/6 on the
+  invented items. Still to do from review 2: chain DONE tests tied to input, prefilter atomic outputs / missing zip,
+  score.py rule fixes (H3 ranking, H4 overall, H1 undetermined precedence) -> constants v7 + addendum A4.
+  **Citations** (`docs/LITERATURE.md` replaced by the verified version: 7 full text, 9 abstract, 3 partly; one wrong
+  first author, one missing year, two misattributed numbers corrected).
+  **Transcript read** (private `data/path_to_stream.md`, public `docs/path-to-stream-summary.md`), verified by Claude
+  in the transcripts: **first exposure is earlier than the constants for N2 (0:21:41 = 1301 s, title rundown "UK terror
+  plot foiled", not 8093), N5 (1770 s, not 2696) and N6 (4438 s, not 24380: 5.5 h earlier)**; N5's voice-actress
+  dispute is on stream Nov 23-24, before the Nov 25 "creator event"; **H4 phrase "French tradition" is never said by
+  him** (0 uses Sep 1-Dec 10; "have you seen France" once; "most French thing" 9 times but it echoes a post he read);
+  N2's phrases hold (diesel thieves x6, Four Lions x2). The Dec 11 pilot check missed these (keyword search needed
+  the story's proper names). All to be corrected in constants v7 + addendum A4 (transcript facts; no outcome data
+  read) and `lookups/t0.json`; N1's H1 gap is unaffected (N1's t0 holds).
+  Still running: news onset, unit tests (worktree), coder validation (told to rerun on the new coder).
+
 ## Open
+- **Constants v7 + addendum A4 (before sampling results or any outcome data are read):** t0 fixes N2/N5/N6, N5 creator
+  event, N3 H4 phrases, review-2 rule fixes, agreement threshold.
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
 - X lookups N2-N6: retry after the burner ages (try one search first; if it returns posts, follow LOOKUPS.md's
