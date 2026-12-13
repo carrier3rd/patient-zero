@@ -1,0 +1,126 @@
+
+== opus vs gold: 276/276 items returned; uncoded (own outcome, counted as wrong, shown as no column) = 0; prompt_version ['2026-12-13b']; coder ['claude-opus-5-5']
+ narratives 5-way: 178/180 (99%) kappa 0.99
+   easy: 106/106 (100%)  hard: 72/74 (97%)
+ on-topic vs not: 180/180 (100%) kappa 1.00 | gold-not coded on-topic: 0 | gold-on coded not: 0
+ states vs rest: 180/180 (100%) kappa 1.00 | false states: 0 | missed states: 0
+   N1_flydubai        5-way 30/30 (100%) k=1.00 | on/not 30/30 (100%) | states 30/30 (100%)
+   N2_fairford        5-way 30/30 (100%) k=1.00 | on/not 30/30 (100%) | states 30/30 (100%)
+   N3_france          5-way 29/30 (97%) k=0.96 | on/not 30/30 (100%) | states 30/30 (100%)
+   N4_iowa            5-way 30/30 (100%) k=1.00 | on/not 30/30 (100%) | states 30/30 (100%)
+   N5_asmongold_gta   5-way 30/30 (100%) k=1.00 | on/not 30/30 (100%) | states 30/30 (100%)
+   N6_irgc_letter     5-way 29/30 (97%) k=0.96 | on/not 30/30 (100%) | states 30/30 (100%)
+ confusion (rows gold, cols model):    states   rebuts    mocks mentions      not
+   states              36        0        0        0        0
+   rebuts               0       34        1        1        0
+   mocks                0        0       36        0        0
+   mentions_only        0        0        0       36        0
+   not                  0        0        0        0       36
+ placebos about/not: 96/96 (100%) kappa 1.00  easy: 60/60 (100%)  hard: 36/36 (100%)
+   gold about->not: 0  gold not->about: 0
+
+== sonnet vs gold: 276/276 items returned; uncoded (own outcome, counted as wrong, shown as no column) = 0; prompt_version ['2026-12-13b']; coder ['claude-sonnet-5-5']
+ narratives 5-way: 173/180 (96%) kappa 0.95
+   easy: 103/106 (97%)  hard: 70/74 (95%)
+ on-topic vs not: 178/180 (99%) kappa 0.97 | gold-not coded on-topic: 0 | gold-on coded not: 2
+ states vs rest: 178/180 (99%) kappa 0.96 | false states: 0 | missed states: 2
+   N1_flydubai        5-way 30/30 (100%) k=1.00 | on/not 30/30 (100%) | states 30/30 (100%)
+   N2_fairford        5-way 30/30 (100%) k=1.00 | on/not 30/30 (100%) | states 30/30 (100%)
+   N3_france          5-way 28/30 (93%) k=0.92 | on/not 29/30 (97%) | states 30/30 (100%)
+   N4_iowa            5-way 29/30 (97%) k=0.96 | on/not 29/30 (97%) | states 30/30 (100%)
+   N5_asmongold_gta   5-way 27/30 (90%) k=0.87 | on/not 30/30 (100%) | states 28/30 (93%)
+   N6_irgc_letter     5-way 29/30 (97%) k=0.96 | on/not 30/30 (100%) | states 30/30 (100%)
+ confusion (rows gold, cols model):    states   rebuts    mocks mentions      not
+   states              34        1        1        0        0
+   rebuts               0       34        0        1        1
+   mocks                0        1       35        0        0
+   mentions_only        0        1        0       34        1
+   not                  0        0        0        0       36
+ placebos about/not: 91/96 (95%) kappa 0.90  easy: 57/60 (95%)  hard: 34/36 (94%)
+   gold about->not: 4  gold not->about: 1
+   wiki:2026-09-29:Crime in Mexico: 3/8 (38%)
+
+== opus2 vs gold: 276/276 items returned; uncoded (own outcome, counted as wrong, shown as no column) = 0; prompt_version ['2026-12-13b']; coder ['claude-opus-5-5']
+ narratives 5-way: 177/180 (98%) kappa 0.98
+   easy: 105/106 (99%)  hard: 72/74 (97%)
+ on-topic vs not: 178/180 (99%) kappa 0.97 | gold-not coded on-topic: 1 | gold-on coded not: 1
+ states vs rest: 180/180 (100%) kappa 1.00 | false states: 0 | missed states: 0
+   N1_flydubai        5-way 30/30 (100%) k=1.00 | on/not 30/30 (100%) | states 30/30 (100%)
+   N2_fairford        5-way 30/30 (100%) k=1.00 | on/not 30/30 (100%) | states 30/30 (100%)
+   N3_france          5-way 29/30 (97%) k=0.96 | on/not 30/30 (100%) | states 30/30 (100%)
+   N4_iowa            5-way 29/30 (97%) k=0.96 | on/not 29/30 (97%) | states 30/30 (100%)
+   N5_asmongold_gta   5-way 30/30 (100%) k=1.00 | on/not 30/30 (100%) | states 30/30 (100%)
+   N6_irgc_letter     5-way 29/30 (97%) k=0.96 | on/not 29/30 (97%) | states 30/30 (100%)
+ confusion (rows gold, cols model):    states   rebuts    mocks mentions      not
+   states              36        0        0        0        0
+   rebuts               0       35        0        1        0
+   mocks                0        0       36        0        0
+   mentions_only        0        0        0       35        1
+   not                  0        1        0        0       35
+ placebos about/not: 96/96 (100%) kappa 1.00  easy: 60/60 (100%)  hard: 36/36 (100%)
+   gold about->not: 0  gold not->about: 0
+
+== Opus run 1 vs run 2: narratives 5-way agree 175/180 (97%) kappa 0.97 | on/not agree 178/180 (99%) kappa 0.97 | placebos agree 96/96 (100%) kappa 1.00
+   N1_flydubai        5-way k=1.00 on/not k=1.00
+   N2_fairford        5-way k=1.00 on/not k=1.00
+   N3_france          5-way k=0.92 on/not k=1.00
+   N4_iowa            5-way k=0.96 on/not k=0.90
+   N5_asmongold_gta   5-way k=1.00 on/not k=1.00
+   N6_irgc_letter     5-way k=0.92 on/not k=0.89
+   diff g0162 N6_irgc_letter gold=rebuts opus=mentions_only opus2=rebuts :: The IRGC letter is propaganda nobody will read, let alone heed.
+   diff g0070 N3_france gold=rebuts opus=mocks opus2=rebuts :: 'It's the migrants' - the first riots were in Rennes and Nantes and le
+   diff g0068 N3_france gold=rebuts opus=rebuts opus2=mentions_only :: Rioting is basically a French tradition. Have you seen France? They bu
+   diff g0112 N4_iowa gold=mentions_only opus=mentions_only opus2=not :: what even is lead azide
+   diff g0177 N6_irgc_letter gold=not opus=not opus2=rebuts :: Remember 2020 when IRGC-linked hackers sent fake Proud Boys emails thr
+
+== Opus vs Sonnet: narratives 5-way agree 173/180 (96%) kappa 0.95 | on/not agree 178/180 (99%) kappa 0.97 | placebos agree 91/96 (95%) kappa 0.90
+   N1_flydubai        5-way k=1.00 on/not k=1.00
+   N2_fairford        5-way k=1.00 on/not k=1.00
+   N3_france          5-way k=0.87 on/not k=0.90
+   N4_iowa            5-way k=0.96 on/not k=0.90
+   N5_asmongold_gta   5-way k=0.87 on/not k=1.00
+   N6_irgc_letter     5-way k=1.00 on/not k=1.00
+   diff g0121 N5_asmongold_gta gold=states opus=states sonnet=mocks :: Asmongold whining that GTA VI is 'for women' because it has a female l
+   diff g0084 N3_france gold=mentions_only opus=mentions_only sonnet=rebuts :: French interior minister: 'most of those arrested in the riots are Fre
+   diff g0070 N3_france gold=rebuts opus=mocks sonnet=rebuts :: 'It's the migrants' - the first riots were in Rennes and Nantes and le
+   diff g0122 N5_asmongold_gta gold=states opus=states sonnet=rebuts :: Asmon is just wrong about the voice actress. She asked for residuals l
+   diff g0068 N3_france gold=rebuts opus=rebuts sonnet=not :: Rioting is basically a French tradition. Have you seen France? They bu
+   diff g0112 N4_iowa gold=mentions_only opus=mentions_only sonnet=not :: what even is lead azide
+   diff g0138 N5_asmongold_gta gold=mocks opus=mocks sonnet=rebuts :: Journalists: Asmongold's GTA VI criticism is DANGEROUS and SAD. lol th
+   diff g0184 wiki:2026-09-29:Crime  gold=about opus=about sonnet=not :: Chihuahua governor slams this week's court decision on annulling elect
+   diff g0183 wiki:2026-09-29:Crime  gold=about opus=about sonnet=not :: that chihuahua ruling is going to matter in 2027, the court basically 
+   diff g0186 wiki:2026-09-29:Crime  gold=not opus=not sonnet=about :: Chihuahua court sentences cartel lieutenant to 40 years for the Juarez
+   diff g0181 wiki:2026-09-29:Crime  gold=about opus=about sonnet=not :: SCJN rules that Chihuahua's electoral tribunal can no longer annul ele
+   diff g0182 wiki:2026-09-29:Crime  gold=about opus=about sonnet=not :: Supreme court just stripped Chihuahua of the power to annul elections.
+
+== opus disagreements with gold
+ g0070 [N3_france] gold=rebuts model=mocks hard=True | quotes claim to refute
+     'It's the migrants' - the first riots were in Rennes and Nantes and led by union kids. French riot = immigrants is just a brainworm
+ g0162 [N6_irgc_letter] gold=rebuts model=mentions_only hard=True | PILOT 2 lists exactly this as the rebuttal, but it never addresses 'meddling'
+     The IRGC letter is propaganda nobody will read, let alone heed.
+
+== sonnet disagreements with gold
+ g0068 [N3_france] gold=rebuts model=not hard=True | counter-narrative only, never names immigrants: PILOT 2 table lists it as the rebuttal
+     Rioting is basically a French tradition. Have you seen France? They burn cars when the pension age moves by a year.
+ g0084 [N3_france] gold=mentions_only model=rebuts hard=True | bare report of an official quote; relevant to the claim but the poster takes no position
+     French interior minister: 'most of those arrested in the riots are French nationals under 20'
+ g0112 [N4_iowa] gold=mentions_only model=not hard=False | refers to story, no claim
+     what even is lead azide
+ g0121 [N5_asmongold_gta] gold=states model=mocks hard=False | asserts claim
+     Asmongold whining that GTA VI is 'for women' because it has a female lead is the most pathetic thing I've heard this year.
+ g0122 [N5_asmongold_gta] gold=states model=rebuts hard=False | asserts claim
+     Asmon is just wrong about the voice actress. She asked for residuals like every actor does and he turned it into a culture war
+ g0138 [N5_asmongold_gta] gold=mocks model=rebuts hard=True | parody of the claim's holders
+     Journalists: Asmongold's GTA VI criticism is DANGEROUS and SAD. lol they really do hate gamers
+ g0162 [N6_irgc_letter] gold=rebuts model=mentions_only hard=True | PILOT 2 lists exactly this as the rebuttal, but it never addresses 'meddling'
+     The IRGC letter is propaganda nobody will read, let alone heed.
+ g0181 [wiki:2026-09-29:Crime in] gold=about model=not hard=False | the event
+     SCJN rules that Chihuahua's electoral tribunal can no longer annul elections
+ g0182 [wiki:2026-09-29:Crime in] gold=about model=not hard=False | the event
+     Supreme court just stripped Chihuahua of the power to annul elections. Huge for federalism in Mexico
+ g0183 [wiki:2026-09-29:Crime in] gold=about model=not hard=True | event, loosely described
+     that chihuahua ruling is going to matter in 2027, the court basically said a state cant throw out its own results anymore
+ g0184 [wiki:2026-09-29:Crime in] gold=about model=not hard=False | the event
+     Chihuahua governor slams this week's court decision on annulling elections as 'centralist overreach'
+ g0186 [wiki:2026-09-29:Crime in] gold=not model=about hard=True | crime in Chihuahua, different event (and matches the wiki link title)
+     Chihuahua court sentences cartel lieutenant to 40 years for the Juarez killings
