@@ -59,6 +59,8 @@ def problems(e, ids):
     if not isinstance(e.get("found"), bool): p.append("found must be true/false")
     if len(str(e.get("summary", "")).split()) > 25: p.append("summary over 25 words")
     if e.get("corrects") and e["corrects"] not in ids: p.append("corrects an unknown id")
+    if e.get("account_kind") == "ordinary" and e.get("account"):          # B7: on any entry, found or not
+        p.append("ordinary account must not be named (account must be null)")
     if "blocked" in e and not isinstance(e["blocked"], bool): p.append("blocked must be true/false")
     if e.get("blocked") and e.get("found"): p.append("a blocked search cannot have found anything")
     if e.get("found"):
@@ -66,12 +68,11 @@ def problems(e, ids):
             if not e.get(k): p.append(f"found: missing {k}")
         try:
             utc(e.get("post_time_utc", ""))
-        except ValueError:
+        except (ValueError, TypeError):
             p.append("post_time_utc not YYYY-MM-DDTHH:MM")
         if e.get("account_kind") not in KINDS: p.append("account_kind")
         if e.get("stance") not in STANCES: p.append("stance")
         if e.get("account_kind") == "ordinary":
-            if e.get("account"): p.append("ordinary account must not be named (account must be null)")
             if e.get("followers_bucket") not in BUCKETS: p.append("ordinary: followers_bucket")
         elif e.get("found") and not e.get("account"):
             p.append("public figure: account handle missing")
@@ -137,9 +138,10 @@ def origins():
         # v7 3: a qualifying origin >= 12 h early is "follows" whatever else was searched; "undetermined" only when
         # no such origin exists AND X was not searched (a logged X search with "blocked": true does not count)
         x_ran = any(r["platform"] == "x" and not r.get("blocked") for r in mine)
+        gap = (utc(t0[n]) - utc(o["post_time_utc"])).total_seconds() / 3600 if o else None
         if o:
-            rec["gap_hours"] = round((utc(t0[n]) - utc(o["post_time_utc"])).total_seconds() / 3600, 1)
-        if o and rec["gap_hours"] >= C.H1_MIN_GAP_HOURS:
+            rec["gap_hours"] = round(gap, 1)                       # display only
+        if o and gap >= C.H1_MIN_GAP_HOURS:                        # B6: compare the unrounded gap
             rec["verdict"] = "follows"
         elif not x_ran:
             rec["verdict"] = "undetermined"

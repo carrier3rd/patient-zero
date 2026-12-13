@@ -59,6 +59,8 @@ def per_account(items, users, t0):
 def boot(aud, cmp_, seed):
     """Account-level bootstrap of E (resample accounts in both groups) via multinomial weights."""
     import numpy as np
+    if not aud[0] or not cmp_[0]:
+        return None, None
     rng = np.random.default_rng(seed)
 
     def sums(pre, post):
@@ -125,8 +127,18 @@ def main(a):
     users = {g: [u.strip() for u in open(os.path.join(a.samples, f"{g}.txt"), encoding="utf-8") if u.strip()]
              for g in ("audience", "comparison")}
     by = defaultdict(list)
+    members = {g: set(u) for g, u in users.items()}
+    seen = set()
     for line in open(a.coded, encoding="utf-8"):
+        if not line.strip():
+            continue
         it = json.loads(line)
+        key = (it.get("id"), it.get("target"))
+        if key in seen:                       # S3: a repeated (id, target) line counts once
+            continue
+        seen.add(key)
+        if it.get("author") not in members.get(it.get("group"), ()):   # B2/B3: sampled accounts only, every measure
+            continue
         on = ON_P if it["target"].startswith("wiki:") else ON_N
         if it.get("code") in on:
             by[(it["target"], it["group"], it["kind"])].append(it)
@@ -137,7 +149,8 @@ def main(a):
         r = {}
         for kind in ("comments", "posts"):
             r[kind] = measure(by[(tg, "audience", kind)], by[(tg, "comparison", kind)], users, t0, kind == "comments")
-        nohp = lambda L_: [i for i in L_ if i.get("subreddit") not in C.EXCLUDE_FOR_SPREAD]
+        excl = {x.lower() for x in C.EXCLUDE_FOR_SPREAD}
+        nohp = lambda L_: [i for i in L_ if (i.get("subreddit") or "").lower() not in excl]
         r["comments_spread"] = measure(nohp(by[(tg, "audience", "comments")]), nohp(by[(tg, "comparison", "comments")]),
                                        users, t0, True)
         c = r["comments"]

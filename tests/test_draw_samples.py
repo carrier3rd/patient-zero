@@ -445,7 +445,7 @@ class AudienceAndPool(MainCase):
         comp = self.names("comparison")
         self.assertEqual(len(comp), 3)
         self.assertLessEqual(set(comp), {"pool_politics", "pool_two_subs", "pool_sep_1", "too_late", "too_early"})
-        self.assertEqual(s["constants_version"], 6)
+        self.assertEqual(s["constants_version"], C.VERSION)
         self.assertEqual(self.calls, [("salt",), ("activity", b"fake-salt")])
 
     def test_summary_holds_counts_not_usernames(self):

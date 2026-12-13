@@ -82,9 +82,9 @@ MUST_NOT = {
     "N4_iowa": ["Iowa is cold", "leading in Iowa", "the army is detonating explosives near Middletown",
                 "polyazides", "lead poisoning in Flint"],
     "N5_asmongold_gta": ["GTA is fun", "zack hoyt on gta 6", "the actress from the new Rockstar game",
-                         "gta6 actress", "Lucia is a great name"],
-    "N6_irgc_letter": ["Iran sent a letter", "a letter about voting", "the pirgc", "Tehran's letter to Americans about"
-                       " the midterms", "midterm voting starts"],
+                         "Lucia is a great name", "gta 6 trailer"],
+    "N6_irgc_letter": ["Iran sent a letter", "a letter about voting", "the pirgc", "Tehran's ambassador on the midterms",
+                       "midterm voting starts"],
     MEXICO_COURT: ["chihuahua puppy", "Mexico's supreme court on annulling elections", "Sonora court ruling"],
     TORREON: ["Coahuila is in Mexico", "school knife attack in Mexico", "the torre on the hill"],
     SENTENCING: ["prisoners released", "inmates let out early in England", "an early start", "the new sentencing rules"],
@@ -98,7 +98,28 @@ MUST_NOT = {
     NICARAGUA: ["Nicaragua", "Central American Parliament", "Ortega pulls out of regional parliament"],
     SIERRA_LEONE: ["Sierra Leone is in Africa", "EU halts payments", "extradition from Dubai"],
 }
-# Unrelated text that passes today. (target, text, why)
+# v8: which SURPRISING_PASS texts still pass (pinned; the others are blocked by word boundaries)
+STILL_PASS_V8 = {
+    ('N1_flydubai', 'the pilot episode was set in Dubai'),
+    ('N1_flydubai', 'call Israel 911'),
+    ('N2_fairford', 'Raf Simons plot twist'),
+    ('N2_fairford', 'Red Army Faction (RAF) members were arrested'),
+    ('N2_fairford', 'he went into cardiac arrest during the RAF flypast'),
+    ('N3_france', 'Riot Games shut the French server'),
+    ('N3_france', 'what a riot, pass the french fries'),
+    ('N4_iowa', 'sodium azide in airbags'),
+    ('N4_iowa', 'the Salvation Army in Iowa City'),
+    ('N5_asmongold_gta', 'Asmongold reacts to a cooking video'),
+    ('wiki:2026-10-01:Sentencing Act 2026', 'Hamas prisoners were released early this morning'),
+    ('wiki:2026-09-30:2026 Romanian political crisis', 'Gheorghe Muresan was 7 ft 7'),
+    ('wiki:2026-09-30:2026 Romanian political crisis', 'the Romanian government site is down'),
+    ('wiki:2026-11-16:Piper PA-24 Comanche', 'my crash course in geology at the Grand Canyon'),
+    ('wiki:2026-11-18:NASA', 'a light day at work'),
+    ('wiki:2026-11-18:NASA', 'Bud Light day drinking'),
+    ('wiki:2026-10-01:European Commission', "Sierra Leone's payment system"),
+    ('wiki:2026-10-01:European Commission', 'Sierra Leone beat a European side'),
+}
+# Unrelated text that passed under v4-v7. (target, text, why)
 SURPRISING_PASS = [
     ("N1_flydubai", "Dubai is the richest city on the planet", "`plane` matches inside 'planet'"),
     ("N1_flydubai", "the pilot episode was set in Dubai", "`pilot` any sense"),
@@ -186,10 +207,12 @@ class RegexTables(unittest.TestCase):
         self.assertFalse(prefilter.passes("anything", []))
 
     def test_surprisingly_broad_matches_today(self):
-        """SURPRISING (FINDINGS R1): each of these unrelated texts passes its target's prefilter as written."""
+        """FINDINGS R1, after constants v8 (2026-12-13): the substring leaks are blocked; the rest still pass on
+        purpose (broad-but-on-topic terms are left to the coder) and are pinned here."""
+        still = STILL_PASS_V8
         for k, t, why in SURPRISING_PASS:
             with self.subTest(target=k, text=t, why=why):
-                self.assertTrue(ok(k, t))
+                self.assertEqual(ok(k, t), (k, t) in still)
 
     # ---- too narrow: on-topic wording that is missed (recall) ----
     def test_n1_israels_9_11_with_a_hyphen(self):
@@ -399,7 +422,7 @@ class Items(MainCase):
         self.run_main()
         c = self.counts()
         self.assertEqual(c["items_read"], 3)
-        self.assertEqual(c["constants_version"], 6)
+        self.assertEqual(c["constants_version"], C.VERSION)
         self.assertEqual((c["recall_pool"], c["recall_sample"]), (2, 2))
 
 

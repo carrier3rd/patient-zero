@@ -173,3 +173,15 @@ post items and comparison items to be testable; H1: an origin >= 12 h early is "
 **4. Coding agreement:** stratified second pass (40 items per narrative, 10 per placebo); gate per narrative:
 on-topic vs not kappa >= 0.80 and raw agreement >= 95%; five-code kappa >= 0.70 reported. Coder: Opus, prompt
 2026-12-13c (rule clarifications and placebo descriptions from the invented-item validation, CODING.md).
+
+## Addendum A5 (2026-12-13 ~3:30 PM EST, constants v8 sha256 `cfe04d42cca9...`): prefilters
+Before anything was prefiltered or coded. A unit-test suite (tests/, 265 tests, synthetic text only) showed the keyword
+prefilters both missed on-topic wording (e.g. "Israel's 9-11", "early-release", "baby-shower", the placebo's own
+name "Piper PA-24 Comanche", "Iran wrote letters to voters") and leaked on substrings ("paris" in "comparison",
+"raid" in "afraid", "army" in "smarmy", "asmon" in "plasmon", "vote" in "devoted"). v8 rewrites both prefilter tables:
+hyphen/space variants, word boundaries, and a few added on-topic terms (FZ1073, Mandy, Tehran, voters, "showering
+lead"). Broad-but-on-topic terms (any Asmongold mention, any azide, "Voyager") stay broad on purpose: the coder sorts
+them, and recall matters more than coding volume. Exact before/after lists: tests/test_prefilter.py (MUST, MUST_NOT,
+SURPRISING_PASS, STILL_PASS_V8) and tests/FINDINGS.md. Predictions unchanged. Also fixed in code (no rule change):
+sampled accounts only in every measure, duplicate coded lines count once, case-insensitive spread exclusion, H1 gap
+compared unrounded, ordinary accounts can't be named on any log entry.

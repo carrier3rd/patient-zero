@@ -26,8 +26,7 @@ finally:
         os.environ["PZ_PRIVATE"] = _old
 
 N1 = "N1_flydubai"
-T0 = {"N1_flydubai": "2026-09-30T19:17", "N2_fairford": "2026-09-28T20:16", "N3_france": "2026-10-04T18:11",
-      "N4_iowa": "2026-11-17T23:38", "N5_asmongold_gta": "2026-11-19T19:53", "N6_irgc_letter": "2026-09-30T01:13"}
+T0 = dict(C.T0_UTC)        # constants v7: lookup_log reads t0 from the pinned constants
 
 
 def setUpModule():
@@ -460,21 +459,25 @@ class Origins(LogCase):
         self.assertEqual(self.origins()[N1]["verdict"], "undetermined")
         self.assertEqual(self.origins()["N2_fairford"]["verdict"], "leads_or_ties")
 
-    def test_reddit_origin_two_days_early_without_x_is_still_undetermined(self):
-        # SURPRISING (FINDINGS S11): a Reddit or Bluesky `states` post 48 h before t0 already settles "follows" (an X
-        # search could only find something earlier), but without an X lookup the verdict is "undetermined" and
-        # gap_hours stays null. Literal reading of constants v6 E; it can only cost H1 "follows" results.
+    def test_reddit_origin_two_days_early_without_x_is_follows(self):
+        # FINDINGS S11, fixed in constants v7 3: an origin >= 12 h early settles "follows" whatever else was searched.
         self.write_t0()
         r = self.log(found(platform="reddit", post_time_utc=before(N1, 48), account="u/some_outlet"))
         o = self.origins()[N1]
         self.assertEqual(o["origin_lookup"], r)
-        self.assertEqual((o["gap_hours"], o["verdict"]), (None, "undetermined"))
+        self.assertEqual((o["gap_hours"], o["verdict"]), (48.0, "follows"))
 
-    def test_without_t0_file_there_is_no_gap_or_verdict(self):
+    def test_blocked_x_search_does_not_count_as_searched(self):
+        self.write_t0()
+        self.log(empty(blocked=True))
+        self.assertEqual(self.origins()[N1]["verdict"], "undetermined")
+
+    def test_t0_comes_from_constants_even_without_a_t0_file(self):
+        # constants v7: t0 lives in the pinned module, not in lookups/t0.json
         self.log(found(post_time_utc=before(N1, 40)))
         o = self.origins()[N1]
-        self.assertEqual(o["origin_time_utc"], before(N1, 40))
-        self.assertEqual((o["first_exposure_utc"], o["gap_hours"], o["verdict"]), (None, None, None))
+        self.assertEqual(o["first_exposure_utc"], C.T0_UTC[N1])
+        self.assertEqual((o["gap_hours"], o["verdict"]), (40.0, "follows"))
 
     # ---- privacy ----
     def test_ordinary_origin_is_never_named(self):
