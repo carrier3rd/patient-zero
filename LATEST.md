@@ -249,6 +249,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   restarted at 4:14 PM as pid 16592 (pull pid 15256), replacing 22616. Jobs 1-3 are done (r/Hasan_Piker x2,
   r/LivestreamFail zip 4:15 PM). **Job 4/6 r/news** has been running since 4:15 PM and its file is growing. Still to
   come: r/worldnews and r/politics (the big one), then sampling, histories and coding. No code or data changes.
+  Why it restarted: the PC was rebooted at 4:07 PM for socialscope's page-file change (planned in the socialscope
+  session; its step 5 was rerunning this chain by hand, done by the owner at 4:14). Checks after the reboot: page
+  file 32768 MB, watchdog 0 open half runs. Owner is logging into their older X account in Firefox, since the burner's
+  search is probably blocked because the account is new. Once it's in, run one test search, then the N2-N6 lookups
+  per LOOKUPS.md (record which account was used).
 
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
