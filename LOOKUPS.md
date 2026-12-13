@@ -75,6 +75,16 @@ earlier). If nothing earlier than his stream is found, origin = him and `verdict
   locally), not in the browser; `who` says `claude-firefox` only because the tool allows no other value for Claude.
   Read them as "Claude, public API". Also: `ordinary` is used whenever an account isn't plainly a known outlet,
   journalist, creator, official or politician (L0009: a self-described policy group).
+- **C4 (2026-12-13 ~4:55 PM EST, owner: "record both"):** a post that denies the event was what it was reported to be
+  by a *different* story from the narrative's (N2: "false flag", "staged", "psyop", "hoax" by the government or
+  CIA/Mossad, versus the narrative's "overblown, petty crime, men released") is coded `mentions_only` in `stance`
+  (primary, as C1) and `states` in the new optional field `stance_broad` (sensitivity). Such posts are logged with
+  `found: true` so their time is kept; `origins` gives the primary verdict from `stance` only and a `broad` verdict
+  from either field, reported side by side. Applies to every narrative. **Seen before deciding:** N2 lookups L0023-L0025
+  and one more search (`fairford (hoax OR "false flag" OR psyop ...) until_time:<t0-12h>`, first screen, logged next):
+  ordinary accounts calling it a false flag on Sep 28 before 06:23 UTC; no "overblown / diesel thieves" post yet.
+  Also from that search session: X now searched from the owner's main account (burner search still blocked);
+  the log's `limits` field says so on each entry from L0023.
 
 
 ## Query plan for the remaining narratives (written 2026-12-12 ~4:30 PM EST, before running them)

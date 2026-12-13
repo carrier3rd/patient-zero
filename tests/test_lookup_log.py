@@ -500,7 +500,30 @@ class Origins(LogCase):
         o = self.origins()[N1]
         self.assertEqual(set(o), {"target", "origin_lookup", "origin_time_utc", "origin_time_et", "platform",
                                   "account_kind", "account", "first_exposure_utc", "gap_hours", "verdict", "searched",
-                                  "lookups"})
+                                  "lookups", "broad"})
+
+
+class BroadStanceC4(LogCase):
+    """LOOKUPS.md C4 (2026-12-13): stance_broad is a sensitivity reading; the primary verdict ignores it."""
+
+    def test_broad_states_moves_only_the_broad_verdict(self):
+        self.log(ordinary(stance="mentions_only", stance_broad="states", post_time_utc=before(N1, hours=20)))
+        self.log(ordinary(post_time_utc=before(N1, hours=2)))
+        r = self.origins()[N1]
+        self.assertEqual(r["verdict"], "leads_or_ties")
+        self.assertEqual(r["origin_lookup"], "L0002")
+        self.assertEqual(r["broad"]["origin_lookup"], "L0001")
+        self.assertEqual(r["broad"]["verdict"], "follows")
+        self.assertEqual(r["broad"]["gap_hours"], 20.0)
+
+    def test_without_broad_entries_both_verdicts_agree(self):
+        self.log(ordinary(post_time_utc=before(N1, hours=30)))
+        r = self.origins()[N1]
+        self.assertEqual(r["verdict"], "follows")
+        self.assertEqual(r["broad"]["verdict"], "follows")
+
+    def test_bad_stance_broad_is_refused(self):
+        self.assertIn("stance_broad", ll.problems(found(stance_broad="maybe"), set()))
 
 
 if __name__ == "__main__":
