@@ -127,8 +127,25 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   further. N2 news side logged (L0016: arrests Sep 27, bail and no-explosives reports Sep 28, hour unknown). Query plan
   for N2-N6 committed in LOOKUPS.md before running.
 
+- 2026-12-13 ~12:10 PM-12:35 PM EST (owner: "option c", "agentically do whatever you have to do"): **Reddit option C
+  implemented and running unattended.** Found that C needed one fix: the sitewide index holds salted hashes only, so
+  comparison usernames must come from Arctic Shift pulls (Sep 1-13, authors only); the index gives activity deciles.
+  **Constants v5** (sha256 `34466565...`): samples 3,000 + 3,000, comparison lookback Sep 1-13, deciles from the
+  September index, seed 20261213 (v5 lines appended; v4 lines kept). **PREDICTIONS addendum A1** (who is sampled; no
+  prediction changed) and **A2** (a diagnostic printed whole-subreddit weekly r/Hasan_Piker comment totals for window
+  weeks: disclosed). New tools: `pull_reddit_c.py` (6 author-only comment pulls: r/Hasan_Piker Jul 29-Aug 17 and
+  Sep 1-13; r/LivestreamFail, news, worldnews, politics Sep 1-13), `draw_samples.py` (audience/pool/deciles/seeded 1:1
+  draw; salt from the server in memory only; dry run OK: 2,661 audience accounts from the weeks on hand before the
+  gap pulls), `pull_histories.py` (outcome: every post and comment of the 6,000 accounts in the window),
+  `chain_option_c.py` (runs pulls -> samples -> histories with retries and back-off; single instance).
+  **Running:** pull pid 22328, chain pid 25932 (started 12:14 / 12:17). Data outside the repos in
+  `C:\Users\carri\pz_data` (usernames). Status: `pz_data\CHAIN_STATUS.txt`, `pz_data\reddit\STATUS.txt`,
+  `pz_data\histories\STATUS.txt`; progress bars in each folder's stderr.log. If the PC restarts: rerun
+  `python -I tools\chain_option_c.py` from this folder (everything resumes). Expected: pulls a few hours (r/politics is
+  the big one), samples minutes, histories ~1-2 days at socialscope's past rate. Not yet built: coding of outcome
+  items (model/effort is an owner decision, DESIGN-DRAFT 9), the event-study scorer.
+
 ## Open
-- Owner: REDDIT-PLAN.md option (A/B/C) before any pull.
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
 - X lookups N2-N6: retry after the burner ages (try one search first; if it returns posts, follow LOOKUPS.md's

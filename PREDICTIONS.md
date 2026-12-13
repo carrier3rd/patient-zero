@@ -124,3 +124,9 @@ Seen before deciding: file listings only (which weeks and subs exist on the PC),
 one day's row count. No Reddit text, no author lists, no counts for any narrative or placebo.
 Consequence to report: the comparison pool is defined over 2 weeks and the audience over 8, so the comparison group
 leans toward accounts active in early September.
+
+## Addendum A2 (2026-12-13 ~12:30 PM EST): seen during setup
+While checking the existing pull files, a diagnostic printed **total weekly comment counts for all of r/Hasan_Piker**
+for weeks inside the window (Sep 22-28: 9,747; Oct 13-19: 8,853; Oct 20-26: 11,638; Oct 27-Nov 2: 11,831;
+Nov 3-9: 14,017; Nov 10-16: 10,329; Nov 17-23: 9,395; Nov 24-30: 8,392). Whole-subreddit volume only: nothing per
+narrative or placebo, nothing about the sampled accounts. Predictions unchanged; stated so the reader can judge.
