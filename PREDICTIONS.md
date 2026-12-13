@@ -110,3 +110,17 @@ thread-style discussion). Confidence low (50%). If it doesn't qualify, Q1d is an
 2. Bluesky check (does he post there in the window).
 3. Samples drawn (seeded), Reddit pulls, prefilter, blind coding, recall check → H2-H4, placebos.
 4. Results in a separate `RESULTS.md`, scored against this file line by line.
+
+## Addendum A1 (2026-12-13, constants v5 sha256 `344665652da0...`): Reddit option C
+Owner chose REDDIT-PLAN.md option C. Changes **who is sampled**, not any prediction, threshold or cutoff above:
+- Samples: **3,000 audience + 3,000 comparison** accounts (was 5,000 + 5,000).
+- Comparison pool: 3+ comments in r/politics, r/news, r/worldnews or r/LivestreamFail during **Sep 1-13** (was
+  Jul 20-Sep 13), none in r/Hasan_Piker Jul 20-Sep 13. Usernames from Arctic Shift author-only pulls.
+- Activity matching: deciles of total Reddit comments **Sep 1-13** for both groups, from socialscope's sitewide
+  September index (salted hashes, matched in memory). Accounts absent from the index form their own stratum.
+- Audience definition unchanged (3+ comments in r/Hasan_Piker, Jul 20-Sep 13).
+- Seed 20261213.
+Seen before deciding: file listings only (which weeks and subs exist on the PC), and the index's column layout and
+one day's row count. No Reddit text, no author lists, no counts for any narrative or placebo.
+Consequence to report: the comparison pool is defined over 2 weeks and the audience over 8, so the comparison group
+leans toward accounts active in early September.

@@ -1,13 +1,15 @@
-"""Patient Zero study constants, version 4 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
+"""Patient Zero study constants, version 5 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
 rule also matches country names and nationality words inside a link, e.g. "French police", "England and Wales";
 v3 2026-12-11 ~10:45 PM: PLACEBOS added, the result of the seeded draw and Hasan screen, PILOT.md 3;
 v4 2026-12-12: Oct 22 re-screen closed (no change); control roles (owner); prefilters as code; audience, comparison
-group and event-study constants; prediction thresholds for PREDICTIONS.md).
+group and event-study constants; prediction thresholds for PREDICTIONS.md;
+v5 2026-12-13: Reddit option C (REDDIT-PLAN.md, owner "option c"): comparison lookback Sep 1-13, deciles from the
+sitewide September index, samples 3,000 + 3,000; v5 values are appended below and override v4's).
 Design: DESIGN-DRAFT.md and PILOT.md. Hash pinned in constants_lock.py and checked at the start of every run
 (owner rule). Change only with a dated note in LATEST.md and a new VERSION; never edit a constant in place.
 FROZEN stays False until the owner freezes the pilot (after the predictions file and a fresh-clone review)."""
-VERSION = 4
-DECIDED_ON = "2026-12-12"
+VERSION = 5
+DECIDED_ON = "2026-12-13"
 FROZEN = False
 
 # ---- window (US Eastern calendar days, inclusive) ----
@@ -208,3 +210,19 @@ PLACEBO_ABOVE_FAIL = 3             # placebos above the band that withdraw credi
 PLACEBO_SALIENCE_MIN = 9           # of 12 placebos with fewer audience items than their narrative (expected)
 RECALL_MIN = 0.80                  # prefilter recall below this: rates are lower bounds, narrative not counted in H2
 COVERAGE_GAP_MAX_HOURS = 24        # Reddit (Arctic Shift) gap in a t0 week above this: narrative dropped
+
+# ======== v5 (2026-12-13): Reddit option C. These assignments override v4's; v4's lines stay above for the record. ====
+# Why: the v4 comparison pool needed 8 weeks of r/politics, r/news, r/worldnews and July-August sitewide totals,
+# which the PC doesn't have (REDDIT-PLAN.md). No outcome data had been read when this was decided.
+AUDIENCE_SAMPLE = 3000             # was 5000: brings the outcome history pull near one day
+COMPARISON_SAMPLE = 3000
+COMPARISON_LOOKBACK = ("2026-09-01", "2026-09-13")   # pool = >= AUDIENCE_MIN_COMMENTS comments in COMPARISON_POOL_SUBREDDITS here
+# Pool usernames come from Arctic Shift pulls of those subs for COMPARISON_LOOKBACK (authors only, tools/pull_reddit_c.py):
+# the sitewide index holds salted hashes only, and an outcome history pull needs usernames.
+COMPARISON_EXCLUDE = "any comment in AUDIENCE_SUBREDDITS during AUDIENCE_LOOKBACK"   # unchanged
+COMPARISON_MATCH = ("deciles of total Reddit comments in COMPARISON_LOOKBACK (Sep 1-13), for BOTH groups, from the "
+                    "sitewide September index; 1:1 within decile")
+DECILE_SOURCE = "socialscope_data/sitewide/acts_2026-09_full (author = blake2b-64 keyed with the study salt, held on the server; read into memory only)"
+DECILE_SOURCE_SHA256SUMS = "396ffa0395929f6a03f6d8d91cdcada0ac44ea6c5548515efbec199e5df93153"   # sha256 of its SHA256SUMS file
+AUDIENCE_NOT_IN_INDEX = "accounts with no Sep 1-13 activity in the index form their own bottom stratum (decile 0) in both groups"
+SAMPLE_SEED = 20261213
