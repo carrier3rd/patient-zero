@@ -41,14 +41,15 @@ def passes(text, groups):
 
 def read(path):
     if not os.path.exists(path):
-        return
+        sys.exit(f"missing history file {path} (review 2 finding 7): refusing to prefilter without it")
     z = zipfile.ZipFile(path)
-    with z.open(z.namelist()[0]) as fh:
-        for line in fh:
-            try:
-                yield json.loads(line)
-            except ValueError:
-                continue
+    for name in z.namelist():                     # every member, not only the first
+        with z.open(name) as fh:
+            for line in fh:
+                try:
+                    yield json.loads(line)
+                except ValueError:
+                    continue
 
 
 def text_of(d, kind):
@@ -137,6 +138,9 @@ def main(hist, out, allow_partial=False):
         for k in sorted(rsample):
             for m in rsample[k]:
                 fo.write(json.dumps(m, ensure_ascii=False) + "\n")
+    done_mark = os.path.join(out, "PREFILTER_DONE")
+    if os.path.exists(done_mark):
+        os.remove(done_mark)
     with open(os.path.join(out, "recall.jsonl"), "w", encoding="utf-8") as fo:
         for m in sample:
             fo.write(json.dumps(m, ensure_ascii=False) + "\n")
@@ -145,6 +149,7 @@ def main(hist, out, allow_partial=False):
                "recall_by_target": {k: [len(rsample[k]), rseen[k]] for k in sorted(rsample)},
                "constants_version": C.VERSION},
               open(os.path.join(out, "counts.json"), "w"), indent=1)
+    open(done_mark, "w").write(f"{datetime.now(timezone.utc).isoformat()} constants v{C.VERSION}\n")   # all outputs written
     print(f"read {n_items} items; {sum(sum(v.values()) for v in counts.values())} (item, target) passes; "
           f"recall sample {len(sample)} of {len(pool)}")
 

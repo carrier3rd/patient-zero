@@ -5,7 +5,7 @@
 
 coded.jsonl: one line per (item, target): id, group (audience|comparison), author, kind (posts|comments), created_utc,
   subreddit, target, code (states|rebuts|mocks|mentions_only|not; placebos about|not), text.
-t0.json: narrative -> first exposure UTC "YYYY-MM-DDTHH:MM". onset.json (optional): narrative -> news onset UTC (v6 C).
+t0.json (optional): narrative -> UTC "YYYY-MM-DDTHH:MM"; default constants.T0_UTC (v7). onset.json (optional): narrative -> news onset UTC (v6 C).
 excl.json (optional): list of narratives excluded by the early-stop rules (counted as not supported, v6 G3).
 samples DIR: audience.txt, comparison.txt. Accounts with no items count as zeros.
 Counted: Reddit comments primary; posts reported separately, never added in. Placebos use their narrative's t0.
@@ -77,11 +77,11 @@ def measure(items_aud, items_cmp, users, t0, with_ci):
     cmp_ = per_account(items_cmp, users["comparison"], t0)
     a0, a1, c0, c1 = sum(aud[0]), sum(aud[1]), sum(cmp_[0]), sum(cmp_[1])
     e = R(a1, a0) / R(c1, c0)
-    raw = (a1 / a0) / (c1 / c0) if a0 and c0 and c1 else None
+    raw = (a1 / a0) / (c1 / c0) if a0 and c0 and c1 else None   # None also when comparison post = 0
     lo, hi = boot(aud, cmp_, C.BOOTSTRAP_SEED) if with_ci else (None, None)
     aa, ab, ca, cb = sum(aud[2]), sum(aud[3]), sum(cmp_[2]), sum(cmp_[3])
     pt = ((ab + S) / (aa + S)) / ((cb + S) / (ca + S))
-    too_few = a1 < C.MIN_POST_ITEMS or (c0 + c1) < C.MIN_COMPARISON_ITEMS
+    too_few = a1 < C.MIN_POST_ITEMS or (c0 + c1) < C.MIN_COMPARISON_ITEMS or c1 == 0     # v7 3: c1 == 0
     return {"aud_pre": a0, "aud_post": a1, "cmp_pre": c0, "cmp_post": c1, "E": e, "E_unsmoothed": raw,
             "ci90": [lo, hi], "pretrend": pt, "pretrend_untestable": a0 < C.MIN_PRE_ITEMS_PRETREND,
             "pretrend_flag": (a0 >= C.MIN_PRE_ITEMS_PRETREND) and pt > C.PRETREND_MAX, "too_few_to_call": too_few}
@@ -117,9 +117,11 @@ def spearman(x, y):
 
 def main(a):
     check_constants()
-    t0s = {k: ts(v) for k, v in json.load(open(a.t0)).items()}
+    t0s = {k: ts(v) for k, v in (json.load(open(a.t0)) if a.t0 else C.T0_UTC).items()}   # v7: default from constants
     onset = {k: ts(v) for k, v in json.load(open(a.onset)).items()} if a.onset else {}
     excluded = set(json.load(open(a.exclude))) if a.exclude else set()
+    if excluded - set(C.NARRATIVES):
+        sys.exit(f"--exclude names unknown narratives: {sorted(excluded - set(C.NARRATIVES))}")
     users = {g: [u.strip() for u in open(os.path.join(a.samples, f"{g}.txt"), encoding="utf-8") if u.strip()]
              for g in ("audience", "comparison")}
     by = defaultdict(list)
@@ -164,12 +166,18 @@ def main(a):
         sup = sum(res["targets"][n][field] for n in five)
         res[key] = {"supported_n": sup, "verdict": "supported" if sup >= C.H2_SUPPORT_MIN else
                     "against" if sup <= C.H2_AGAINST_MAX else "mixed"}
-    es = {n: res["targets"][n]["comments"]["E"] for n in five}
-    order = sorted(five, key=lambda n: -es[n])
-    rho = spearman([res["targets"][n]["comments"]["aud_pre"] for n in five], [es[n] for n in five])
-    k4 = order.index("N4_iowa") + 1
-    res["H3"] = {"rank_of_N4": k4, "spearman_pre_vs_E": rho,
-                 "verdict": "against" if k4 >= 4 else ("supported" if k4 == 1 and rho is not None and rho < 0 else "mixed")}
+    # v7 3: H3 ranks only callable narratives; ties give N4 the worse rank
+    call = [n for n in five if not res["targets"][n]["excluded"] and not res["targets"][n]["comments"]["too_few_to_call"]]
+    es = {n: res["targets"][n]["comments"]["E"] for n in call}
+    rho = spearman([res["targets"][n]["comments"]["aud_pre"] for n in call], [es[n] for n in call]) if len(call) >= 2 else None
+    if "N4_iowa" not in call or len(call) < C.H3_MIN_CALLABLE:
+        res["H3"] = {"callable": call, "rank_of_N4": None, "spearman_pre_vs_E": rho, "verdict": "untestable"}
+    else:
+        k4 = 1 + sum(1 for n in call if n != "N4_iowa" and es[n] >= es["N4_iowa"])
+        bottom = 1 if len(call) == 3 else 2
+        res["H3"] = {"callable": call, "rank_of_N4": k4, "spearman_pre_vs_E": rho,
+                     "verdict": "against" if k4 > len(call) - bottom else
+                     ("supported" if k4 == 1 and rho is not None and rho < 0 else "mixed")}
     pls = list(pair)
     few = sum(res["targets"][p]["comments"]["too_few_to_call"] for p in pls)
     inside = sum(res["targets"][p]["inside_null_band"] for p in pls)
@@ -191,14 +199,16 @@ def main(a):
         ap = [i for i in by[(n, "audience", "comments")] if in_post(i)]
         ab = [i for i in by[(n, "audience", "comments")] if in_pre(i)]
         cp = [i for i in by[(n, "comparison", "comments")] if in_post(i)]
-        untest = len(ab) < C.MIN_PRE_ITEMS_PRETREND
+        untest = len(ab) < C.MIN_PRE_ITEMS_PRETREND or len(ap) < C.H4_MIN_POST_ITEMS or not cp    # v7 3
         sp, sb, sc = share(ap), share(ab), share(cp)
         h4[n] = {"post_items": len(ap), "post_share": sp, "pre_items": len(ab), "pre_share": sb,
                  "comparison_post_share": sc, "untestable": untest,
                  "supported": (not untest) and sp is not None and sp >= C.H4_PHRASE_SHARE_MIN
-                 and sb <= C.H4_PHRASE_BASE_MAX and (sc is None or sc <= C.H4_PHRASE_BASE_MAX)}
+                 and sb <= C.H4_PHRASE_BASE_MAX and sc <= C.H4_PHRASE_BASE_MAX}
     res["H4"] = h4
-    res["H4_overall_against"] = not any(v["supported"] for v in h4.values())
+    testable = [v for v in h4.values() if not v["untestable"]]
+    res["H4_overall"] = ("untestable" if not testable else
+                         "supported_somewhere" if any(v["supported"] for v in testable) else "against")   # v7 3
     tmp = a.out + ".tmp"
     json.dump(res, open(tmp, "w", encoding="utf-8"), indent=1)
     os.replace(tmp, a.out)
@@ -209,7 +219,7 @@ def main(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--coded", required=True)
-    ap.add_argument("--t0", required=True)
+    ap.add_argument("--t0", help="override t0 (tests / N3 sensitivity); default constants.T0_UTC")
     ap.add_argument("--samples", required=True)
     ap.add_argument("--onset")
     ap.add_argument("--exclude")

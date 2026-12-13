@@ -105,7 +105,7 @@ def main():
         return 1
     # coding (owner "yes" to CODING.md, 2026-12-13): prefilter -> code items -> code recall samples -> agreement pass
     cod = f"{DATA}/coding"
-    if not os.path.exists(f"{cod}/items.jsonl"):
+    if not os.path.exists(f"{cod}/PREFILTER_DONE"):
         say("prefilter: running")
         r = subprocess.run([PY, "-I", "tools/prefilter.py"], cwd=ROOT, capture_output=True, text=True)
         with open(f"{DATA}/chain.log", "a", encoding="utf-8") as f:
@@ -113,21 +113,41 @@ def main():
         if r.returncode:
             say(f"prefilter: FAILED (exit {r.returncode}); see chain.log")
             return 1
-    done_of = lambda st: "DONE" in status_of(st)
-    for name, src, dst in (("coding", "items.jsonl", "coded.jsonl"), ("recall coding", "recall_by_target.jsonl",
-                                                                       "recall_coded.jsonl")):
+    # done = every input line coded (code_items.py --check), not a STATUS file (review 2 finding 6)
+    def coded_all(src, dst):
+        r = subprocess.run([PY, "-I", "tools/code_items.py", "--items", f"{cod}/{src}", "--out", f"{cod}/{dst}", "--check"],
+                           cwd=ROOT, capture_output=True, text=True)
+        return r.returncode == 0
+    for name, src, dst in (("coding", "items.jsonl", "coded.jsonl"),
+                           ("recall coding", "recall_by_target.jsonl", "recall_coded.jsonl")):
+        if os.path.getsize(f"{cod}/{src}") == 0:
+            say(f"{name}: input empty, nothing to code")
+            continue
         ok = run_with_retries(name, [PY, "-I", "tools/code_items.py", "--items", f"{cod}/{src}", "--out", f"{cod}/{dst}",
-                                     "--model", "opus"], lambda d=dst: done_of(f"{cod}/{d}.STATUS.txt"))
+                                     "--model", "opus"], lambda s_=src, d_=dst: coded_all(s_, d_))
         if not ok:
             return 1
+    # agreement sample, stratified (constants v7): AGREE_PER_NARRATIVE per narrative, AGREE_PER_PLACEBO per placebo
     if not os.path.exists(f"{cod}/agree_items.jsonl"):
         import json as _j, random as _r
-        lines = open(f"{cod}/items.jsonl", encoding="utf-8").read().splitlines()
-        pick = _r.Random(20261213).sample(lines, min(200, len(lines)))
-        open(f"{cod}/agree_items.jsonl", "w", encoding="utf-8").write("\n".join(pick) + "\n")
-    ok = run_with_retries("agreement pass", [PY, "-I", "tools/code_items.py", "--items", f"{cod}/agree_items.jsonl",
-                                             "--out", f"{cod}/agree_coded.jsonl", "--model", "opus"],
-                          lambda: done_of(f"{cod}/agree_coded.jsonl.STATUS.txt"))
+        sys.path.insert(0, ROOT)
+        from patient_zero import constants as C
+        by = {}
+        for l in open(f"{cod}/items.jsonl", encoding="utf-8"):
+            if l.strip():
+                by.setdefault(_j.loads(l)["target"], []).append(l.rstrip("\n"))
+        rnd, pick = _r.Random(C.AGREE_SEED), []
+        for t in sorted(by):
+            k = C.AGREE_PER_PLACEBO if t.startswith("wiki:") else C.AGREE_PER_NARRATIVE
+            pick += rnd.sample(by[t], min(k, len(by[t])))
+        rnd.shuffle(pick)
+        tmp = f"{cod}/agree_items.jsonl.tmp"
+        open(tmp, "w", encoding="utf-8").write("".join(x + "\n" for x in pick))
+        os.replace(tmp, f"{cod}/agree_items.jsonl")
+    ok = (os.path.getsize(f"{cod}/agree_items.jsonl") == 0 or
+          run_with_retries("agreement pass", [PY, "-I", "tools/code_items.py", "--items", f"{cod}/agree_items.jsonl",
+                                              "--out", f"{cod}/agree_coded.jsonl", "--model", "opus", "--batch", "20"],
+                           lambda: coded_all("agree_items.jsonl", "agree_coded.jsonl")))
     say("chain finished: coded; scoring waits for a Claude session (verify, then tools/score.py)" if ok
         else "chain stopped at the agreement pass")
     return 0 if ok else 1

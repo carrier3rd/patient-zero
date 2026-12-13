@@ -151,3 +151,25 @@ are unchanged. What changed is how they are computed and what counts as scorable
   "untestable" with < 10 pre items, and needs the comparison group's phrase share <= 1%.
 Also decided (owner, same message): socialscope's locked windows may be read for this study's outcomes; recorded
 in socialscope-private LATEST.md.
+
+## Addendum A4 (2026-12-13 ~2:45 PM EST, constants v7 sha256 `60c7aeee277e...`): transcript corrections, rule fixes
+Decided before any outcome data was read (samples not drawn; histories not pulled; nothing coded or scored).
+Seen before deciding: Hasan's transcripts (a full read of each first-exposure window: docs/path-to-stream-summary.md),
+a news-timeline search of news sites only (docs/NEWS_ONSET.md), review 2, and the invented-item coder validation.
+**1. Corrected first exposures (t0)**, each checked by hand in the transcripts; the Dec 11 keyword check missed
+mentions without the story's proper names:
+- N2 Fairford: 18:23 UTC Sep 28 (title rundown, "UK terror plot foiled"), was 20:16.
+- N5 Asmongold/GTA VI: 19:38 UTC Nov 19, was 19:53. N5's voice-actress dispute first on stream Nov 23, not Nov 25.
+- N6 IRGC letter: 19:41 UTC Sep 29, was 01:13 Sep 30 (5.5 h earlier).
+- N1, N3, N4 unchanged. N1's H1 result (10.8 h, leads_or_ties) is unaffected.
+These move the H1 bar for N2 and N6 earlier by 1.9 h and 5.5 h. Predictions are unchanged.
+**2. H4:** "French tradition" is never said by him (0 uses Sep 1-Dec 10), so it was not a valid marker; N3's marker
+is "have you seen France" (his words, once). N2's markers hold (diesel thieves x6, Four Lions x2, his own words).
+The H4 prediction (N2 supported, N3 not) stands as written.
+**3. Rule fixes (review 2):** H3 ranks only callable narratives and is "untestable" if N4 is not callable or fewer
+than 3 are (against = N4 in the bottom two); H4 overall is "untestable" when no narrative is testable, and needs >= 10
+post items and comparison items to be testable; H1: an origin >= 12 h early is "follows" whatever else was searched,
+"undetermined" only without one and without an unblocked X search; H2: comparison post count 0 = too few to call.
+**4. Coding agreement:** stratified second pass (40 items per narrative, 10 per placebo); gate per narrative:
+on-topic vs not kappa >= 0.80 and raw agreement >= 95%; five-code kappa >= 0.70 reported. Coder: Opus, prompt
+2026-12-13c (rule clarifications and placebo descriptions from the invented-item validation, CODING.md).
