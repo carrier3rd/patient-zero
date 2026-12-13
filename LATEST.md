@@ -170,9 +170,16 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   scoring fixes A-G (smoothing bias verified: a 0.95 true ratio scores E = 1.69), and the socialscope lock decision.
   Addendum A2's printed weekly totals touched those locked weeks: socialscope's own log should record it.
 
+- 2026-12-13 ~1:05-1:20 PM EST: owner "go for it for both". (1) socialscope locks: option (a); note written to
+  socialscope-private LATEST.md (decision + A2 exposure + what Patient Zero read from socialscope_data);
+  `HOLD_HISTORIES.txt` removed, so the chain continues to the history pull after sampling. (2) **Constants v6**
+  (sha256 `55ea9e19...`) + **PREDICTIONS addendum A3**: review fixes A-G. `score.py` rewritten (E on counts +0.5,
+  unsmoothed E, ratio pre-trend with "untestable", spread measure excluding r/Hasan_Piker, optional onset secondary,
+  placebo/H4 untestable rules, tie-aware Spearman); `prefilter.py` per-target recall samples (thread-based);
+  `lookup_log.py` H1 "undetermined" (N2-N6 now undetermined until X lookups run). Synthetic test passes (planted 4x ->
+  E 3.93, unsmoothed 4.0; flat 1.0).
+
 ## Open
-- Owner: REVIEW-FINDINGS.md: (1) socialscope locks vs the outcome window; (2) scoring fixes A-G -> constants v6 +
-  addendum A3 before any outcome data.
 - Owner: CODING.md (coder model; plan usage; optional 50-item hand check).
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.

@@ -130,3 +130,24 @@ While checking the existing pull files, a diagnostic printed **total weekly comm
 for weeks inside the window (Sep 22-28: 9,747; Oct 13-19: 8,853; Oct 20-26: 11,638; Oct 27-Nov 2: 11,831;
 Nov 3-9: 14,017; Nov 10-16: 10,329; Nov 17-23: 9,395; Nov 24-30: 8,392). Whole-subreddit volume only: nothing per
 narrative or placebo, nothing about the sampled accounts. Predictions unchanged; stated so the reader can judge.
+
+## Addendum A3 (2026-12-13 ~1:15 PM EST, constants v6 sha256 `55ea9e19ecbb...`): review fixes A-G
+Owner "go for it" to REVIEW-FINDINGS.md A-G. Decided **before any outcome data was read** (histories not pulled
+yet; nothing prefiltered, coded or scored). Seen before deciding: the two review reports (no data) and N1's H1 result
+(already in the log). The predictions' directions, the H2 bar (1.5), the counts of "x of 5" and the H4/placebo bars
+are unchanged. What changed is how they are computed and what counts as scorable:
+- **A. E on counts** with 0.5 added to each count (was: 1 added per day to rates, which inflated E: a true 0.95
+  ratio scored 1.69). Comparison pre + post < 5 items: too few to call. Unsmoothed E reported beside it.
+- **B. Pre-trend** tested on the audience/comparison ratio (last pre-week vs first), on counts; "untestable" (and
+  not blocking) when the audience pre-window has < 10 items.
+- **C. Breaking stories:** secondary, reported only: audience share of items from news onset to t0 vs t0 to +48 h.
+  The write-up states that E >= 1.5 alone can't separate his push from his audience's interest in a topic.
+- **D. Spread measure:** E excluding r/Hasan_Piker for both groups, reported as co-primary ("H2-spread") with the same
+  bars. H2 itself is scored exactly as predicted.
+- **E. H1 "undetermined"** when a narrative's X origin lookups could not run. Counted as neither; cutoffs unchanged.
+- **F. Recall per narrative:** 100 non-matching comments per target from threads holding a matching item.
+- **G.** N3 keeps t0 = Oct 4 (Oct 6 reported as sensitivity); placebo null = 10 of 12 inside the band or too few,
+  and fewer than 3 above; "untestable" if 7+ are too few; an excluded narrative counts as not supported; H4
+  "untestable" with < 10 pre items, and needs the comparison group's phrase share <= 1%.
+Also decided (owner, same message): socialscope's locked windows may be read for this study's outcomes; recorded
+in socialscope-private LATEST.md.

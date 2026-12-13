@@ -133,7 +133,10 @@ def origins():
                "account": o["account"] if o and o["account_kind"] != "ordinary" else None,
                "first_exposure_utc": t0.get(n), "gap_hours": None, "verdict": None,
                "searched": [r["id"] for r in mine if not r.get("found")], "lookups": len(mine)}
-        if t0.get(n) and mine:
+        x_ran = any(r["platform"] == "x" for r in mine)
+        if not x_ran:
+            rec["verdict"] = "undetermined"      # constants v6 E: X origin lookups not run (blocked or not attempted)
+        elif t0.get(n) and mine:
             if o:
                 rec["gap_hours"] = round((utc(t0[n]) - utc(o["post_time_utc"])).total_seconds() / 3600, 1)
                 rec["verdict"] = "follows" if rec["gap_hours"] >= C.H1_MIN_GAP_HOURS else "leads_or_ties"

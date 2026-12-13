@@ -1,14 +1,14 @@
-"""Patient Zero scorer: event study (Q1b), H2-H4 and placebo checks from coded items, per PREDICTIONS.md + constants.
+"""Patient Zero scorer (constants v6): event study (Q1b), H2-H4, the spread measure and placebo checks from coded items.
 
-  python -I tools/score.py --coded coded.jsonl --t0 t0.json --samples DIR [--out results.json]
+  python -I tools/score.py --coded coded.jsonl --t0 t0.json --samples DIR [--onset onset.json] [--exclude excl.json]
+                           [--out results.json]
 
-coded.jsonl: one line per (item, target): id, group (audience|comparison), author, kind (posts|comments),
-  created_utc, target, code (states|rebuts|mocks|mentions_only|not for narratives; about|not for placebos), text.
-t0.json: narrative -> first exposure UTC "YYYY-MM-DDTHH:MM" (patient-zero-private/lookups/t0.json).
-samples DIR: audience.txt, comparison.txt (group sizes; accounts with no items count as zeros).
-Counted (PREDICTIONS.md 1): comments are primary; posts are reported separately and never added in.
-Placebos use their paired narrative's t0. H1 is scored from lookups/origins.json, not here.
-Output: a JSON with every number the results file needs; nothing is printed about individual accounts.
+coded.jsonl: one line per (item, target): id, group (audience|comparison), author, kind (posts|comments), created_utc,
+  subreddit, target, code (states|rebuts|mocks|mentions_only|not; placebos about|not), text.
+t0.json: narrative -> first exposure UTC "YYYY-MM-DDTHH:MM". onset.json (optional): narrative -> news onset UTC (v6 C).
+excl.json (optional): list of narratives excluded by the early-stop rules (counted as not supported, v6 G3).
+samples DIR: audience.txt, comparison.txt. Accounts with no items count as zeros.
+Counted: Reddit comments primary; posts reported separately, never added in. Placebos use their narrative's t0.
 """
 import argparse, hashlib, json, os, re, sys
 from collections import defaultdict
@@ -21,6 +21,7 @@ from patient_zero import constants as C, constants_lock as L  # noqa: E402
 DAY = 86400.0
 ON_N = {"states", "rebuts", "mocks", "mentions_only"}
 ON_P = {"about"}
+S = C.SMOOTH
 
 
 def check_constants():
@@ -33,15 +34,15 @@ def ts(s):
     return datetime.strptime(s, "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc).timestamp()
 
 
-def ratio(post, pre):
-    return (post / C.POST_DAYS + C.SMOOTH) / (pre / C.PRE_DAYS + C.SMOOTH)
+def R(post, pre):
+    """v6 A: rate ratio on counts, SMOOTH added to each count."""
+    return ((post + S) / C.POST_DAYS) / ((pre + S) / C.PRE_DAYS)
 
 
 def per_account(items, users, t0):
-    """pre/post counts per account (index-aligned with users), plus pre-trend halves."""
     ix = {u: i for i, u in enumerate(users)}
     n = len(users)
-    pre, post, pre_a, pre_b = [0] * n, [0] * n, [0] * n, [0] * n
+    pre, post, pa, pb = [0] * n, [0] * n, [0] * n, [0] * n
     for it in items:
         i = ix.get(it["author"])
         if i is None:
@@ -49,129 +50,160 @@ def per_account(items, users, t0):
         dt = float(it["created_utc"]) - t0
         if -C.PRE_DAYS * DAY <= dt < 0:
             pre[i] += 1
-            if dt < -C.PRE_DAYS * DAY / 2:
-                pre_a[i] += 1
-            else:
-                pre_b[i] += 1
+            (pa if dt < -C.PRE_DAYS * DAY / 2 else pb)[i] += 1
         elif 0 <= dt < C.POST_DAYS * DAY:
             post[i] += 1
-    return pre, post, pre_a, pre_b
-
-
-def effect(aud, cmp_):
-    return ratio(sum(aud[1]), sum(aud[0])) / ratio(sum(cmp_[1]), sum(cmp_[0]))
+    return pre, post, pa, pb
 
 
 def boot(aud, cmp_, seed):
-    """Account-level bootstrap (resample accounts with replacement, both groups), via multinomial weights."""
+    """Account-level bootstrap of E (resample accounts in both groups) via multinomial weights."""
     import numpy as np
     rng = np.random.default_rng(seed)
+
     def sums(pre, post):
         n = len(pre)
         w = rng.multinomial(n, [1.0 / n] * n, size=C.BOOTSTRAP_DRAWS)
         return w @ np.asarray(pre, dtype=np.int64), w @ np.asarray(post, dtype=np.int64)
     ap, aq = sums(aud[0], aud[1])
     cp, cq = sums(cmp_[0], cmp_[1])
-    r = lambda post, pre: (post / C.POST_DAYS + C.SMOOTH) / (pre / C.PRE_DAYS + C.SMOOTH)
+    r = lambda post, pre: ((post + S) / C.POST_DAYS) / ((pre + S) / C.PRE_DAYS)
     e = np.sort(r(aq, ap) / r(cq, cp))
     return float(e[int(0.05 * len(e))]), float(e[int(0.95 * len(e)) - 1])
 
 
-def pretrend(aud):
-    half = C.PRE_DAYS / 2
-    a, b = sum(aud[2]), sum(aud[3])
-    return (b / half + C.SMOOTH) / (a / half + C.SMOOTH)
+def measure(items_aud, items_cmp, users, t0, with_ci):
+    aud = per_account(items_aud, users["audience"], t0)
+    cmp_ = per_account(items_cmp, users["comparison"], t0)
+    a0, a1, c0, c1 = sum(aud[0]), sum(aud[1]), sum(cmp_[0]), sum(cmp_[1])
+    e = R(a1, a0) / R(c1, c0)
+    raw = (a1 / a0) / (c1 / c0) if a0 and c0 and c1 else None
+    lo, hi = boot(aud, cmp_, C.BOOTSTRAP_SEED) if with_ci else (None, None)
+    aa, ab, ca, cb = sum(aud[2]), sum(aud[3]), sum(cmp_[2]), sum(cmp_[3])
+    pt = ((ab + S) / (aa + S)) / ((cb + S) / (ca + S))
+    too_few = a1 < C.MIN_POST_ITEMS or (c0 + c1) < C.MIN_COMPARISON_ITEMS
+    return {"aud_pre": a0, "aud_post": a1, "cmp_pre": c0, "cmp_post": c1, "E": e, "E_unsmoothed": raw,
+            "ci90": [lo, hi], "pretrend": pt, "pretrend_untestable": a0 < C.MIN_PRE_ITEMS_PRETREND,
+            "pretrend_flag": (a0 >= C.MIN_PRE_ITEMS_PRETREND) and pt > C.PRETREND_MAX, "too_few_to_call": too_few}
+
+
+def supported(m):
+    return (not m["too_few_to_call"] and not m["pretrend_flag"] and m["E"] >= C.H2_EFFECT_MIN
+            and m["ci90"][0] is not None and m["ci90"][0] > 1)
 
 
 def spearman(x, y):
-    def rank(v):
+    def rank(v):  # average ranks for ties
         o = sorted(range(len(v)), key=lambda i: v[i])
         r = [0.0] * len(v)
-        for k, i in enumerate(o):
-            r[i] = k + 1.0
+        i = 0
+        while i < len(o):
+            j = i
+            while j + 1 < len(o) and v[o[j + 1]] == v[o[i]]:
+                j += 1
+            for k in range(i, j + 1):
+                r[o[k]] = (i + j) / 2 + 1
+            i = j + 1
         return r
+    if len(x) < 2:
+        return None
     rx, ry = rank(x), rank(y)
     n = len(x)
-    if n < 2:
-        return None
     mx, my = sum(rx) / n, sum(ry) / n
     num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
     den = (sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry)) ** 0.5
     return num / den if den else None
 
 
-def main(coded, t0p, samples, out):
+def main(a):
     check_constants()
-    t0s = {k: ts(v) for k, v in json.load(open(t0p)).items()}
-    users = {g: [u.strip() for u in open(os.path.join(samples, f"{g}.txt"), encoding="utf-8") if u.strip()]
+    t0s = {k: ts(v) for k, v in json.load(open(a.t0)).items()}
+    onset = {k: ts(v) for k, v in json.load(open(a.onset)).items()} if a.onset else {}
+    excluded = set(json.load(open(a.exclude))) if a.exclude else set()
+    users = {g: [u.strip() for u in open(os.path.join(a.samples, f"{g}.txt"), encoding="utf-8") if u.strip()]
              for g in ("audience", "comparison")}
-    by = defaultdict(list)          # (target, group, kind) -> on-topic items
-    for line in open(coded, encoding="utf-8"):
+    by = defaultdict(list)
+    for line in open(a.coded, encoding="utf-8"):
         it = json.loads(line)
         on = ON_P if it["target"].startswith("wiki:") else ON_N
         if it.get("code") in on:
             by[(it["target"], it["group"], it["kind"])].append(it)
     pair = {p: n for n, ps in C.PLACEBOS.items() for p in ps}
     res = {"constants_version": C.VERSION, "counted": "Reddit comments primary; posts separate", "targets": {}}
-    targets = list(C.NARRATIVES) + list(pair)
-    for tg in targets:
+    for tg in list(C.NARRATIVES) + list(pair):
         t0 = t0s[pair.get(tg, tg)]
         r = {}
         for kind in ("comments", "posts"):
-            aud = per_account(by[(tg, "audience", kind)], users["audience"], t0)
-            cmp_ = per_account(by[(tg, "comparison", kind)], users["comparison"], t0)
-            e = effect(aud, cmp_)
-            lo, hi = boot(aud, cmp_, C.BOOTSTRAP_SEED) if kind == "comments" else (None, None)
-            r[kind] = {"aud_pre": sum(aud[0]), "aud_post": sum(aud[1]), "cmp_pre": sum(cmp_[0]),
-                       "cmp_post": sum(cmp_[1]), "E": e, "ci90": [lo, hi], "pretrend": pretrend(aud),
-                       "aud_items_28d": len(by[(tg, "audience", kind)])}
+            r[kind] = measure(by[(tg, "audience", kind)], by[(tg, "comparison", kind)], users, t0, kind == "comments")
+        nohp = lambda L_: [i for i in L_ if i.get("subreddit") not in C.EXCLUDE_FOR_SPREAD]
+        r["comments_spread"] = measure(nohp(by[(tg, "audience", "comments")]), nohp(by[(tg, "comparison", "comments")]),
+                                       users, t0, True)
         c = r["comments"]
-        too_few = c["aud_post"] < C.MIN_POST_ITEMS
-        r["too_few_to_call"] = too_few
-        r["pretrend_flag"] = c["pretrend"] > C.PRETREND_MAX
+        r["aud_items_all"] = len(by[(tg, "audience", "comments")])
         if not tg.startswith("wiki:"):
-            r["H2_supported"] = (not too_few and not r["pretrend_flag"] and c["E"] >= C.H2_EFFECT_MIN
-                                 and c["ci90"][0] is not None and c["ci90"][0] > 1)
+            r["excluded"] = tg in excluded
+            r["H2_supported"] = (tg not in excluded) and supported(c)
+            r["H2_spread_supported"] = (tg not in excluded) and supported(r["comments_spread"])
+            if tg in onset:   # v6 C: breaking-story secondary
+                its = by[(tg, "audience", "comments")] + by[(tg, "comparison", "comments")]
+                win = lambda lo, hi, g: sum(1 for i in its if i["group"] == g and lo <= float(i["created_utc"]) < hi)
+                o = onset[tg]
+                h = C.SECONDARY_HOURS * 3600
+                pre_a, pre_c = win(o, t0, "audience"), win(o, t0, "comparison")
+                post_a, post_c = win(t0, t0 + h, "audience"), win(t0, t0 + h, "comparison")
+                r["secondary"] = {"onset_to_t0": [pre_a, pre_c], "t0_to_48h": [post_a, post_c],
+                                  "aud_share_before": pre_a / (pre_a + pre_c) if pre_a + pre_c else None,
+                                  "aud_share_after": post_a / (post_a + post_c) if post_a + post_c else None}
         else:
-            r["inside_null_band"] = too_few or (C.PLACEBO_NULL_BAND[0] <= c["E"] <= C.PLACEBO_NULL_BAND[1])
+            too_few = c["too_few_to_call"]
+            r["inside_null_band"] = (not too_few) and C.PLACEBO_NULL_BAND[0] <= c["E"] <= C.PLACEBO_NULL_BAND[1]
             r["above_band"] = (not too_few) and c["E"] > C.PLACEBO_NULL_BAND[1]
         res["targets"][tg] = r
     five = [n for n in C.NARRATIVES if not C.NARRATIVES[n].get("reserve")]
-    sup = sum(res["targets"][n]["H2_supported"] for n in five)
-    res["H2"] = {"supported_n": sup, "verdict": "supported" if sup >= C.H2_SUPPORT_MIN else
-                 "against" if sup <= C.H2_AGAINST_MAX else "mixed"}
+    for key, field in (("H2", "H2_supported"), ("H2_spread", "H2_spread_supported")):
+        sup = sum(res["targets"][n][field] for n in five)
+        res[key] = {"supported_n": sup, "verdict": "supported" if sup >= C.H2_SUPPORT_MIN else
+                    "against" if sup <= C.H2_AGAINST_MAX else "mixed"}
     es = {n: res["targets"][n]["comments"]["E"] for n in five}
     order = sorted(five, key=lambda n: -es[n])
     rho = spearman([res["targets"][n]["comments"]["aud_pre"] for n in five], [es[n] for n in five])
-    res["H3"] = {"rank_of_N4": order.index("N4_iowa") + 1, "spearman_pre_vs_E": rho,
-                 "verdict": "against" if order.index("N4_iowa") >= 3 else
-                 ("supported" if order[0] == "N4_iowa" and rho is not None and rho < 0 else "mixed")}
-    pls = [p for p in pair]
-    res["placebos"] = {"inside_band_or_too_few": sum(res["targets"][p]["inside_null_band"] for p in pls),
-                       "above_band": sum(res["targets"][p]["above_band"] for p in pls),
-                       "fewer_items_than_narrative": sum(res["targets"][p]["comments"]["aud_items_28d"] <
-                                                         res["targets"][pair[p]]["comments"]["aud_items_28d"] for p in pls)}
-    res["placebos"]["null_holds"] = res["placebos"]["inside_band_or_too_few"] >= C.PLACEBO_NULL_MIN
-    res["placebos"]["withdraws_H2_credit"] = res["placebos"]["above_band"] >= C.PLACEBO_ABOVE_FAIL
-    # H4: phrase share among audience comments+posts? No: comments only (primary), [t0, t0+14d) vs pre window
+    k4 = order.index("N4_iowa") + 1
+    res["H3"] = {"rank_of_N4": k4, "spearman_pre_vs_E": rho,
+                 "verdict": "against" if k4 >= 4 else ("supported" if k4 == 1 and rho is not None and rho < 0 else "mixed")}
+    pls = list(pair)
+    few = sum(res["targets"][p]["comments"]["too_few_to_call"] for p in pls)
+    inside = sum(res["targets"][p]["inside_null_band"] for p in pls)
+    above = sum(res["targets"][p]["above_band"] for p in pls)
+    res["placebos"] = {"too_few": few, "inside_band": inside, "above_band": above,
+                       "fewer_items_than_narrative": sum(res["targets"][p]["aud_items_all"] <
+                                                         res["targets"][pair[p]]["aud_items_all"] for p in pls),
+                       "untestable": few >= C.PLACEBO_UNTESTABLE_IF_TOO_FEW}
+    res["placebos"]["null_holds"] = (not res["placebos"]["untestable"] and inside + few >= C.PLACEBO_NULL_MIN
+                                     and above < C.PLACEBO_ABOVE_FAIL)
+    res["placebos"]["withdraws_H2_credit"] = above >= C.PLACEBO_ABOVE_FAIL
     h4 = {}
     for n, pats in C.H4_PHRASES.items():
         rx = [re.compile(p, re.I) for p in pats]
         t0 = t0s[n]
-        its = by[(n, "audience", "comments")]
-        post = [i for i in its if 0 <= float(i["created_utc"]) - t0 < C.EVENT_DAYS * DAY]
-        pre = [i for i in its if -C.PRE_DAYS * DAY <= float(i["created_utc"]) - t0 < 0]
+        in_post = lambda i: 0 <= float(i["created_utc"]) - t0 < C.EVENT_DAYS * DAY
+        in_pre = lambda i: -C.PRE_DAYS * DAY <= float(i["created_utc"]) - t0 < 0
         share = lambda L_: (sum(any(r.search(i.get("text", "")) for r in rx) for i in L_) / len(L_)) if L_ else None
-        sp, sb = share(post), share(pre)
-        h4[n] = {"post_items": len(post), "post_share": sp, "pre_items": len(pre), "pre_share": sb,
-                 "supported": sp is not None and sp >= C.H4_PHRASE_SHARE_MIN and (sb is None or sb <= C.H4_PHRASE_BASE_MAX)}
+        ap = [i for i in by[(n, "audience", "comments")] if in_post(i)]
+        ab = [i for i in by[(n, "audience", "comments")] if in_pre(i)]
+        cp = [i for i in by[(n, "comparison", "comments")] if in_post(i)]
+        untest = len(ab) < C.MIN_PRE_ITEMS_PRETREND
+        sp, sb, sc = share(ap), share(ab), share(cp)
+        h4[n] = {"post_items": len(ap), "post_share": sp, "pre_items": len(ab), "pre_share": sb,
+                 "comparison_post_share": sc, "untestable": untest,
+                 "supported": (not untest) and sp is not None and sp >= C.H4_PHRASE_SHARE_MIN
+                 and sb <= C.H4_PHRASE_BASE_MAX and (sc is None or sc <= C.H4_PHRASE_BASE_MAX)}
     res["H4"] = h4
     res["H4_overall_against"] = not any(v["supported"] for v in h4.values())
-    tmp = out + ".tmp"
+    tmp = a.out + ".tmp"
     json.dump(res, open(tmp, "w", encoding="utf-8"), indent=1)
-    os.replace(tmp, out)
-    print(json.dumps({"H2": res["H2"], "H3": res["H3"], "placebos": res["placebos"],
-                      "H4": {k: v["supported"] for k, v in h4.items()}}, indent=1))
+    os.replace(tmp, a.out)
+    print(json.dumps({"H2": res["H2"], "H2_spread": res["H2_spread"], "H3": res["H3"], "placebos": res["placebos"],
+                      "H4": {k: (v["supported"], v["untestable"]) for k, v in h4.items()}}, indent=1))
 
 
 if __name__ == "__main__":
@@ -179,6 +211,7 @@ if __name__ == "__main__":
     ap.add_argument("--coded", required=True)
     ap.add_argument("--t0", required=True)
     ap.add_argument("--samples", required=True)
+    ap.add_argument("--onset")
+    ap.add_argument("--exclude")
     ap.add_argument("--out", default="results.json")
-    a = ap.parse_args()
-    main(a.coded, a.t0, a.samples, a.out)
+    main(ap.parse_args())
