@@ -8,6 +8,8 @@ Output (private, outside the repos; default C:/Users/carri/pz_data/coding):
                 target (narrative key or placebo id), text. Text = title + selftext (posts) or body (comments).
   recall.jsonl  RECALL_SAMPLE_PER_PLATFORM items drawn (seed SAMPLE_SEED) from items that pass NO prefilter, from the
                 same subreddits and days as passing items: coded for missed mentions (PREDICTIONS.md 3).
+  recall_by_target.jsonl  (v6 F) up to RECALL_PER_TARGET non-passing comments per target, from threads that hold a
+                passing item for that target: coded to estimate each narrative's prefilter recall.
   counts.json   items per target and group (no text).
 Text matching: case-insensitive; a prefilter passes if every regex of any one AND-group matches (constants v4).
 """
@@ -65,7 +67,11 @@ def main(hist, out, allow_partial=False):
     os.makedirs(out, exist_ok=True)
     counts = defaultdict(Counter)
     hit_cells = set()
+    threads = defaultdict(set)      # v6 F: target -> threads holding >= 1 passing item
     n_items = 0
+
+    def thread_of(d, kind):
+        return ("t3_" + str(d.get("id"))) if kind == "posts" else d.get("link_id")
 
     def stream():
         for group in ("audience", "comparison"):
@@ -84,6 +90,7 @@ def main(hist, out, allow_partial=False):
                 if passes(t, g):
                     hit = True
                     counts[k][f"{group}_{kind}"] += 1
+                    threads[k].add(thread_of(d, kind))
                     fo.write(json.dumps({"id": d.get("id"), "group": group, "author": d.get("author"), "kind": kind,
                                          "created_utc": d.get("created_utc"), "subreddit": d.get("subreddit"),
                                          "target": k, "text": t}, ensure_ascii=False) + "\n")
@@ -106,11 +113,37 @@ def main(hist, out, allow_partial=False):
             if j < k_max:
                 sample[j] = m
     pool = range(seen)
+    # v6 F: per-target recall samples: non-passing COMMENTS in threads that hold a passing item for that target
+    rt = {k: random.Random(f"{C.SAMPLE_SEED}:{k}") for k in F}
+    rseen, rsample = Counter(), defaultdict(list)
+    for group, kind, d, t, cell in stream():
+        if kind != "comments":
+            continue
+        th = d.get("link_id")
+        ks = [k for k in F if th in threads[k]]
+        if not ks or any(passes(t, g) for g in F.values()):
+            continue
+        for k in ks:
+            rseen[k] += 1
+            m = {"id": d.get("id"), "group": group, "kind": kind, "created_utc": d.get("created_utc"),
+                 "subreddit": d.get("subreddit"), "target": k, "text": t}
+            if len(rsample[k]) < C.RECALL_PER_TARGET:
+                rsample[k].append(m)
+            else:
+                j = rt[k].randrange(rseen[k])
+                if j < C.RECALL_PER_TARGET:
+                    rsample[k][j] = m
+    with open(os.path.join(out, "recall_by_target.jsonl"), "w", encoding="utf-8") as fo:
+        for k in sorted(rsample):
+            for m in rsample[k]:
+                fo.write(json.dumps(m, ensure_ascii=False) + "\n")
     with open(os.path.join(out, "recall.jsonl"), "w", encoding="utf-8") as fo:
         for m in sample:
             fo.write(json.dumps(m, ensure_ascii=False) + "\n")
     json.dump({"items_read": n_items, "per_target": {k: dict(v) for k, v in counts.items()},
-               "recall_pool": len(pool), "recall_sample": len(sample), "constants_version": C.VERSION},
+               "recall_pool": len(pool), "recall_sample": len(sample),
+               "recall_by_target": {k: [len(rsample[k]), rseen[k]] for k in sorted(rsample)},
+               "constants_version": C.VERSION},
               open(os.path.join(out, "counts.json"), "w"), indent=1)
     print(f"read {n_items} items; {sum(sum(v.values()) for v in counts.values())} (item, target) passes; "
           f"recall sample {len(sample)} of {len(pool)}")

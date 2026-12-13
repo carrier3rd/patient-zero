@@ -1,14 +1,15 @@
-"""Patient Zero study constants, version 5 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
+"""Patient Zero study constants, version 6 (development; v1 set 2026-12-11 ~10:20 PM; v2 2026-12-11 ~10:30 PM: region
 rule also matches country names and nationality words inside a link, e.g. "French police", "England and Wales";
 v3 2026-12-11 ~10:45 PM: PLACEBOS added, the result of the seeded draw and Hasan screen, PILOT.md 3;
 v4 2026-12-12: Oct 22 re-screen closed (no change); control roles (owner); prefilters as code; audience, comparison
 group and event-study constants; prediction thresholds for PREDICTIONS.md;
 v5 2026-12-13: Reddit option C (REDDIT-PLAN.md, owner "option c"): comparison lookback Sep 1-13, deciles from the
-sitewide September index, samples 3,000 + 3,000; v5 values are appended below and override v4's).
+sitewide September index, samples 3,000 + 3,000; v5 values are appended below and override v4's;
+v6 2026-12-13: review fixes A-G (REVIEW-FINDINGS.md, owner "go for it"), appended below, override earlier lines).
 Design: DESIGN-DRAFT.md and PILOT.md. Hash pinned in constants_lock.py and checked at the start of every run
 (owner rule). Change only with a dated note in LATEST.md and a new VERSION; never edit a constant in place.
 FROZEN stays False until the owner freezes the pilot (after the predictions file and a fresh-clone review)."""
-VERSION = 5
+VERSION = 6
 DECIDED_ON = "2026-12-13"
 FROZEN = False
 
@@ -226,3 +227,37 @@ DECILE_SOURCE = "socialscope_data/sitewide/acts_2026-09_full (author = blake2b-6
 DECILE_SOURCE_SHA256SUMS = "396ffa0395929f6a03f6d8d91cdcada0ac44ea6c5548515efbec199e5df93153"   # sha256 of its SHA256SUMS file
 AUDIENCE_NOT_IN_INDEX = "accounts with no Sep 1-13 activity in the index form their own bottom stratum (decile 0) in both groups"
 SAMPLE_SEED = 20261213
+
+# ======== v6 (2026-12-13): review fixes A-G (REVIEW-FINDINGS.md; owner "go for it"). Override earlier lines. ========
+# Decided before any outcome data was read (histories not yet pulled; nothing prefiltered, coded or scored).
+# A. E on COUNTS (the v4 comment said counts, the formula added 1 per day to rates, which biased E upward):
+#    R = ((post + SMOOTH) / POST_DAYS) / ((pre + SMOOTH) / PRE_DAYS) per group; E = R_audience / R_comparison.
+SMOOTH = 0.5                       # added to each count (Haldane-Anscombe), not to rates
+MIN_COMPARISON_ITEMS = 5           # comparison pre + post items below this: "too few to call" (as MIN_POST_ITEMS)
+# Unsmoothed E is reported beside E whenever both pre counts are > 0.
+# B. Pre-trend on the audience/comparison RATIO, on counts:
+#    PT = [(aud_b + S)/(aud_a + S)] / [(cmp_b + S)/(cmp_a + S)], a = [t0-14d, t0-7d), b = [t0-7d, t0).
+#    PT > PRETREND_MAX flags (H2 not credited). Audience pre items < MIN_PRE_ITEMS_PRETREND: "untestable" (reported,
+#    does not block H2).
+MIN_PRE_ITEMS_PRETREND = 10
+# C. Breaking stories: secondary, reported only: audience share of all on-topic items in [news onset, t0) vs
+#    [t0, t0 + SECONDARY_HOURS), with hourly counts plotted. News onset = earliest logged post or report of the event
+#    (any stance, any source) in the lookup log; missing onset -> not computed.
+SECONDARY_HOURS = 48
+# D. Co-primary "spread" measure: E recomputed excluding r/Hasan_Piker for BOTH groups (EXCLUDE_FOR_SPREAD); reported
+#    with its own H2-style verdict ("H2_spread") under the same thresholds. H2 itself is scored as predicted.
+EXCLUDE_FOR_SPREAD = {"Hasan_Piker"}
+# E. H1 "undetermined": a narrative whose X origin lookups could not be run (search blocked or not attempted) gets
+#    verdict "undetermined", counted neither as follows nor as leads; H1's cutoffs are unchanged (so undetermined
+#    narratives make "supported" harder, never easier).
+# F. Recall per narrative: RECALL_PER_TARGET comments drawn (seed SAMPLE_SEED) from threads holding >= 1 passing item for
+#    that target, among comments that pass no prefilter; recall estimate per narrative. RECALL_MIN unchanged.
+RECALL_PER_TARGET = 100
+# G. Ambiguities settled: (1) N3 keeps t0 = first exposure Oct 4 (owner rule, PILOT.md 1); the Oct 6 creator event is
+#    reported as a sensitivity t0. (2) Placebos: "too few to call" are reported separately; the null holds if at least
+#    PLACEBO_NULL_MIN of 12 are inside the band OR too few, AND fewer than PLACEBO_ABOVE_FAIL are above it; if more than
+#    6 are too few, the placebo check is "untestable". (3) A narrative excluded by the early-stop rules counts as NOT
+#    supported in every "x of 5". (4) H4 for a narrative is "untestable" if its audience pre-window has
+#    < MIN_PRE_ITEMS_PRETREND items; "supported" also needs the comparison group's post-window phrase share <=
+#    H4_PHRASE_BASE_MAX.
+PLACEBO_UNTESTABLE_IF_TOO_FEW = 7

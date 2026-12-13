@@ -42,8 +42,11 @@ def main():
                     base = 12
                 for _ in range(base):
                     k += 1
-                    rows[g].append({"id": f"c{k}", "author": rnd.choice(us), "subreddit": "test",
+                    rows[g].append({"id": f"c{k}", "author": rnd.choice(us), "subreddit": "test", "link_id": f"t3_{n}{day}",
                                     "created_utc": t0 + day * 86400 + rnd.uniform(0, 86000), "body": TEXT[n] + " lol"})
+                    k += 1
+                    rows[g].append({"id": f"c{k}", "author": rnd.choice(us), "subreddit": "test", "link_id": f"t3_{n}{day}",
+                                    "created_utc": t0 + day * 86400 + 50, "body": "same thread, no keyword"})
         t0 = ts(T0["N5_asmongold_gta"])
         for day in range(-14, 7):
             for _ in range(8 if (day >= 0 and g == "audience") else 2):
@@ -85,6 +88,12 @@ def main():
         assert 0.6 < e[n] < 1.6, (n, e[n])
     assert res["targets"][planted_placebo]["above_band"], res["targets"][planted_placebo]["comments"]
     assert res["placebos"]["above_band"] == 1
+    cnt = json.load(open(os.path.join(coding, "counts.json")))
+    for n in C.NARRATIVES:
+        assert cnt["recall_by_target"][n][0] > 0, ("no recall sample", n)
+    assert res["targets"]["N1_flydubai"]["H2_spread_supported"]          # no r/Hasan_Piker rows in the fake data
+    assert abs(res["targets"]["N1_flydubai"]["comments"]["E_unsmoothed"] - 4) < 0.6
+    print("OK: per-target recall samples; spread measure; unsmoothed E near the planted 4x")
     print("OK: planted effects recovered; flat narratives near 1; planted placebo above the band")
 
 
