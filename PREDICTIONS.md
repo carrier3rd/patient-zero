@@ -185,3 +185,17 @@ them, and recall matters more than coding volume. Exact before/after lists: test
 SURPRISING_PASS, STILL_PASS_V8) and tests/FINDINGS.md. Predictions unchanged. Also fixed in code (no rule change):
 sampled accounts only in every measure, duplicate coded lines count once, case-insensitive spread exclusion, H1 gap
 compared unrounded, ordinary accounts can't be named on any log entry.
+
+## Addendum A6 (2026-12-13 ~5:00 PM EST, constants v9 sha256 `944df0221854...`): how the last rules are computed
+Before any outcome data was read (the Reddit username pulls are still running; no sample drawn). No threshold or
+prediction changes. The unit tests found that no tool applied H1's overall cutoffs, the salience count, the recall
+floor or the coverage rule; `tools/results.py` now does, and v9 writes down what each is computed on:
+- **Coverage:** largest gap between consecutive items of the sampled accounts (posts + comments, both groups) inside
+  each narrative's scoring window, t0 - 14 d to t0 + 14 d, window edges included. Over 24 h: narrative dropped.
+- **Recall:** on-topic passing comments / (those + estimated missed), the missed estimate being the on-topic share of
+  the coded per-target recall sample times the number of non-passing comments in that narrative's hit threads.
+  Below 80%: lower bounds, not counted in the H2 "x of 5". This measures recall within threads where the story is
+  being discussed; misses in threads with no keyword hit at all are not measured (stated in the write-up).
+- **H1 overall:** scored as written with "undetermined" counted as neither; the output also shows the verdict if every
+  undetermined narrative had followed, and is marked provisional when the two differ.
+- **H2 credit:** H2 "supported" is credited to him only if the placebos don't withdraw it (3+ above the band).

@@ -193,8 +193,9 @@ class ToolsAndDocs(unittest.TestCase):
         names = ["H1_SUPPORT_MIN", "H1_AGAINST_MAX", "PLACEBO_SALIENCE_MIN", "RECALL_MIN", "COVERAGE_GAP_MAX_HOURS",
                  "COMPARISON_SAMPLE", "H1_MIN_GAP_HOURS", "H2_SUPPORT_MIN", "PLACEBO_NULL_MIN"]
         unread = [n for n in names if not re.search(r"\bC\." + n + r"\b", text)]
-        self.assertEqual(unread, ["H1_SUPPORT_MIN", "H1_AGAINST_MAX", "PLACEBO_SALIENCE_MIN", "RECALL_MIN",
-                                  "COVERAGE_GAP_MAX_HOURS", "COMPARISON_SAMPLE"])
+        # 2026-12-13: tools/results.py now applies the H1, salience, recall and coverage cutoffs. COMPARISON_SAMPLE
+        # stays unread on purpose: the comparison sample is the 1:1 match of the audience sample, so it equals it.
+        self.assertEqual(unread, ["COMPARISON_SAMPLE"])
 
     def test_numbers_quoted_in_predictions_match_the_constants(self):
         """PREDICTIONS.md quotes thresholds as `NAME` (number ...): each must equal the constant in effect."""
