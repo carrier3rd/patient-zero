@@ -179,8 +179,13 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   `lookup_log.py` H1 "undetermined" (N2-N6 now undetermined until X lookups run). Synthetic test passes (planted 4x ->
   E 3.93, unsmoothed 4.0; flat 1.0).
 
+- 2026-12-13 ~1:25 PM EST: owner "yes" to CODING.md (Opus via `claude -p` on the plan) and "wait for them to come
+  back" for X (N2-N6 lookups wait until the burner's search works; first step next session: one test search).
+  Chain extended (prefilter -> code items -> code recall samples -> 200-item agreement pass, then stop for a Claude
+  session to verify and score) and restarted: chain pid 13596; pull pid 22328 still on job 1.
+  To do before the agreement pass is read: put the agreement threshold into constants (v7) + addendum.
+
 ## Open
-- Owner: CODING.md (coder model; plan usage; optional 50-item hand check).
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
 - X lookups N2-N6: retry after the burner ages (try one search first; if it returns posts, follow LOOKUPS.md's

@@ -29,3 +29,11 @@ subreddit.
 `tools/code_items.py`: one target's rule per call, up to 50 items, text only, JSON-schema output, resumable,
 STATUS file with ETA. Tested on 6 invented items with Sonnet: 6/6 as intended (states, mentions_only, mocks, not;
 placebo about/not). N3 is coded on the 3a claim only: no prediction needs 3b stance codes (H4 for N3 uses phrases).
+
+## Owner decision (2026-12-13 ~1:25 PM EST): "yes"
+Opus 5.5 via `claude -p` on the owner's plan. No owner hand-check requested (the methods review recommended one:
+offered again when the agreement pass is in). Runs unattended in `chain_option_c.py` after the history pull:
+prefilter -> code `items.jsonl` -> code `recall_by_target.jsonl` -> a second Opus pass on 200 random items
+(seed 20261213) for agreement. Scoring is left to a Claude session that checks the coding first.
+Note: an agreement threshold (the proposal's kappa 0.7) is not yet a study constant; it must be added (constants v7 +
+addendum) before the agreement pass is read.
