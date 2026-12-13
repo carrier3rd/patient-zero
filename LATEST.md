@@ -185,6 +185,16 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   session to verify and score) and restarted: chain pid 13596; pull pid 22328 still on job 1.
   To do before the agreement pass is read: put the agreement threshold into constants (v7) + addendum.
 
+- 2026-12-13 ~1:35 PM EST (owner: "only at 83 right now, go wild"): six background agents launched, real work only;
+  every finding to be verified before it changes anything: (1) second fresh-clone review of the v6 rewrite ->
+  scratchpad `pz_review2/REVIEW2.md`; (2) citation check of docs/LITERATURE.md -> `LITERATURE_verified.md`;
+  (3) news-onset timeline for the six stories (web, no platforms) -> `NEWS_ONSET.md` + `news_onset.json` (feeds
+  constants v6 C; to be logged with lookup_log); (4) transcript "path to stream" (what he was reading, his phrases,
+  timestamp check) -> private `data/path_to_stream.md`; (5) unit tests in a git worktree, branch `tests-2026-12-13`
+  (not merged); (6) coder validation on ~276 INVENTED items, Opus x2 + Sonnet via `claude -p` -> scratchpad
+  `coder_validation/REPORT.md` (rule ambiguities, kappa threshold proposal for constants v7). Scratchpad files are
+  temporary: copy what is kept into the repos.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
