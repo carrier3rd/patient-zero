@@ -34,4 +34,5 @@ After the fixes below and constants v7/v8: **265 tests, all pass**.
   (`PLACEBO_SALIENCE_MIN`), recall against `RECALL_MIN`, or coverage against `COVERAGE_GAP_MAX_HOURS`: applied by hand
   in RESULTS (or a small `results.py` before scoring). N3's 3a/3b origins share one log target.
 - Untested: `chain_option_c.py`, `code_items.py`, `pull_*.py` (network, `claude -p`, socialscope); the real index and
-  salt path in `draw_samples.py`; the pull date edges (UTC vs Eastern days at Sep 1 / Sep 14: check the puller).
+  salt path in `draw_samples.py`; the pull date edges: checked 2026-12-13, socialscope's `arctic.to_ts` uses US Eastern days, the same as
+  `draw_samples.et_range`, so the pulls and the lookback windows line up.

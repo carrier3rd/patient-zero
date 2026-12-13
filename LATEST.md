@@ -231,7 +231,7 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   (unrounded 12 h test, ordinary never named, null time). **Constants v8** (prefilters rewritten: hyphen variants,
   word boundaries, a few on-topic terms) + **addendum A5**. Tests updated to the v7/v8 decisions; **265/265 pass**,
   pipeline test passes. Still open from the tests: overall H1, salience, recall and coverage verdicts are applied by
-  hand (no tool yet); pull date edges (UTC vs Eastern) to check in socialscope's puller.
+  hand (no tool yet); pull date edges checked: socialscope's puller uses US Eastern days, as draw_samples does. Test worktree removed.
 
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
