@@ -266,10 +266,20 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   fuel-theft theories from 07:41 UTC. Broad: false-flag claims from Sep 27 11:59 UTC (30.4 h) -> `follows`.
   Next: N3-N6 per the query plan.
 
+- 2026-12-13 ~5:30-6:00 PM EST: **X origin lookups N3-N6 done** (L0031-L0047, owner's main account). Strict
+  (primary) H1 per narrative: N1 leads_or_ties (10.8 h), N2 leads_or_ties (3.6 h), **N3 follows** (141 h: "migrant
+  riots" posts from Sep 28 21:13 UTC), **N4 follows** (32.6 h: "Army spraying lead haze" post Nov 16 15:01 UTC; was
+  predicted leads/ties), N5 leads_or_ties (no criticism of his release-week complaints before t0), N6 (reserve)
+  leads_or_ties (7.7 h, Iran International). **Overall H1 (N1-N5): 2 of 5 follow -> "against"** under
+  H1_AGAINST_MAX = 2 (the prediction that he mostly follows misses). Broad (C4/C5 sensitivity): N2 and N5 flip to
+  follows -> 4 of 5 -> "supported". So the H1 answer hinges on the coding rule: both are reported. New rule
+  **C5** (Claude, owner to confirm): an earlier episode of the same story = broad only. One log slip fixed by
+  correction entries (L0041 -> L0044 -> L0045). Pending: owner confirms C5; `results.py verdicts` once scores exist.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
-- X lookups N3-N6 (N2 done 2026-12-13): owner's main account in main Firefox, LOOKUPS.md query plan, C4 applies.
+- X lookups: all six done 2026-12-13. Owner to confirm rule C5 (LOOKUPS.md).
 - Next (PREDICTIONS.md 4): origin lookups (X manual in Firefox, logged per LOOKUPS.md), Bluesky check,
   then samples and Reddit pulls. Freeze review (fresh clone) whenever the owner wants it.
 - DESIGN-DRAFT.md section 9 leftovers.

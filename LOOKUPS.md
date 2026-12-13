@@ -85,6 +85,15 @@ earlier). If nothing earlier than his stream is found, origin = him and `verdict
   ordinary accounts calling it a false flag on Sep 28 before 06:23 UTC; no "overblown / diesel thieves" post yet.
   Also from that search session: X now searched from the owner's main account (burner search still blocked);
   the log's `limits` field says so on each entry from L0023.
+- **C5 (2026-12-13 ~5:45 PM EST, Claude, under C4's "record both"; owner to confirm):** a post making the
+  narrative's claim about an *earlier episode* of the same story (N5: criticism of Asmongold's GTA VI trailer-era
+  complaints about the female protagonist, Oct 7, versus the release-week "simp simulator" complaints from Nov 18) is
+  coded `mentions_only` in `stance` and `states` in `stance_broad`, like C4. **Seen before deciding:** N5 lookups
+  L0039-L0040 (no criticism of the release-week complaints before t0 - 12 h; one Oct 7 reply about the trailer era).
+  Effect: N5 strict = leads_or_ties, broad = follows.
+- Log notes: L0041 (time wrong, follower count unchecked) is corrected by L0044, itself corrected by L0045 (time
+  07:37 UTC); L0041.png is a copy of the same screenshot. L0023 (post visit) was logged before L0024-L0025 (the
+  searches that led to it).
 
 
 ## Query plan for the remaining narratives (written 2026-12-12 ~4:30 PM EST, before running them)
