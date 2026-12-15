@@ -303,6 +303,13 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   confirmed (cloud). Noticed: the PC task "BusHome zones resume" (in gpu_break.py's TASKS, re-enabled 12:15 AM) no
   longer exists on the PC at 12:30 AM; told that session. Not this project's; nothing changed here.
 
+- 2026-12-15 ~12:30 AM EST (owner: "open a claude session in the transit folder and continue it"): Bus Home lives in
+  `C:\Users\carri\transit` (GitHub carrier3rd/transit). Found its midnight zone run dead (pdftoppm failed on 613.pdf)
+  and its session (7076f4c2) closed. Reopened that session in a new Windows Terminal tab, auto permission mode, with a
+  note on the state (launcher `transit\zones-work\reopen-now.ps1`; a first try failed because Windows Terminal
+  splits on `;`). Confirmed running (claude pid 7716, transcript writing). The earlier message to the cloud session
+  "Bus arrival notifications with location" went to the wrong session; harmless.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
