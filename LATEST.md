@@ -293,6 +293,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   live session. This chain's pull and chain processes are in gpu_break.py's lists (they were suspended at 12:05 AM).
   `pz_status.py` now prints PAUSE.md's first line. No pause active at 12:25 AM.
 
+- 2026-12-15 ~12:30 AM EST (owner, going to sleep: "continue this while i sleep ... when it does the answer is yes"):
+  overnight watch from this session (a background watcher in the session scratchpad, read-only). It wakes the
+  session on a stall (no write 45 min), a pause in PAUSE.md, or a chain/history step change. Plan: let the chain run;
+  on a real stall (no pause active), restart the pull via the chain; follow the pause rule; log every action here.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
