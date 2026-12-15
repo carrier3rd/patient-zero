@@ -298,6 +298,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   session on a stall (no write 45 min), a pause in PAUSE.md, or a chain/history step change. Plan: let the chain run;
   on a real stall (no pause active), restart the pull via the chain; follow the pause rule; log every action here.
 
+- 2026-12-15 ~12:40 AM EST (owner: resume the paused public-transit session): sent a resume message to the cloud
+  session "Bus arrival notifications with location" (Bus Home), with the pause state and rule. Delivery not
+  confirmed (cloud). Noticed: the PC task "BusHome zones resume" (in gpu_break.py's TASKS, re-enabled 12:15 AM) no
+  longer exists on the PC at 12:30 AM; told that session. Not this project's; nothing changed here.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
