@@ -310,6 +310,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   splits on `;`). Confirmed running (claude pid 7716, transcript writing). The earlier message to the cloud session
   "Bus arrival notifications with location" went to the wrong session; harmless.
 
+- 2026-12-15 6:15 AM EST: the overnight watcher was stopped by Claude Code (PC critically low on memory while the
+  session was idle); not restarted (Claude Code's rule: restart only when asked). The pull itself is fine: pid 9148
+  and chain 16592 alive, **audience 2,344/2,832** at 149/h, no pause, 3.3 GB RAM free. ETA all histories ~Wed Dec 16
+  4:30 AM.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
