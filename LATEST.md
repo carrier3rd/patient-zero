@@ -284,6 +284,10 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   again by 12:16. Rough ETA at ~95 accounts/h: audience ~2 PM Dec 15, comparison ~Dec 16 evening (then prefilter and
   coding). Gap: histories STATUS.txt shows only the start line (per-account progress goes to a captured stderr);
   count done accounts by the `.done` pairs in `pz_data\histories\audience\_parts`. No code or data changes.
+- 2026-12-15 12:20 AM EST (owner: "yes"): **`tools/pz_status.py`**, read-only progress: chain step, done/total per
+  group, rate over the last 3 h, ETA, minutes since last write; no usernames printed. Run
+  `python -I tools\pz_status.py` from this folder. First run: audience 1,536/2,832 at 135/h, ETA for all histories
+  ~Wed Dec 16 6:50 AM.
 
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
