@@ -276,6 +276,15 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   **C5** (Claude, owner to confirm): an earlier episode of the same story = broad only. One log slip fixed by
   correction entries (L0041 -> L0044 -> L0045). C5 confirmed by the owner (~5:05 PM, "keep C5 as written"). Pending: `results.py verdicts` once scores exist.
 
+- 2026-12-15 12:20 AM EST (status check, machine clock): Reddit pulls DONE 6/6 (Dec 14 7:57 AM). Samples drawn:
+  **2,832 audience + 2,832 comparison** (audience pool 4,253 accounts with 3+ comments; 168-account shortfall in
+  decile 0, so not the 3,000 + 3,000 of v5: to disclose in the write-up). History pull running since Dec 14 7:58 AM
+  (pid 9148, chain pid 16592): **audience 1,536 / 2,832 done** at 12:13 AM, comparison not started. It sat idle
+  ~12:04-12:15 AM because the vod-archive session's GPU break suspended it; resumed 12:15 AM by that session, writing
+  again by 12:16. Rough ETA at ~95 accounts/h: audience ~2 PM Dec 15, comparison ~Dec 16 evening (then prefilter and
+  coding). Gap: histories STATUS.txt shows only the start line (per-account progress goes to a captured stderr);
+  count done accounts by the `.done` pairs in `pz_data\histories\audience\_parts`. No code or data changes.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
