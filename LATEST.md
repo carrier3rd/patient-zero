@@ -320,6 +320,10 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   State at pause: **audience 2,832/2,832 done**, **comparison 949/2,832**. Resumes where it left off when the pause is
   lifted with gpu_break.py; nothing for this session to stop.
 
+- 2026-12-15 6:10 PM EST: gaming pause lifted (6:09 PM); gpu_break resumed chain 16592 and pull 19572, pull writing
+  again by 6:11. Comparison 949/2,832; ETA all histories ~Wed Dec 16 10 AM (pauses push it later). A 10-minute test
+  hiatus was announced at ~6:12 PM; the pull is held by gpu_break and picks up again on resume.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
