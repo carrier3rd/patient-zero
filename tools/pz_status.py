@@ -10,6 +10,7 @@ import os, time
 from datetime import datetime, timedelta
 
 DATA = "C:/Users/carri/pz_data"
+PAUSE = "C:/Users/carri/heavy_jobs/PAUSE.md"  # machine-wide pause state (gpu_break.py; owner rule 2026-12-15)
 RATE_HOURS = 3
 
 
@@ -36,6 +37,11 @@ def group_progress(group):
 def main():
     now = time.time()
     print(f"now        {datetime.now():%Y-%m-%d %H:%M}")
+    try:
+        pause = open(PAUSE, encoding="utf-8").read().strip().splitlines()[0].lstrip("# ")
+    except (OSError, IndexError):
+        pause = "(PAUSE.md not found)"
+    print(f"pause      {pause}")
     print(f"chain      {first_line(DATA + '/CHAIN_STATUS.txt')}")
     print(f"histories  {first_line(DATA + '/histories/STATUS.txt')}")
     left_total, rates = 0, []

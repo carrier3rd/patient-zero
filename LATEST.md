@@ -288,6 +288,10 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   group, rate over the last 3 h, ETA, minutes since last write; no usernames printed. Run
   `python -I tools\pz_status.py` from this folder. First run: audience 1,536/2,832 at 135/h, ETA for all histories
   ~Wed Dec 16 6:50 AM.
+- 2026-12-15 ~12:25 AM EST: new owner pause rule (global CLAUDE.md, 2026-12-15; relayed by the vod-archive session):
+  check `C:\Users\carri\heavy_jobs\PAUSE.md` before heavy steps; pause/lift only via `gpu_break.py`, then tell every
+  live session. This chain's pull and chain processes are in gpu_break.py's lists (they were suspended at 12:05 AM).
+  `pz_status.py` now prints PAUSE.md's first line. No pause active at 12:25 AM.
 
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
