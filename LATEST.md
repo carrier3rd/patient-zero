@@ -286,7 +286,7 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   count done accounts by the `.done` pairs in `pz_data\histories\audience\_parts`. No code or data changes.
 - 2026-12-15 12:20 AM EST (owner: "yes"): **`tools/pz_status.py`**, read-only progress: chain step, done/total per
   group, rate over the last 3 h, ETA, minutes since last write; no usernames printed. Run
-  `python -I tools\pz_status.py` from this folder. First run: audience 1,536/2,832 at 135/h, ETA for all histories
+  `python -I tools/pz_status.py` (forward slash: works in Bash and PowerShell) from this folder. First run: audience 1,536/2,832 at 135/h, ETA for all histories
   ~Wed Dec 16 6:50 AM.
 - 2026-12-15 ~12:25 AM EST: new owner pause rule (global CLAUDE.md, 2026-12-15; relayed by the vod-archive session):
   check `C:\Users\carri\heavy_jobs\PAUSE.md` before heavy steps; pause/lift only via `gpu_break.py`, then tell every
