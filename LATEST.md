@@ -315,6 +315,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   and chain 16592 alive, **audience 2,344/2,832** at 149/h, no pause, 3.3 GB RAM free. ETA all histories ~Wed Dec 16
   4:30 AM.
 
+- 2026-12-15 ~5:55 PM EST: machine-wide pause by "Pausing sessions for gaming" (5:52 PM, until the owner says done;
+  PAUSE.md). gpu_break suspended the chain (16592) and the history pull (now pid 19572, attempt 2 since 11:00 AM).
+  State at pause: **audience 2,832/2,832 done**, **comparison 949/2,832**. Resumes where it left off when the pause is
+  lifted with gpu_break.py; nothing for this session to stop.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
