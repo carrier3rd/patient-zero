@@ -329,6 +329,12 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   reads 71/h because the pauses dragged it down (unpaused it runs ~135-150/h), so the real ETA for all histories is
   roughly Wed Dec 16 morning to midday, not the 9:26 PM the script prints. No action needed; nothing changed.
 
+- 2026-12-15 7:39 PM EST (fresh session after the 7:23 PM owner hiatus, lifted 7:37 PM per PAUSE.md): no handoff
+  entry was written for that hiatus; state rebuilt from files. Chain 16592 and pull 19572 alive, pull writing (last
+  write 0 min ago), **comparison 988/2,832**, audience done. Script ETA (Thu Dec 17 2:43 AM) is dragged by the
+  pauses; unpaused it's ~13-14 h, so ~Wed Dec 16 morning. PC free RAM 2.2 GB (low-ish; the 6:15 AM watcher was
+  killed for low memory). No action; nothing changed.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
