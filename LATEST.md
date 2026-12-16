@@ -324,6 +324,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   again by 6:11. Comparison 949/2,832; ETA all histories ~Wed Dec 16 10 AM (pauses push it later). A 10-minute test
   hiatus was announced at ~6:12 PM; the pull is held by gpu_break and picks up again on resume.
 
+- 2026-12-15 7:17 PM EST (fresh session after the hiatus; pause lifted 7:16 PM per PAUSE.md): status check only.
+  Pull 19572 writing again (last write 0 min ago); **comparison 966/2,832**, audience done. Rate over the last 3 h
+  reads 71/h because the pauses dragged it down (unpaused it runs ~135-150/h), so the real ETA for all histories is
+  roughly Wed Dec 16 morning to midday, not the 9:26 PM the script prints. No action needed; nothing changed.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
