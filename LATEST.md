@@ -344,6 +344,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   `pz_data\histories\STATUS.txt`, `pz_data\histories\*\stderr.log`, `pz_data\histories\comparison\_parts` (`.done`
   pairs). After histories finish: prefilter and coding, which waits on the owner's model/effort call (DESIGN-DRAFT 9).
 
+- 2026-12-16 12:40 AM EST (fresh session after the 7:50 PM hiatus, lifted 12:38 AM per PAUSE.md): status check only.
+  Chain 16592 and pull 19572 alive, pull writing again (last write 0 min ago), **comparison 1,011/2,832**, audience
+  done. Script shows 0/h and no ETA because the pull was held for ~5 h; unpaused it runs ~135-150/h, so ~1,820 left is
+  ~12-13 h: all histories ~Wed Dec 16 1-2 PM if nothing pauses it. No action; nothing changed.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
