@@ -335,6 +335,15 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   pauses; unpaused it's ~13-14 h, so ~Wed Dec 16 morning. PC free RAM 2.2 GB (low-ish; the 6:15 AM watcher was
   killed for low memory). No action; nothing changed.
 
+- 2026-12-15 7:50 PM EST **Hiatus handoff** (hiatus by "Greeting and check-in", owner's request). Doing: only
+  watching the Reddit history pull (chain pid 16592, pull pid 19572); no code or data work open. State:
+  **comparison 1,008/2,832**, audience done. gpu_break holds the pull during the hiatus; it resumes on lift.
+  Next step for the fresh session: check `PAUSE.md`, run `python -I tools/pz_status.py` from this folder, confirm the
+  pull is writing again (if both pids are gone and no pause is active, rerun `python -I tools\chain_option_c.py`;
+  it resumes). Then log a status line here. Files to check: `C:\Users\carri\pz_data\CHAIN_STATUS.txt`,
+  `pz_data\histories\STATUS.txt`, `pz_data\histories\*\stderr.log`, `pz_data\histories\comparison\_parts` (`.done`
+  pairs). After histories finish: prefilter and coding, which waits on the owner's model/effort call (DESIGN-DRAFT 9).
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
