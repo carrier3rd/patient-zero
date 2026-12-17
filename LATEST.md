@@ -422,6 +422,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   `pz_data\coding\` (agreement.json, agreement_recode.json, agreement_r2.json, recode.log, r2.log, *.bak-2026-12-13c),
   CODING.md (last two sections).
 
+- 2026-12-17 EST (fresh session after the 9:00 PM hiatus, lifted 12:02 AM per PAUSE.md): status check only. Results
+  files all present (`pz_data\results\` gates, exclude, onset_flat, results, verdicts; coding agreement files and
+  .bak-2026-12-13c backups in place). Nothing running for this project, nothing changed. Still waiting on the owner
+  to read the results before `RESULTS.md` is written, and on an answer to "treat the pilot as a methods result".
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
