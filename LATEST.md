@@ -388,6 +388,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   all generic French protest / police comments. Nothing merged; coded.jsonl still holds 2026-12-13c codes. Waiting on
   the owner: another rule round for N3 risks tuning the rule until it passes.
 
+- 2026-12-16 ~8:40 PM EST (owner "1 and 2", decided before the next result): N3 final rule round (clarification 2,
+  prompt 2026-12-16b), recode of N3 rows only (`pz_data\coding\r2_*`); if it fails again N3 is scored flagged
+  "coding agreement failed" as a logged deviation, no third round. N6 marked failed, unscored (reserve), keeps
+  2026-12-16a codes. CODING.md has the decision.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
