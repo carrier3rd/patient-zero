@@ -357,6 +357,14 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   in full and `tools\chain_option_c.py` to see what the coding step did and with what; verify its output; tell the
   owner before running `tools/score.py`. Nothing running for this project now; no work in flight.
 
+- 2026-12-16 ~8:30 PM EST (fresh session after the 7:58 PM hiatus, lifted 8:19 PM per PAUSE.md): verified the
+  chain's coding. The handoff's worry is answered: coding ran Opus via `claude -p` (subscription, no API spend), as the
+  owner approved on 2026-12-13 (CODING.md "yes"). Prefilter: 2,063,612 items read, 1,849 (item, target) passes, recall
+  sample 400 (965 by target). `code_items.py --check` passes on all three: coded 1,849/1,849, recall 965/965,
+  agreement 238/238, 0 errors. Raw same-code agreement of the second Opus pass with the first: 218/238 (91.6%) on the
+  five codes; per-narrative kappa gates not computed here (left to score.py). Nothing run or changed; `tools/score.py`
+  waits for the owner's go.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
