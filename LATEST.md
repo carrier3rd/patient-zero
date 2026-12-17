@@ -443,7 +443,7 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   DESIGN-DRAFT.md section 10 marked closed / not pursued. Parked options reviewed for the owner, none recommended:
   Q2 (misinformation vs true) and Q3 (gateway to campism) need the same per-account exposure/adoption measure that
   the pilot showed is too thin on Reddit, so they inherit its failure; the Bot Bouncer arm belongs to socialscope,
-  not here. Nothing running, nothing pending. Not pushed (owner to say).
+  not here. Nothing running, nothing pending. Pushed to origin/main 2026-12-17 (owner "yes push it"), dd93b96..e182068.
 
 ## Open
 - **Study closed 2026-12-17 (owner): stop here, keep the pilot as a methods write-up (RESULTS.md).** No round 2.
