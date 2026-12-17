@@ -24,7 +24,7 @@ A3-A6.
 - **H1:** the first platform post (X, Bluesky or Reddit) that states the narrative's core claim, found by manual
   logged lookups (LOOKUPS.md). X was used for timing only.
 - **H2-H4 and placebos:** **Reddit comments**. Reddit posts are reported beside them and never added in. Only the
-  sampled accounts count: 3,000 audience and 3,000 comparison (addendum A1). Out of 2,063,612 items read, 1,849
+  sampled accounts count: 2,832 audience and 2,832 comparison (addendum A1 planned 3,000 each; 168 audience accounts had no activity match and were dropped, `patient-zero-private/data/samples_summary.json`). Out of 2,063,612 items read, 1,849
   (item, target) pairs passed the prefilter and were coded by Opus through `claude -p`.
 - **Bluesky:** Hasan has no Bluesky account of his own, only an automated mirror of his X account. That mirror has no
   pilot-story post before any t0 (L0010-L0015). Under the constants this makes Bluesky timing-only, so Q1d is
@@ -161,7 +161,7 @@ Bluesky didn't qualify (no account of his own). Q1d reduces to H1, where all six
 
 ## What the pilot did show (methods)
 
-- **Comment-level coding can't answer this question at this sample size.** Across 6,000 sampled accounts, the busiest
+- **Comment-level coding can't answer this question at this sample size.** Across 5,664 sampled accounts, the busiest
   narrative's audience pre-window holds 7 comments. On-topic talk lives in replies that never name the story, so
   keyword recall falls to 0.22-0.40 exactly where discussion is heaviest.
 - **The H1 timing verdict depends on the "states" rule.** The primary and broad rules give opposite verdicts.
