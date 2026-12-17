@@ -393,6 +393,23 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   "coding agreement failed" as a logged deviation, no third round. N6 marked failed, unscored (reserve), keeps
   2026-12-16a codes. CODING.md has the decision.
 
+- 2026-12-16 ~8:37-8:55 PM EST: **N3 round 2 failed worse** (prompt 2026-12-16b; raw 0.775, kappa 0.557; pass 2
+  at batch 20 called 8 items `not` that pass 1 at batch 50 kept; `agreement_r2.json`). Per the committed rule: no third
+  round, N3 scored flagged "coding agreement failed" (deviation). Merged: coded.jsonl / recall_coded.jsonl = 2026-12-13c
+  codes for N1, N2, N4, N5 and placebos + N6 from 2026-12-16a + N3 from 2026-12-16b (old files `.bak-2026-12-13c`;
+  `--check` 1849/1849, 965/965). **Scored** (all in `C:\Users\carri\pz_data\results\`):
+  - `results.py gates`: recall gate **excludes N1 (0.40), N3 (0.26), N4 (0.22), N5 (0.22)**; N2 1.0, N6 1.0. The
+    recall sample is keyword-less comments in threads holding a passing item; many are really on-topic (replies
+    that never name the story), some codes look generous. Coverage gaps all <= 0.03 h.
+  - `score.py --exclude` (onset needed a flat {narrative: onset_utc} file, `onset_flat.json`: score.py reads a
+    different shape than lookups/news_onset.json; workaround, no code change). Counts are tiny: e.g. N1 audience
+    comments 1 pre / 4 post, N2 0/0, N3 0/1; only N4 (13 post) and N5 (7/46) are big enough to call; N4 E 0.51
+    (90% 0.24-1.16), N5 E 0.89 (0.19-3.31).
+  - `results.py verdicts`: **H1 against** (X origins: N3 and N4 follow, N1, N2, N5 lead or tie; 2 of 5 vs predicted
+    4+), **H2 against** (0 supported; by rule, driven by exclusions and thin counts, not by evidence of no effect),
+    H2 spread against, **H3 untestable**, **H4 untestable** (no pre items), placebos untestable (12 of 12 too few).
+  Not done: RESULTS.md write-up (PREDICTIONS.md 4 step 4); owner to read first.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
