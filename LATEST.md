@@ -439,9 +439,15 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   **`DESIGN-DRAFT.md` section 10 added:** redesign proposals 1-7 (thread as unit, whole groups, 20-30 narratives,
   "states" rule and gap bands fixed up front, coding procedure, placebos, freeze). Nothing decided, nothing run.
 
+- 2026-12-17 ~8:10 AM EST (owner: "stop it here and keep as a methods write up"): **study closed.** RESULTS.md and
+  DESIGN-DRAFT.md section 10 marked closed / not pursued. Parked options reviewed for the owner, none recommended:
+  Q2 (misinformation vs true) and Q3 (gateway to campism) need the same per-account exposure/adoption measure that
+  the pilot showed is too thin on Reddit, so they inherit its failure; the Bot Bouncer arm belongs to socialscope,
+  not here. Nothing running, nothing pending. Not pushed (owner to say).
+
 ## Open
-- Owner: pick from DESIGN-DRAFT.md section 10 (round-2 redesign, proposals 1-7). Pilot is closed as a methods
-  result (RESULTS.md).
+- **Study closed 2026-12-17 (owner): stop here, keep the pilot as a methods write-up (RESULTS.md).** No round 2.
+  Sections 8 (Q2, Q3, Bot Bouncer) and 10 stay parked; see the 2026-12-17 entry for why.
 - X lookups: all six done 2026-12-13; C4 and C5 confirmed.
 - Next (PREDICTIONS.md 4): origin lookups (X manual in Firefox, logged per LOOKUPS.md), Bluesky check,
   then samples and Reddit pulls. Freeze review (fresh clone) whenever the owner wants it.
