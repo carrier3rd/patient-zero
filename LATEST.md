@@ -381,6 +381,13 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   log `recode.log`. Next: agreement on the recode, then merge into coded/recall_coded (old files kept as
   .bak-2026-12-13c), results.py gates, score.py.
 
+- 2026-12-16 8:32 PM EST: recode done (538/538, 200/200, 80/80, `--check` passes). Agreement on the recode
+  (`pz_data\coding\agreement_recode.json`): **both still fail the on-topic gate.** N3: raw 0.925 (needs 0.95),
+  kappa 0.839 (passes); five-code kappa 0.773 (no warning now). N6: raw 0.95, kappa 0.643, the same 2 items as
+  before (pass 2 calls them mentions_only; 36 of 40 are `not`, so 2 flips cap kappa well below 0.80). N3's 3 flips are
+  all generic French protest / police comments. Nothing merged; coded.jsonl still holds 2026-12-13c codes. Waiting on
+  the owner: another rule round for N3 risks tuning the rule until it passes.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
