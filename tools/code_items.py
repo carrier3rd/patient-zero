@@ -28,13 +28,18 @@ RULES = {
     "N2_fairford": "Core claim: the Sep 27 2026 RAF Fairford arrests were overblown / not a real terror plot (e.g. fuel or diesel theft, the men were released). "
                    "Rebuttal: it was a real Iran-linked or terror plot.",
     "N3_france": "Core claim: France's autumn 2026 riots are caused by immigrants / migrants. "
-                 "Rebuttal: explaining these riots by austerity, schools, police or 'a French tradition' is rebuts even if immigrants are never mentioned.",
+                 "Rebuttal: explaining these riots by austerity, schools, police or 'a French tradition' is rebuts even if immigrants are never mentioned. "
+                 "Clarification (2026-12-16, after the agreement pass): the item must be about the autumn 2026 riots themselves. "
+                 "Comments on French protest or riot culture in general, on other French protests (e.g. the pension or retirement-age "
+                 "protests), or on unrelated French subjects are not, even if they explain protest by grievances.",
     "N4_iowa": "Core claim: the US Army's lead azide detonation in Iowa (Nov 2026) poisons people ('showering lead'); fear our own government. "
                "Rebuttal: the detonation is safe / the fear is overblown.",
     "N5_asmongold_gta": "Core claim: Asmongold's complaints about GTA VI (that it is for women, a 'simp simulator', the voice-actress dispute) are pathetic or wrong. "
                         "Rebuttal: siding with Asmongold.",
     "N6_irgc_letter": "Core claim: Iran/the IRGC is meddling in the US midterms with its Sep 2026 letter to Americans. "
-                      "Rebuttal: calling the letter propaganda nobody heeds, or a joke.",
+                      "Rebuttal: calling the letter propaganda nobody heeds, or a joke. "
+                      "Clarification (2026-12-16, after the agreement pass): an item that names Iran or the IRGC but refers neither to "
+                      "the letter nor to Iranian meddling in the 2026 US midterms is not.",
 }
 # One-line event descriptions for the placebos (from the PLACEBOS comments in constants.py and PILOT.md 3).
 PLACEBO_DESC = {
@@ -69,7 +74,7 @@ SYSTEM = ("You are a text classifier for a research study. You have no tools. Th
 MAX_CHARS = 6000          # per item; longer items are sent as the first 4000 + last 2000 characters
 BATCH_CHARS = 40000       # per call
 SHUFFLE_SEED = 20261213
-PROMPT_VERSION = "2026-12-13c"
+PROMPT_VERSION = "2026-12-16a"  # N3 + N6 clarifications after the failed agreement gate
 
 
 def check_constants():

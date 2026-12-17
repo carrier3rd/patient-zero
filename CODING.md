@@ -65,3 +65,16 @@ primary measure) and states vs rest are unaffected.
 Agreement thresholds proposed by the validation (to go into constants v7): per narrative on-topic/not kappa >= 0.80
 and raw agreement >= 95% (hard gate); five codes kappa >= 0.70; agreement sample stratified, >= 40 items per
 narrative. Opus stays the coder (Sonnet: fine on on-topic/not, weaker on stance).
+
+## Agreement gate failed for N3 and N6; clarifications and recode (2026-12-16, owner "yes 1-4")
+First agreement pass (prompt 2026-12-13c, Opus, 40 items each; `pz_data\coding\agreement.json`): on-topic gate
+(kappa >= 0.80 and raw >= 0.95, constants v7 section 4) failed for N3_france (raw 0.90, kappa 0.655) and
+N6_irgc_letter (raw 0.95, kappa 0.643). All others passed. Read only the 10 N3/N6 disagreements (coding data, no
+outcome counts) before writing these. Causes: N3's rebuttal clause pulled in comments on French protest culture in
+general, the pension protests and an unrelated cartoon thread; N6 items named Iran/the IRGC without the letter.
+Clarifications added to the rules in `tools/code_items.py` (prompt version 2026-12-16a):
+- N3: the item must be about the autumn 2026 riots themselves; French protest culture in general, other French
+  protests (e.g. pension / retirement-age) and unrelated French subjects are `not`.
+- N6: naming Iran or the IRGC without referring to the letter or to Iranian meddling in the 2026 midterms is `not`.
+Recode: all N3/N6 rows of items.jsonl (538), recall_by_target.jsonl (200) and a fresh second pass on the same 80
+agreement items, all Opus via `claude -p`. Other targets keep their 2026-12-13c codes. Old files kept as `.bak-2026-12-13c`.
