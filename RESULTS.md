@@ -171,4 +171,5 @@ Bluesky didn't qualify (no account of his own). Q1d reduces to H1, where all six
   on every coded file, and the full chain from lookups through prefilter, coding, gates, score and verdicts ran end
   to end.
 
-Next design: a draft is in `DESIGN-DRAFT.md` section 10. Not decided.
+**Study closed 2026-12-17 (owner).** No round 2. The redesign drafted in `DESIGN-DRAFT.md` section 10 is kept for the
+record only.

@@ -159,7 +159,9 @@ New for this study:
 - Whether Hasan's own X/Bluesky posts count as creator events alongside the stream (draft says yes, earliest wins).
 - Model and effort for narrative and stance coding (triage skill); coding at scale is the main usage cost.
 
-## 10. Redesign after the pilot (DRAFT 2026-12-17, nothing decided)
+## 10. Redesign after the pilot (DRAFT 2026-12-17, NOT PURSUED)
+
+**Owner, 2026-12-17: study stopped here; the pilot stays a methods write-up (RESULTS.md). Kept for the record.**
 
 Owner, 2026-12-17: the pilot is a methods result (RESULTS.md). This section proposes what changes before a second
 round. Each item is a proposal for the owner. No data has been read for any of them, and any narrative or prediction
