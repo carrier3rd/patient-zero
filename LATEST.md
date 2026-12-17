@@ -445,6 +445,11 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   the pilot showed is too thin on Reddit, so they inherit its failure; the Bot Bouncer arm belongs to socialscope,
   not here. Nothing running, nothing pending. Pushed to origin/main 2026-12-17 (owner "yes push it"), dd93b96..e182068.
 
+- 2026-12-17 EST (owner "commit the samples summary file"): committed and pushed `data/samples_summary.json` in
+  patient-zero-private (aggregate counts, no usernames). It showed RESULTS.md had the planned sample size, not the
+  drawn one: fixed to 2,832 audience + 2,832 comparison (168 unmatched audience accounts dropped) in RESULTS.md and
+  DESIGN-DRAFT.md section 10. No result changes; the scores were always computed on the drawn sample.
+
 ## Open
 - **Study closed 2026-12-17 (owner): stop here, keep the pilot as a methods write-up (RESULTS.md).** No round 2.
   Sections 8 (Q2, Q3, Bot Bouncer) and 10 stay parked; see the 2026-12-17 entry for why.

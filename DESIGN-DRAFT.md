@@ -168,7 +168,7 @@ round. Each item is a proposal for the owner. No data has been read for any of t
 for round 2 gets its own dated PREDICTIONS file before data.
 
 **What broke in the pilot (from RESULTS.md):** (a) per-comment keyword recall was 0.22-0.40 where talk was heaviest,
-because replies don't name the story; (b) counts per narrative were single digits in 3,000 + 3,000 sampled accounts;
+because replies don't name the story; (b) counts per narrative were single digits in 2,832 + 2,832 sampled accounts;
 (c) H1 flipped between the primary and broad "states" rules; (d) the agreement gate can't be met when nearly every
 item is `not` (N6), and the second pass may have been sensitive to batch size; (e) five narratives give a verdict
 of 0-5 with no interval; (f) placebos were too quiet to use.
@@ -178,7 +178,7 @@ Proposals:
    count every comment in an on-topic thread as talk about the narrative. Recall is measured on threads, not on
    keyword-less replies. Accounts' exposure and adoption are still per account, group-level only (section 7).
 2. **Whole groups instead of samples (fixes b).** Compute rates over every qualifying audience account and a matched
-   comparison pool, not 3,000 + 3,000. Reddit population rates are allowed (only X is barred). Costs: more
+   comparison pool, not 2,832 + 2,832. Reddit population rates are allowed (only X is barred). Costs: more
    pulls (downloads need the owner's yes) and more coding, though thread coding is far fewer calls than item coding.
 3. **More narratives (fixes e).** Take 20-30 narratives by a fixed rule from the hub's story list over a longer window,
    so H1 becomes a share with an interval and H2 a distribution of E. X lookups stay manual and logged, so this
