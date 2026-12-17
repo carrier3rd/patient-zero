@@ -374,6 +374,13 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   gate means a dated rule clarification and a recode (N3 197 items, N6 341). results.py gates and score.py not run;
   waiting on the owner.
 
+- 2026-12-16 ~8:30 PM EST (owner "yes 1-4"): read the 10 N3/N6 agreement disagreements; added dated clarifications
+  to the N3 and N6 rules in `tools/code_items.py` (prompt version 2026-12-16a; details in CODING.md). Tests 283/286
+  (3 errors = `zstandard` missing in this Python, same before the edit). Recode started 8:27 PM (Opus, `claude -p`, no
+  API spend): N3/N6 rows of items (538), recall (200), fresh agreement pass (80), into `pz_data\coding\recode_*`,
+  log `recode.log`. Next: agreement on the recode, then merge into coded/recall_coded (old files kept as
+  .bak-2026-12-13c), results.py gates, score.py.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
