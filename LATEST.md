@@ -410,6 +410,18 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
     H2 spread against, **H3 untestable**, **H4 untestable** (no pre items), placebos untestable (12 of 12 too few).
   Not done: RESULTS.md write-up (PREDICTIONS.md 4 step 4); owner to read first.
 
+- 2026-12-16 ~9:00 PM EST **Hiatus handoff** (hiatus by "Other session cleanup", owner's request). Doing: scoring
+  is finished (entries above); nothing running, no work in flight. Results reported to the owner in chat: H1 against
+  (2 of 5 follow), H2 against by rule only (4 of 5 excluded by the recall gate, thin counts), H3/H4/placebos
+  untestable. Exact next step: wait for the owner to read the results, then write `RESULTS.md` (PREDICTIONS.md 4 step
+  4: every prediction scored line by line; say plainly H2 "against" rests on exclusions and empty windows; N3 flagged
+  "coding agreement failed"; N6 failed agreement, unscored reserve; note the score.py onset-shape workaround and the
+  batch-size difference between coding passes, 50 vs 20). Proposed to the owner (no answer yet): treat the pilot as a
+  methods result; the next design needs thread-level coding or much larger samples. Files to check:
+  `C:\Users\carri\pz_data\results\` (gates.json, exclude.json, results.json, verdicts.json, onset_flat.json),
+  `pz_data\coding\` (agreement.json, agreement_recode.json, agreement_r2.json, recode.log, r2.log, *.bak-2026-12-13c),
+  CODING.md (last two sections).
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
