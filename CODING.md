@@ -78,3 +78,10 @@ Clarifications added to the rules in `tools/code_items.py` (prompt version 2026-
 - N6: naming Iran or the IRGC without referring to the letter or to Iranian meddling in the 2026 midterms is `not`.
 Recode: all N3/N6 rows of items.jsonl (538), recall_by_target.jsonl (200) and a fresh second pass on the same 80
 agreement items, all Opus via `claude -p`. Other targets keep their 2026-12-13c codes. Old files kept as `.bak-2026-12-13c`.
+
+Recode agreement (2026-12-16a, `agreement_recode.json`): N3 raw 0.925 / kappa 0.839 (fails on raw), N6 raw 0.95 /
+kappa 0.643 (fails on kappa; same 2 items; 36 of 40 `not`).
+**Owner decision, 2026-12-16 ~8:40 PM, made before the next result:** (1) N3 gets one final rule round (clarification 2,
+prompt 2026-12-16b) and a recode of its rows. If it fails the gate again, N3 is scored anyway, flagged "coding agreement
+failed", and logged as a deviation; no third round. (2) N6 is marked failed and stays unscored (it is the reserve);
+with so few positives the kappa gate is nearly unreachable for it. N6 keeps its 2026-12-16a codes.

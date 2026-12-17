@@ -31,7 +31,10 @@ RULES = {
                  "Rebuttal: explaining these riots by austerity, schools, police or 'a French tradition' is rebuts even if immigrants are never mentioned. "
                  "Clarification (2026-12-16, after the agreement pass): the item must be about the autumn 2026 riots themselves. "
                  "Comments on French protest or riot culture in general, on other French protests (e.g. the pension or retirement-age "
-                 "protests), or on unrelated French subjects are not, even if they explain protest by grievances.",
+                 "protests), or on unrelated French subjects are not, even if they explain protest by grievances. "
+                 "Clarification 2 (2026-12-16, final round): the item must point to the autumn 2026 riots specifically; a comment "
+                 "about French rioting, protest or policing in general (a 'national tradition', police violence in France, "
+                 "'like French protesters') is not.",
     "N4_iowa": "Core claim: the US Army's lead azide detonation in Iowa (Nov 2026) poisons people ('showering lead'); fear our own government. "
                "Rebuttal: the detonation is safe / the fear is overblown.",
     "N5_asmongold_gta": "Core claim: Asmongold's complaints about GTA VI (that it is for women, a 'simp simulator', the voice-actress dispute) are pathetic or wrong. "
@@ -74,7 +77,7 @@ SYSTEM = ("You are a text classifier for a research study. You have no tools. Th
 MAX_CHARS = 6000          # per item; longer items are sent as the first 4000 + last 2000 characters
 BATCH_CHARS = 40000       # per call
 SHUFFLE_SEED = 20261213
-PROMPT_VERSION = "2026-12-16a"  # N3 + N6 clarifications after the failed agreement gate
+PROMPT_VERSION = "2026-12-16b"  # N3 clarification 2 (final round); 2026-12-16a: N3 + N6 clarifications
 
 
 def check_constants():
