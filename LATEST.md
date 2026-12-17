@@ -427,9 +427,21 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   .bak-2026-12-13c backups in place). Nothing running for this project, nothing changed. Still waiting on the owner
   to read the results before `RESULTS.md` is written, and on an answer to "treat the pilot as a methods result".
 
+- 2026-12-17 ~7:50 AM EST (owner "yes and yes": write RESULTS.md; treat the pilot as a methods result):
+  **`RESULTS.md` written.** Every prediction is scored line by line from `pz_data\results\` and
+  `patient-zero-private/lookups/origins.json`. H1 against (2 of 5 follow, 1 of 5 per-narrative predictions hit; the
+  broad C4/C5 rule would give 4 of 5 = supported, reported as sensitivity). H2 and H2-spread against, by rule only
+  (4 of 5 excluded on recall, the rest too few). N4 points the other way, outside r/Hasan_Piker: E 0.40, 90%
+  0.17-0.93, excluded on recall. H3, H4 and placebos untestable; salience weakness confirmed 12/12. Deviations
+  listed: N3 agreement failed (scored on 2026-12-16b codes), N6 unscored, batch size 50 vs 20, onset_flat.json
+  workaround, agreement gate computed by a scratch script (not in tools/). Design was never formally frozen, which
+  RESULTS.md says. Also checked: constants.py matches the v9 lock (the raw-file hash differs only by CRLF).
+  **`DESIGN-DRAFT.md` section 10 added:** redesign proposals 1-7 (thread as unit, whole groups, 20-30 narratives,
+  "states" rule and gap bands fixed up front, coding procedure, placebos, freeze). Nothing decided, nothing run.
+
 ## Open
-- Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
-  a logged deviation.
+- Owner: pick from DESIGN-DRAFT.md section 10 (round-2 redesign, proposals 1-7). Pilot is closed as a methods
+  result (RESULTS.md).
 - X lookups: all six done 2026-12-13; C4 and C5 confirmed.
 - Next (PREDICTIONS.md 4): origin lookups (X manual in Firefox, logged per LOOKUPS.md), Bluesky check,
   then samples and Reddit pulls. Freeze review (fresh clone) whenever the owner wants it.

@@ -158,3 +158,38 @@ New for this study:
 - Pilot window and the 4-6 narratives (best: clean, datable first mentions).
 - Whether Hasan's own X/Bluesky posts count as creator events alongside the stream (draft says yes, earliest wins).
 - Model and effort for narrative and stance coding (triage skill); coding at scale is the main usage cost.
+
+## 10. Redesign after the pilot (DRAFT 2026-12-17, nothing decided)
+
+Owner, 2026-12-17: the pilot is a methods result (RESULTS.md). This section proposes what changes before a second
+round. Each item is a proposal for the owner. No data has been read for any of them, and any narrative or prediction
+for round 2 gets its own dated PREDICTIONS file before data.
+
+**What broke in the pilot (from RESULTS.md):** (a) per-comment keyword recall was 0.22-0.40 where talk was heaviest,
+because replies don't name the story; (b) counts per narrative were single digits in 3,000 + 3,000 sampled accounts;
+(c) H1 flipped between the primary and broad "states" rules; (d) the agreement gate can't be met when nearly every
+item is `not` (N6), and the second pass may have been sensitive to batch size; (e) five narratives give a verdict
+of 0-5 with no interval; (f) placebos were too quiet to use.
+
+Proposals:
+1. **Thread as the unit (fixes a, b).** Code the thread (title, opening post, top comments) as on-topic or not, then
+   count every comment in an on-topic thread as talk about the narrative. Recall is measured on threads, not on
+   keyword-less replies. Accounts' exposure and adoption are still per account, group-level only (section 7).
+2. **Whole groups instead of samples (fixes b).** Compute rates over every qualifying audience account and a matched
+   comparison pool, not 3,000 + 3,000. Reddit population rates are allowed (only X is barred). Costs: more
+   pulls (downloads need the owner's yes) and more coding, though thread coding is far fewer calls than item coding.
+3. **More narratives (fixes e).** Take 20-30 narratives by a fixed rule from the hub's story list over a longer window,
+   so H1 becomes a share with an interval and H2 a distribution of E. X lookups stay manual and logged, so this
+   costs the owner's browser time: about 3-10 lookups per narrative in the pilot.
+4. **One "states" rule fixed before any lookup (fixes c).** Write C1/C4/C5-style rules with worked examples into the
+   constants before round 2. Primary and broad both get pre-registered verdicts. Replace the single 12 h bar with
+   bands (under 12 h, 12-48 h, over 48 h) so a breaking-news photo finish isn't scored as leading.
+5. **Coding procedure (fixes d).** Same batch size in every pass, fixed in constants. Move the agreement script into
+   `tools/` with tests. For rare-positive targets, stratify the agreement sample so on-topic items make up at least
+   half, and gate on positive agreement as well as kappa.
+6. **Placebos (fixes f).** Either match placebos on comparison-group volume (stories as loud elsewhere as the
+   narrative, just not covered by him) or report them descriptively only. Owner's call.
+7. **Freeze this time.** Owner go plus a fresh-clone freeze review before any round-2 data is read.
+
+Open for the owner: which of 1-7 to take; the round-2 window; whether to price the extra pulls and coding first
+(coding runs through `claude -p` on the plan, no API spend, but it uses the plan's limits).
