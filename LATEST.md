@@ -365,6 +365,15 @@ files date from ~9:40 PM, so all six happened before then. Entries from here on 
   five codes; per-narrative kappa gates not computed here (left to score.py). Nothing run or changed; `tools/score.py`
   waits for the owner's go.
 
+- 2026-12-16 ~8:45 PM EST (owner: "run score.py"): stopped before score.py at the first step of the logged scoring order
+  (agreement -> results.py gates -> score.py). Correction to the entry above: the kappa gate is NOT in score.py; no
+  tool computes it. Computed it by hand per constants v7 section 4 (scratchpad `agree.py`, output
+  `pz_data\coding\agreement.json`). On-topic hard gate (kappa >= 0.80 and raw >= 0.95): **N3_france FAILS** (n 40,
+  raw 0.90, kappa 0.655) and **N6_irgc_letter FAILS** (n 40, raw 0.95, kappa 0.643; N6 is the reserve). N1, N2, N4, N5
+  and all placebos pass. Five-code warning (kappa < 0.70): N3 0.681, N4 0.698, N6 0.643. Per constants, a failed
+  gate means a dated rule clarification and a recode (N3 197 items, N6 341). results.py gates and score.py not run;
+  waiting on the owner.
+
 ## Open
 - Owner: look over PREDICTIONS.md and the v4 design calls above. Changing one now is cheap; after data is read it's
   a logged deviation.
